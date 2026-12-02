@@ -35,7 +35,7 @@ Nenhum render 3D nem arte de peça entra no deck: cada um tem um espaço traceja
 
 | Tela | Espaço |
 |---|---|
-| 13 · Ativação 1 | Render 3D do balcão de degustação (1200 × 1080 px, PNG transparente; testeira "Prove uma ideia para o almoço da semana") |
+| 13 · Ativação 1 | Render 3D do balcão de degustação (1220 × 1440 px, vertical, PNG transparente; testeira "Prove uma ideia para o almoço da semana") |
 | 14 · Ativação 2 | 4 renders de cross: cuscuz, feijoada, carreteiro, recheios |
 | 18 · Peças | Artes P01 a P12 |
 | 21 · Gôndola | Render 3D da gôndola com kit leve |

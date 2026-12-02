@@ -1,13 +1,14 @@
 # Friboi × 75 LAB + Vouchtrade · Charque e Jerked Beef · Trade 2027
 
 Apresentação em HTML do plano anual "Almoço da Semana" para a reunião de 11/12/2026 (14h) com Ana Carolina Rosa El Chacra.
-O motor é o mesmo do deck Bordon v3, com o tema Friboi: palco de 1600 × 900, 28 telas, roteiro de fala em todas, versão para celular e PDF.
+Versão 2 (02/12/2026): 28 telas principais, uma ideia por tela, sem abas, com entrada animada por elemento, e 8 telas de anexo técnico (A1 a A7). Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
 
 ## Abrir
 
 - Publicada: https://projetos.75lab.com.br/friboi-charque-trade-2027/ (repositório público caiquebecker75/friboi-charque-trade-2027, GitHub Pages na main). Para atualizar: build, commit e push.
 - Apresentação: abrir `index.html` no navegador. Setas ou clique avançam; `M` abre o sumário; `N` mostra o roteiro de fala; `Home` e `End` vão para a primeira e a última tela.
-- PDF: `friboi-charque-75lab-trade-2027.pdf` (45 páginas: capa com QR e link, mais uma página por aba das telas com abas).
+- PDF: `friboi-charque-75lab-trade-2027.pdf` (37 páginas: capa com QR e link, mais uma por tela).
+- Algumas telas revelam blocos por clique (seta ou espaço); o contador mostra pontos enquanto falta bloco.
 - Celular: abaixo de 900 px as telas viram blocos empilhados, sem rolagem lateral.
 
 ## Estrutura
@@ -28,11 +29,25 @@ O motor é o mesmo do deck Bordon v3, com o tema Friboi: palco de 1600 × 900, 2
    - `node fonte/celular.mjs "file://$PWD/index.html"`: rolagem lateral e elementos fora da tela no celular.
 4. PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs "file://$PWD/"`.
 
-## Artes e 3D
+## Espaços para o time de criação
 
-- Peças P01 a P12, selo e frente do balcão: `fonte/artes.html`, fotografadas por `node fonte/artes.mjs` e convertidas para webp em `assets/pecas/`.
-- Renders: `bash fonte/blender/renderizar.sh` (cena em `fonte/blender/cena.py`, texturas em `fonte/blender/tex/`). Gera cross de cuscuz, feijoada, carreteiro e recheio, gôndola e balcão de degustação, e passa tudo por `fonte/blender/webp.py`, que limpa o véu do chão e mantém só a sombra de contato.
-- Telas interativas: calculadora de custo por prato (tela 16, P11) e investimento por cenário e número de lojas (tela 26).
+Nenhum render 3D nem arte de peça entra no deck: cada um tem um espaço tracejado com o nome, medida e texto-chave. Quando o time entregar, trocar o `<div class="v-vaga">` pela imagem.
+
+| Tela | Espaço |
+|---|---|
+| 13 · Ativação 1 | Render 3D do balcão de degustação (1200 × 1080 px, PNG transparente; testeira "Prove uma ideia para o almoço da semana") |
+| 14 · Ativação 2 | 4 renders de cross: cuscuz, feijoada, carreteiro, recheios |
+| 18 · Peças | Artes P01 a P12 |
+| 21 · Gôndola | Render 3D da gôndola com kit leve |
+
+O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continua no deck como assinatura provisória. Os renders e artes da versão 1 seguem em `assets/3d/` e `assets/pecas/`, e os scripts em `fonte/blender/` e `fonte/artes.*`, só como referência.
+
+## Padrão visual da versão 2
+
+- `src/v2.css`: componentes (`.v-corpo`, `.v-tres`, `.v-linha`, `.v-num`, `.v-conta`, `.v-vaga`, `.v-loc`, `.v-anexo`, `.v-tb`), movimento (`data-a="sobe|esq|dir|zoom|cortina|risca"` com `--d`, `.v-ken`, `.v-desenha`, `.v-cresce-h/w`) e mínimos de legibilidade. Carrega por último.
+- `src/v2-como.css` e `src/v2-exec.css`: telas 14 a 22 e 23 a 28 mais anexo.
+- `node fonte/legivel.mjs "file://$PWD/index.html"`: confere texto abaixo de 13 px e contraste abaixo de 4,5:1 em todas as telas.
+- Fonte das telas da versão 1: `fonte/v1-src/`.
 
 ## Fontes de dados
 

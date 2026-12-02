@@ -1,43 +1,24 @@
 
-  <!-- 16 · ativação 4: cozinha profissional no C&C, com calculadora -->
-  <section class="tela escuro a4" data-parte="4" data-tela="ativ4" data-titulo="Ativação 4: cozinha profissional" data-capitulo="4 · Como">
+  <!-- 16 · ativação 4: cozinha profissional (palco da calculadora) -->
+  <section class="tela escuro v a4v" data-parte="4" data-tela="ativ4" data-titulo="Ativação 4: cozinha profissional" data-capitulo="4 · Como">
     {{marcas escuro|(14)|Ativação 4}}
-    <div class="miolo">
-      <div class="at-cab">
-        <div style="display:flex;align-items:flex-end;gap:26px"><div class="at-num anima"><b>4</b><span>Ativação<br>B2B no C&amp;C</span></div><h2 class="anima d1" style="font-size:54px">Cozinha profissional: <em>teste e segundo pedido.</em></h2></div>
-        <div class="conta anima d2">
-          <div><b>R$ 1.200</b><span>por sessão</span></div><i>×</i>
-          <div><b>12</b><span>sessões</span></div><i>=</i>
-          <div class="res"><b>R$ 14.400</b><span>material e insumos</span></div>
-        </div>
+    <div class="v-corpo a4-g">
+      <div class="a4-esq">
+        <div class="at-tit"><b data-a="zoom">4</b><div class="a2-tt"><div class="v-loc" data-a="sobe"><span class="on">Braço 4 de 4</span><span>Provas 2 e 3 no B2B</span></div><h2 data-a="sobe" style="--d:1">Cozinha profissional: <em>teste e segundo pedido.</em></h2></div></div>
+        <ol class="a4-passos"><li data-a="esq" style="--d:2"><span>1</span>Identificar</li><li data-a="esq" style="--d:3"><span>2</span>Apresentar</li><li data-a="esq" style="--d:4"><span>3</span>Testar</li><li data-a="esq" style="--d:5"><span>4</span>Acompanhar</li><li data-a="esq" style="--d:6"><span>5</span>Medir</li></ol>
+        <div class="v-conta" data-a="sobe" style="--d:7"><span><b>R$ 1.200</b><small>sessão</small></span><i>×</i><span><b>12</b><small>sessões</small></span><i>=</i><span class="res"><b>R$ 14.400</b><small>insumos</small></span></div>
       </div>
-      <div class="a4-g">
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <p class="lead anima d2" style="max-width:none">Restaurantes de refeição, marmitarias, rotisserias e negócios de recheio. A proposta de valor é escolher o corte certo e entender o custo por prato, com processo padronizado.</p>
-          <div class="passos anima d3">
-            <div><span class="n-c">1</span><span>A rede ou o vendedor identifica clientes profissionais ativos, com autorização de contato.</span></div>
-            <div><span class="n-c">2</span><span>A equipe apresenta um SKU disponível e uma aplicação compatível com o cardápio.</span></div>
-            <div><span class="n-c">3</span><span>O profissional faz o teste com ficha de peso, rendimento e custo (P11).</span></div>
-            <div><span class="n-c">4</span><span>O comercial acompanha o retorno em até sete dias.</span></div>
-            <div><span class="n-c">5</span><span>O segundo pedido é observado em 30 e 60 dias, com volume e margem.</span></div>
-          </div>
-          <div class="teoria anima d4"><svg class="ico"><use href="#i-livro"/></svg><span><b>Nota</b>A Frida pode apoiar com conteúdo e cálculo se a Friboi confirmar a capacidade e a integração. A ação funciona também só com a ficha e o fluxo comercial.</span></div>
-        </div>
-        <div class="calc anima d3" data-calc>
-          <span class="k">Ficha P11 · simulação ao vivo</span>
-          <h3>Custo da carne por prato</h3>
-          <label>Preço do pacote (R$)<input type="number" step="0.1" value="45" data-c="preco"></label>
-          <label>Peso líquido do pacote (g)<input type="number" step="50" value="1000" data-c="peso"></label>
-          <label>Peso útil após preparo (g)<input type="number" step="50" value="900" data-c="util"></label>
-          <label>Carne por prato (g)<input type="number" step="10" value="80" data-c="porcao"></label>
-          <div class="out">
-            <div><b data-r="pratos">11</b><span>pratos por pacote</span></div>
-            <div class="prin"><b data-r="custo">R$ 4,09</b><span>carne por prato</span></div>
-          </div>
-          <p class="aviso">Valores de exemplo só para mostrar a conta. Peso útil e porção vêm do teste na cozinha do cliente; preço vem da rede. Não prometer margem nem número de pratos sem dados reais.</p>
+      <div class="calc2" data-calc data-a="dir" style="--d:2">
+        <span class="rot">Ficha P11</span>
+        <div class="res2"><b data-r="custo">R$ 4,09</b><span>por prato</span><em><b data-r="pratos">11</b> pratos/pacote</em></div>
+        <div class="campos">
+          <label>Preço (R$)<input type="number" step="0.1" value="45" data-c="preco"></label>
+          <label>Peso (g)<input type="number" step="50" value="1000" data-c="peso"></label>
+          <label>Peso útil (g)<input type="number" step="50" value="900" data-c="util"></label>
+          <label>Carne/prato (g)<input type="number" step="10" value="80" data-c="porcao"></label>
         </div>
       </div>
     </div>
-    <p class="fonte">Fonte: planejamento 75 LAB e Vouchtrade sobre o briefing (B2B em C&amp;C). Mão de obra, deslocamento, cozinha externa e crédito comercial não estão no valor por sessão.</p>
+    <p class="fonte">Fonte: planejamento 75 LAB e Vouchtrade sobre o briefing (B2B em C&amp;C). Calculadora com valores de exemplo; peso útil e porção vêm do teste na cozinha do cliente.</p>
     <aside class="roteiro" hidden>A quarta ativação é profissional, no cash and carry. O público é restaurante de refeição, marmitaria, rotisseria e quem faz recheio. O argumento é custo por prato e padrão. São cinco passos: a rede identifica clientes, a equipe apresenta um SKU e uma aplicação, o profissional faz o teste com a ficha, o comercial acompanha em sete dias e medimos o segundo pedido em 30 e 60 dias. Ao lado está a calculadora da ficha: muda o preço, o peso útil ou a porção e ela calcula os pratos e o custo da carne por prato. Os números são de exemplo; os reais saem do teste. São 12 sessões de R$ 1.200, R$ 14.400.</aside>
   </section>

@@ -1,0 +1,215 @@
+
+/* ===== v2 · Como (telas 14 a 22): layouts próprios por tela ===== */
+.tela .a2-tt{display:flex;flex-direction:column;gap:14px}
+.tela .at-tit .v-loc{align-self:flex-start}
+
+
+/* 14 · espaço da refeição: corredor de quatro cross */
+.tela.a2v .a2-fundo{right:-30px;top:96px;font-size:250px;color:var(--ink)}
+.tela .a2-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.tela .a2-topo .at-tit{align-items:flex-end}
+.tela .a2-topo .at-tit b{font-size:150px;line-height:.72}
+.tela .a2-corredor{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tela .a2-corredor .v-vaga.alta{height:100%;min-height:0}
+.tela .a2-corredor .v-vaga b{font-size:26px}
+.tela .a2-pe{display:flex;gap:18px;align-items:baseline;font-size:15px}
+
+
+/* 15 · segunda receita: linha do tempo que se desenha */
+.tela.a3v .a3-fundo{right:-20px;bottom:56px;font-size:240px;color:var(--ink);opacity:.07}
+.tela.a3v .at-tit b{font-size:150px;line-height:.72}
+.tela.a3v .at-tit{align-items:flex-end}
+.tela .v-tempo{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-content:center}
+.tela .v-tempo .trilho{position:absolute;left:0;right:0;height:4px;background:var(--ink);top:calc(50% - 2px)}
+.tela .v-tempo>div{display:grid;grid-template-rows:1fr auto 1fr;align-items:center;justify-items:start;gap:14px;height:170px;position:relative}
+.tela .v-tempo>div b{align-self:end;font-family:var(--titulo);font-weight:900;font-size:40px;line-height:.9}
+.tela .v-tempo>div i{width:26px;height:26px;border-radius:50%;background:var(--vm);border:5px solid var(--ink)}
+.tela .v-tempo>div h3{align-self:start;font-size:24px}
+.tela .v-tempo>div:last-child i{background:var(--ink);width:34px;height:34px}
+.tela .a3-base{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.tela .a3-meta{display:flex;align-items:baseline;gap:18px}
+.tela .a3-meta b{font-family:var(--titulo);font-weight:900;font-size:120px;line-height:.8;color:var(--vm)}
+.tela .a3-meta span{font-family:var(--titulo);font-weight:700;font-size:26px;text-transform:uppercase;max-width:200px;line-height:1}
+
+
+/* 16 · cozinha profissional: palco da calculadora */
+.tela .a4-g{flex-direction:row;gap:64px;align-items:stretch}
+.tela .a4-esq{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;min-width:0}
+.tela.a4v .at-tit{align-items:flex-end}
+.tela.a4v .at-tit b{font-size:150px;line-height:.72}
+.tela.a4v .at-tit h2{font-size:50px}
+.tela .a4-passos{list-style:none;display:flex;gap:10px;flex-wrap:wrap}
+.tela .a4-passos li{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:800;font-size:22px;text-transform:uppercase;padding:8px 14px 8px 8px;background:rgba(247,242,232,.07)}
+.tela .a4-passos li span{width:30px;height:30px;display:grid;place-items:center;background:var(--am);color:var(--ink);font-weight:900;font-size:18px}
+.tela .calc2{flex:0 0 540px;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:40px 44px;background:var(--paper);color:var(--ink);position:relative}
+.tela .calc2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--am)}
+.tela .calc2 .rot{color:var(--vm)}
+.tela .calc2 .res2{display:flex;flex-direction:column;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:24px}
+.tela .calc2 .res2>b{font-family:var(--titulo);font-weight:900;font-size:118px;line-height:.82;color:var(--vm);letter-spacing:-.02em}
+.tela .calc2 .res2>span{font-family:var(--titulo);font-weight:800;font-size:26px;text-transform:uppercase}
+.tela .calc2 .res2 em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;opacity:.65}
+.tela .calc2 .res2 em b{font-size:inherit}
+.tela .calc2 .campos{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.tela .calc2 label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.tela .calc2 input{font-family:var(--titulo);font-weight:800;font-size:34px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid rgba(16,17,47,.3);padding:2px 0;width:100%;outline:none}
+.tela .calc2 input:focus{border-color:var(--vm)}
+
+
+/* 17 · comunicação: a letra encolhe com a distância */
+.tela .v-dist{display:grid;grid-template-columns:repeat(4,1fr);align-content:center;gap:0}
+.tela .v-dist>div{display:flex;flex-direction:column;gap:12px;padding-right:0}
+.tela .v-dist .aa{height:200px;display:flex;align-items:flex-end;font-family:var(--titulo);font-weight:900;line-height:.78;color:var(--ink);padding-left:4px}
+.tela .v-dist>div:first-child .aa{color:var(--vm)}
+.tela .v-dist .tk{display:block;height:3px;background:var(--ink);position:relative;width:100%;margin:8px 0 6px}
+.tela .v-dist .tk::before{content:'';position:absolute;left:0;top:-8px;width:4px;height:19px;background:var(--vm)}
+.tela .v-dist b{font-family:var(--titulo);font-weight:900;font-size:40px;line-height:.9}
+.tela .v-dist h3{font-size:22px}
+.tela .v-dist small{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+
+
+/* 18 · peças: parede de doze vagas */
+.tela.pecv .pec-fundo{right:-24px;bottom:-70px;font-size:560px;color:var(--ink);opacity:.05}
+.tela .pec-g{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:14px}
+.tela .pec-g>div{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tela .pec-g>div.canal{background:rgba(16,17,47,.06);padding:12px;margin:-12px -12px -12px 6px}
+.tela .pec-g h3{font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.tela .pec-g .v-vaga{flex:1;min-height:0}
+.tela .pec-g .v-vaga b{font-size:18px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.tela .pec-g .v-vaga b em{font-style:normal;font-size:30px;color:var(--vm);line-height:.9}
+.tela .pec-g .canal .v-vaga{flex-direction:row;gap:12px;justify-content:flex-start;text-align:left}
+.tela .pec-g .canal .v-vaga b{flex-direction:row;align-items:baseline;gap:10px;font-size:16px}
+.tela .pec-g .canal .v-vaga b em{font-size:22px}
+
+
+/* 19 · canais: cinco colunas */
+.tela .can-bar{display:flex;align-items:center;gap:16px}
+.tela .can-bar>div{flex:1;display:flex;height:34px}
+.tela .can-bar i{font-style:normal;display:flex;align-items:center;padding:0 12px;font-family:var(--titulo);font-weight:900;font-size:20px}
+.tela .can-bar i:nth-child(1){background:var(--am);color:var(--ink)}
+.tela .can-bar i:nth-child(2){background:var(--vm);color:#fff}
+.tela .can-bar i:nth-child(3){background:var(--paper);color:var(--ink)}
+.tela .can-bar>span{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.tela .can-g{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-content:center}
+.tela .can-g>div{display:flex;flex-direction:column;gap:12px;padding:6px 24px;border-left:1px solid rgba(247,242,232,.2)}
+.tela .can-g>div:first-child{border-left:0;padding-left:0}
+.tela .can-g .ico{width:46px;height:46px}
+.tela .can-g h3{font-size:30px}
+.tela .can-g p{font-size:16px;opacity:.75;margin-top:-6px}
+.tela .can-g .v-chips span{font-size:13px}
+
+
+/* 20 · mapa: o percurso se desenha */
+.tela .map2{flex-direction:row;gap:56px;align-items:stretch}
+.tela .map2 svg.planta{flex:0 0 700px;height:100%;max-height:none;min-height:0}
+.tela .map-dir{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;min-width:0}
+.tela .zonas2{display:flex;flex-direction:column;gap:0}
+.tela .zonas2>div{display:grid;grid-template-columns:54px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.tela .zonas2>div:first-child{border-top:1px solid var(--linha)}
+.tela .zonas2 .le{width:54px;height:54px;display:grid;place-items:center;font-family:var(--titulo);font-weight:900;font-size:32px}
+.tela .zonas2 .le.vm{background:var(--vm);color:#fff}
+.tela .zonas2 .le.am{background:var(--am);color:var(--ink)}
+.tela .zonas2 .le.nv{background:var(--ink);color:var(--am)}
+.tela .zonas2 .le.br{background:var(--branco);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.tela .zonas2 h3{font-size:26px}
+.tela .zonas2 .pc{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.06em;opacity:.7}
+.tela.mapv .pino{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) 1.7s}
+.tela.mapv.ativa .pino{transform:none}
+.pdf .tela.mapv .pino,.cel .tela.mapv .pino{transform:none!important;transition:none!important}
+
+
+/* 21 · gôndola: render sangrando à direita */
+.tela.gonv .gon-vaga{position:absolute;top:0;right:0;bottom:0;width:40%;z-index:1;border-width:0 0 0 2px}
+.tela .gon-esq{right:calc(40% + 64px);justify-content:center;gap:30px}
+.tela .gon-eq{display:flex;align-items:center;gap:18px}
+.tela .gon-eq>b{font-family:var(--titulo);font-weight:900;font-size:40px;text-transform:uppercase;color:var(--vm)}
+.tela .gon-eq>i{font-style:normal;font-family:var(--titulo);font-size:34px;opacity:.5}
+.tela .gon-eq>span{display:flex;flex-direction:column;align-items:center;font-family:var(--titulo);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.1}
+.tela .gon-eq u{text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.tela .gon-ck{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px}
+.tela .gon-ck li{display:flex;align-items:center;gap:8px;font-family:var(--titulo);font-weight:800;font-size:22px;text-transform:uppercase}
+.tela .gon-ck svg{width:22px;height:22px;color:var(--vm)}
+
+
+/* 22 · calendário: ritmo de doze meses */
+.tela .ritmo{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr;gap:12px;position:relative}
+.tela .ritmo>div{grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:10px;height:100%;min-height:0}
+.tela .ritmo .bar{display:block;height:calc(var(--h) * .78);background:rgba(16,17,47,.14)}
+.tela .ritmo .pil .bar{background:var(--ink-2)}
+.tela .ritmo .onda .bar{background:var(--vm)}
+.tela .ritmo>div:nth-child(8) .bar{background:var(--am)}
+.tela .ritmo b{font-family:var(--titulo);font-weight:900;font-size:24px;text-transform:uppercase;text-align:center}
+.tela .ritmo .o{font-family:var(--titulo);font-weight:800;font-size:20px;text-transform:uppercase;text-align:center;color:var(--vm);min-height:20px}
+.tela .ritmo .pil-faixa{grid-column:2/5;grid-row:1;align-self:end;margin-bottom:calc(42% * .78 + 54px);border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+
+
+/* celular */
+.cel .tela .a2-topo,.cel .tela .a3-base,.cel .tela .a4-g,.cel .tela .map2{flex-direction:column;align-items:flex-start;gap:16px}
+.cel .tela .at-tit b,.cel .tela .a2-topo .at-tit b,.cel .tela.a3v .at-tit b,.cel .tela.a4v .at-tit b{font-size:80px}
+.cel .tela .a2-corredor{grid-template-columns:1fr 1fr}
+.cel .tela .a2-corredor .v-vaga{min-height:150px}
+.cel .tela .a2-pe{flex-direction:column;gap:4px}
+.cel .tela .v-tempo{grid-template-columns:1fr;gap:6px}
+.cel .tela .v-tempo .trilho{display:none}
+.cel .tela .v-tempo>div{height:auto;grid-template-rows:auto;grid-template-columns:auto 1fr;display:grid;gap:4px 12px}
+.cel .tela .v-tempo>div i{grid-row:1/3;grid-column:1}
+.cel .tela .v-tempo>div b{font-size:28px}
+.cel .tela .a3-meta{flex-direction:column;gap:6px}
+.cel .tela .a3-meta b{font-size:72px}
+.cel .tela .calc2{flex:none;width:100%;padding:24px 20px}
+.cel .tela .calc2 .res2>b{font-size:72px}
+.cel .tela .calc2 .campos{grid-template-columns:1fr}
+.cel .tela .v-dist{grid-template-columns:1fr;gap:22px}
+.cel .tela .v-dist .aa{height:auto}
+.cel .tela .pec-g{grid-template-columns:1fr 1fr}
+.cel .tela .pec-g>div.canal{margin:0;grid-column:1/3}
+.cel .tela .pec-g .v-vaga{min-height:90px}
+.cel .tela .can-g{grid-template-columns:1fr;gap:18px}
+.cel .tela .can-g>div{border-left:0;padding:0}
+.cel .tela .map2 svg.planta{flex:none;width:100%;height:auto}
+.cel .tela.gonv .gon-vaga{position:relative;width:100%;height:240px;border-width:2px}
+.cel .tela .gon-esq{right:auto}
+.cel .tela .gon-eq{flex-wrap:wrap}
+.cel .tela .ritmo{grid-template-columns:repeat(6,1fr);grid-template-rows:auto;height:auto}
+.cel .tela .ritmo>div{grid-row:auto;height:200px}
+.cel .tela .ritmo .pil-faixa{display:none}
+.cel .tela .ritmo .o{font-size:13px}
+.cel .tela .v-loc{flex-wrap:wrap}
+.tela .v-tempo>div b{order:0}.tela .v-tempo>div i{order:1}.tela .v-tempo>div h3{order:2}
+.tela.a3v .a3-fundo{top:118px;bottom:auto;right:-20px;font-size:230px}
+.tela.a2v .a2-fundo{top:auto;bottom:70px;left:60px;right:auto;font-size:300px;opacity:.05}
+.tela.v .calc2 .rot{color:var(--vm)}
+.tela .v-dist .aa{height:250px}
+.cel .tela .v-dist .aa{height:auto}
+.tela .can-g{align-content:center}
+.tela .can-g>div{gap:16px;padding:10px 28px}
+.tela .can-g .ico{width:64px;height:64px}
+.tela .can-g h3{font-size:40px}
+.tela .can-g p{font-size:20px}
+.tela .can-g .v-chips span{font-size:15px;padding:7px 12px 6px}
+.tela .can-bar>div{height:44px}
+.tela .can-bar i{font-size:24px}
+.tela .v-tempo>div{height:220px}
+.tela .v-tempo>div b{font-size:54px}
+.tela .v-tempo>div i{width:32px;height:32px}
+.tela .v-tempo>div h3{font-size:28px}
+.tela .ritmo .pil-faixa{position:absolute;grid-column:auto;grid-row:auto;margin:0;left:calc((100% - 132px) / 12 + 12px);width:calc((100% - 132px) / 4 + 24px);bottom:calc(33% + 70px)}
+.tela.gonv .gon-vaga i{top:118px}
+.tela .gon-esq h2{font-size:58px}
+.tela .gon-ck svg{width:24px;height:24px}
+.tela.a2v .a2-fundo{display:none}
+/* legibilidade: tamanhos mínimos, opacidade e contraste nas telas 14 a 22 */
+.tela .calc2 label{font-size:13px;opacity:1}
+.tela .calc2 .res2 em{font-size:14px;opacity:1;color:var(--ink)}
+.tela.v .calc2 .rot,.tela .calc2 .res2>b{color:var(--vm-2)}
+.tela .v-dist small{font-size:14px;opacity:.85}
+.tela .v-dist>div:first-child .aa{color:var(--vm-2)}
+.tela .can-bar>span{font-size:13px;opacity:.9}
+.tela .can-g p{opacity:.9}
+.tela .zonas2 .pc{opacity:1;font-size:14px}
+.tela .gon-eq>i{opacity:.85}
+.tela .gon-eq>b{color:var(--vm-2)}
+.tela .ritmo .pil-faixa{font-size:13px}
+.tela .ritmo .o{color:var(--vm-2)}
+.tela .pec-g .v-vaga b em,.tela .pec-g .canal .v-vaga b em{color:var(--vm-2)}
+.tela.a3v .a3-meta b{color:var(--ink)}
+.tela.a3v .v-conta .res b{color:var(--ink)}

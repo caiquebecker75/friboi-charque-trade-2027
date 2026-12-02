@@ -1,0 +1,93 @@
+
+/* ===== celular e tablet estreito: telas empilhadas, sem escala e sem rolagem lateral ===== */
+html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
+.cel #wrap{position:static;overflow:visible;background:none}
+.cel #stage{position:static;width:auto;height:auto;margin:0;transform:none!important;overflow:visible}
+.cel .tela{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;filter:none;transition:none;padding:22px 20px 34px;min-height:0;overflow:hidden}
+.cel .tela::before,.cel .tela::after,.cel .grao,.cel #topoBt,.cel #rodape,.cel #cursor,.cel #anel,.cel #fala,.cel #fio,.cel .clique,.cel .liga{display:none!important}
+.cel .anima{opacity:1;transform:none;transition:none}
+.cel .tela>.marcas,.cel .tela>.miolo,.cel .tela>.fonte,.cel .miolo{position:static;inset:auto;width:auto;max-width:100%}
+.cel .marcas{height:auto;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.cel .marcas .eyebrow{margin-right:0}
+.cel .marcas .par img.bd{height:30px}.cel .marcas .par img.lab{height:13px}
+.cel h1{font-size:46px!important}
+.cel h2,.cel .cab h2,.cel .cab.lado h2{font-size:34px!important;max-width:100%!important}
+.cel h3{font-size:22px!important}
+.cel .lead,.cel .txt,.cel p,.cel dd,.cel li,.cel td{font-size:15.5px!important}
+.cel .fonte{display:block;margin-top:18px;font-size:11px!important}
+.cel img{max-width:100%;height:auto}
+.cel .miolo{display:flex;flex-direction:column;gap:18px}
+.cel .cab.lado{flex-direction:column;align-items:flex-start;gap:12px}
+/* toda grade vira pilha */
+.cel .g2,.cel .g3,.cel .g4,.cel .g5,.cel .g6,.cel .ob-g,.cel .obj .provas,.cel .fat-g,.cel .mer-g,.cel .mer .grandes,.cel .ins-g,.cel .ins .fogg,.cel .dia .alavancas,.cel .dia .prior,.cel .reg-g,.cel .trilha8,.cel .perfis,.cel .pla-g,.cel .mapa3,.cel .ats,.cel .camadas,.cel .fam,.cel .pro-g,.cel .a1-g,.cel .a1 .mom,.cel .a1 .regras,.cel .a2-p,.cel .a3 .tl,.cel .a3-g,.cel .a4-g,.cel .entregas,.cel .com-g,.cel .hier,.cel .pp,.cel .pc1,.cel .can-top,.cel .cp,.cel .map-g,.cel .alt,.cel .gon-g,.cel .cond,.cel .meses,.cel .faixas,.cel .rodape-c,.cel .pil-g,.cel .fases,.cel .tres,.cel .qr-g,.cel .med-g,.cel .inv-g,.cel .gov-g,.cel .semanas,.cel .fim-g{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;height:auto!important}
+.cel .a3 .tl div::before{display:none}
+.cel .meses{grid-template-columns:1fr 1fr!important}
+.cel .faixas{display:none!important}
+.cel .dia .prior{height:auto}.cel .dia .prior div{height:auto!important}
+.cel .uf-map{transform:scale(.6);transform-origin:0 0;height:340px!important;margin-bottom:-10px}
+.cel .mer .reg div{grid-template-columns:90px 1fr 48px}
+.cel .dia .bar-l{grid-template-columns:1fr;gap:4px}
+.cel .abas-bts{display:none}
+.cel .painel{display:block!important;margin-bottom:22px;border-left:3px solid var(--am);padding-left:12px}
+.cel .paineis,.cel .abas-wrap,.cel .painel{height:auto!important}
+.cel .tb{table-layout:fixed;width:100%}
+.cel .tb td,.cel .tb th{overflow-wrap:anywhere;padding:8px 6px!important}
+.cel .conta{flex-wrap:wrap}
+.cel .conta>div b{font-size:26px}
+.cel .formula .f{min-width:0!important}
+.cel .at-cab{flex-direction:column;align-items:flex-start}
+.cel .at-cab>div{flex-direction:column;align-items:flex-start!important}
+.cel .at-num b{font-size:80px}
+.cel .rend,.cel .a2-p .rend,.cel .gon .rend,.cel .a1 .rend{height:380px;position:relative}
+.cel .can .cp .img-c{min-height:260px}
+.cel .capa1 .prato{position:relative;left:auto;top:auto;width:100%;margin:10px 0}
+.cel .capa1 .raios,.cel .capa1 .fumaca,.cel .capa1 .p100{display:none}
+.cel .capa1 .selo{position:static;width:260px}
+.cel .capa1 .texto{position:static;width:auto}
+.cel .capa1 .pincel{position:static;width:100%;margin-top:18px}
+.cel .ins .foto{height:360px}
+.cel .ins h2{font-size:44px!important}
+.cel .pla .selo-g{width:280px;margin-left:0}
+.cel .nom .alerta{display:flex;flex-direction:column}
+.cel .qrs .cel-m{flex-direction:column}
+.cel .map svg.planta{height:auto}
+.cel .inv .cen-bts{flex-wrap:wrap}
+.cel .inv .ln{grid-template-columns:1fr 90px}
+.cel .inv .ln .bar{grid-column:1/3;grid-row:2}
+.cel .inv .tot{flex-direction:column;align-items:flex-start;gap:8px}
+.cel .inv .tot b{font-size:52px}
+.cel .fim h2{font-size:44px!important}
+.cel .fim .rodape{flex-direction:column;align-items:flex-start;gap:12px}
+.cel .fim .rodape small{text-align:left}
+.cel .pec .pc1 .art img{max-height:360px}
+.cel .a3 .cartoes img{width:46%}
+/* 02 quem somos */
+.cel .q-uma h2,.cel .q-uma .modelos,.cel .q-uma .provas,.cel .q-uma .q-logos{position:static;margin-top:16px}
+.cel .q-uma .logos{grid-template-columns:repeat(3,1fr)}
+.cel .q-uma .modelos .seq{flex-wrap:wrap}
+.cel .q-uma .provas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cel #wipe,.cel #faixas,.cel #sumario,.cel #caixa:not(.aberta){display:none!important}
+.cel .uf-map{transform:none;zoom:.6;height:560px!important;margin-bottom:0}
+.cel .mer-g>div,.cel .mer .dir{min-width:0}
+.cel .capa1 .prato{animation:none;transform:none}
+.cel .k,.cel .obj .prova .peca,.cel .capa1 .pincel,.cel .q-uma .provas>div>span,.cel .q-uma .q-eb,.cel .mer .leg,.cel .precisa,.cel .obj .dec dt,.cel .chip,.cel .papel,.cel .ev,.cel .estado,.cel .regra,.cel .pcs,.cel .med,.cel .legenda,.cel figcaption,.cel .tag,.cel .aviso,.cel small,.cel .cod,.cel .rot span,.cel .selo-o,.cel .apoio,.cel .corte span,.cel .tb th,.cel .at-num span{font-size:14px!important}
+.cel .tela *{min-width:0}
+.cel .matriz span,.cel .conta>div span,.cel .can .kit span{font-size:14px!important}
+.cel .formula{flex-direction:column;align-items:stretch}
+.cel .formula .op{text-align:center}
+.cel .inv .eq .kg span,.cel .botao{font-size:14px!important}
+.cel .q-uma .seq{flex-wrap:wrap;gap:6px}
+.cel .q-uma .seq span{flex:1 1 40%;font-size:15px!important;padding:10px 14px}
+.cel .fat .ponte{flex-direction:column;align-items:flex-start;gap:6px}
+.cel .tb th[style]{width:auto!important}
+.cel .nom .tb,.cel .nom .tb thead,.cel .nom .tb tbody{display:block}
+.cel .nom .tb tr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border-bottom:1px solid rgba(16,17,47,.15);padding:8px 0}
+.cel .nom .tb thead th:first-child{display:none}
+.cel .nom .tb td:first-child{grid-column:1/3;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px!important;color:var(--vm);padding-bottom:2px!important}
+.cel .nom .tb td[colspan]{grid-column:1/3}
+.cel .nom .tb td,.cel .nom .tb th{border:0!important;overflow-wrap:normal}
+.cel .pec .pc1 .ficha,.cel .pec .pc1:has(img.larga) .ficha{display:flex!important;flex-direction:column;gap:6px}
+.cel .pec .pc1 .ficha dl{display:grid!important;grid-template-columns:84px 1fr!important;grid-column:auto!important;grid-row:auto!important}
+.cel .pec .pc1 .art img,.cel .pec .pc1 .art img.vertical{width:100%!important;max-width:100%!important;max-height:none!important;height:auto}
+.cel .med .aud .barra{display:grid;grid-template-columns:1fr 1fr 1fr;height:auto}
+.cel .med .aud .barra div{padding:8px;border-bottom:2px solid var(--ink);font-size:13px!important}

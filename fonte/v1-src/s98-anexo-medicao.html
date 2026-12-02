@@ -1,0 +1,41 @@
+
+  <!-- 25 · mensuração e auditoria de execução -->
+  <section class="tela papel med" data-parte="0" data-titulo="A8 · Indicadores e auditoria" data-tela="anx-medicao" data-capitulo="Anexo">
+    {{marcas claro|(A8)|Anexo · Indicadores e auditoria}}
+    <div class="miolo">
+      <div class="cab">
+        <span class="tag anima">Mensuração</span>
+        <h2 class="anima d1">Separar execução, venda, experiência <em>e recompra de verdade.</em></h2>
+      </div>
+      <div class="med-g">
+        <table class="tb anima d2">
+          <thead><tr><th>Indicador</th><th>Definição e fonte</th><th>Frequência</th></tr></thead>
+          <tbody>
+            <tr><td>Sell-out normalizado</td><td>Kg e unidades por loja, semana e SKU; dados da rede</td><td>Semanal</td></tr>
+            <tr><td>Volume incremental</td><td>Venda observada menos contrafactual estimado, em kg</td><td>Mensal</td></tr>
+            <tr><td>Contribuição incremental</td><td>Kg adicionais × contribuição por kg, menos o custo total da ação</td><td>Onda</td></tr>
+            <tr><td>Recompra 30 e 60 dias</td><td>Compradores que voltaram ÷ elegíveis com janela completa</td><td>Coorte</td></tr>
+            <tr><td>Cesta conjunta</td><td>Compras com SKU e complemento ÷ compras com SKU rastreáveis</td><td>Onda</td></tr>
+            <tr><td>Execução</td><td>Lojas conformes ÷ lojas auditadas, com a cobertura da auditoria</td><td>Semanal</td></tr>
+            <tr><td>Interação de conteúdo</td><td>Sessões, preparo e segunda receita; não são pessoas únicas</td><td>Semanal</td></tr>
+            <tr><td>B2B</td><td>Clientes com segundo pedido ÷ clientes com primeiro pedido e 60 dias</td><td>Coorte</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="upl anima d3">
+            <span class="k">Uplift ajustado, ao fim de cada onda</span>
+            <div class="fr"><div class="div"><span>tratadas pós</span><i></i><span>tratadas pré</span></div><span>÷</span><div class="div"><span>controle pós</span><i></i><span>controle pré</span></div><span class="eq">− 1</span></div>
+            <p>Estimativa por pares, com tendência anterior comparada. Reconciliar EAN, corte e gramatura; registrar preço, promoção, feriado e ruptura. Pré-período zero pede diferença absoluta.</p>
+          </div>
+          <div class="aud anima d4">
+            <span class="k">Auditoria de execução por loja · 100 pontos</span>
+            <div class="barra"><div><b>25</b>Produto disponível</div><div><b>20</b>Preço certo</div><div><b>20</b>Peça aprovada</div><div><b>15</b>Posição e leitura</div><div><b>10</b>QR</div><div><b>10</b>Reposição</div></div>
+            <div class="corte"><span>90 pontos: loja elegível à ativação</span></div>
+            <p class="txt" style="font-size:14px;margin-top:6px"><b>Impeditivos mesmo com nota alta:</b> produto errado, preço divergente ou promessa não aprovada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fonte">Fonte: planejamento 75 LAB e Vouchtrade. Sem dados identificados de compra, a recompra é reportada como não mensurável diretamente; crescimento da loja e resgate de cupom não substituem a taxa real de compradores que voltaram.</p>
+    <aside class="roteiro" hidden>Na medição, separamos quatro coisas que costumam se misturar: execução, venda incremental, experiência e recompra. O sell-out é semanal por loja e SKU. O uplift compara tratadas e controle antes e depois, ao fim de cada onda. A contribuição desconta o custo total da ação. A recompra só vale com comprador identificado e janela completa; sem isso, dizemos que não é mensurável, em vez de chamar resgate de cupom de recompra. E a execução tem uma nota de 100 pontos por loja: produto, preço, peça, posição, QR e reposição. Com 90 pontos a loja pode ser ativada; produto errado ou preço divergente bloqueia mesmo com nota alta.</aside>
+  </section>

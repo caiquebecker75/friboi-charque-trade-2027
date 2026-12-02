@@ -1192,6 +1192,53 @@ svg.ico use{stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoff
 .tela .pec-g .v-vaga b em,.tela .pec-g .canal .v-vaga b em{color:var(--vm-2)}
 .tela.a3v .a3-meta b{color:var(--ink)}
 .tela.a3v .v-conta .res b{color:var(--ink)}
+/* ===== tela 21b · enxoval de PDV (93 itens, leves e pesadas) ===== */
+.tela.enx{--c1:var(--am);--c2:var(--am-2);--c3:var(--vm);--c4:var(--lar);--c5:var(--paper);--c6:#C9BFAE;--c7:#9EA2E8}
+.tela.enx .v-corpo{justify-content:center;gap:30px}
+.tela.enx .enx-heroi{display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center}
+.tela.enx .v-num b{font-size:150px}
+.tela.enx .v-num>span{font-size:17px;margin-top:12px;opacity:.9}
+.tela.enx .enx-barra{display:flex;flex-direction:column;gap:12px}
+.tela.enx .enx-seg{display:flex;height:84px;gap:4px}
+.tela.enx .enx-seg i{flex:var(--g) 1 0;display:flex;align-items:flex-end;padding:0 0 10px 12px;font-style:normal;min-width:0}
+.tela.enx .enx-seg b{font-family:var(--titulo);font-weight:900;font-size:34px;line-height:1;color:var(--ink)}
+.tela.enx .enx-seg .s3 b{color:var(--branco)}
+.tela.enx .enx-chave{display:flex;gap:4px}
+.tela.enx .enx-chave span{flex:var(--g) 1 0;min-width:0;border:2px solid rgba(247,242,232,.55);border-bottom:0;padding:10px 12px 0;font-size:14px;line-height:1.3}
+.tela.enx .enx-chave span:nth-child(2){border-color:var(--vm)}
+.tela.enx .enx-chave b{display:block;font-family:var(--titulo);font-weight:800;font-size:18px;text-transform:uppercase;color:var(--am)}
+.tela.enx .enx-fam{display:grid;grid-template-columns:repeat(7,1fr);gap:20px}
+.tela.enx .enx-fam>div{border-top:6px solid var(--c);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.tela.enx .enx-fam small{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.06em;opacity:.85}
+.tela.enx .enx-fam h3{font-size:22px}
+.tela.enx .enx-fam p{font-size:15px;line-height:1.4;opacity:.88}
+.tela.enx .s1{--c:var(--c1)}.tela.enx .s2{--c:var(--c2)}.tela.enx .s3{--c:var(--c3)}.tela.enx .s4{--c:var(--c4)}.tela.enx .s5{--c:var(--c5)}.tela.enx .s6{--c:var(--c6)}.tela.enx .s7{--c:var(--c7)}
+.tela.enx .enx-seg i{background:var(--c)}
+.tela.enx .enx-kits{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.tela.enx .enx-kits .v-chips span{font-size:13px}
+
+/* celular */
+.cel .tela.enx .enx-heroi{grid-template-columns:1fr;gap:20px}
+.cel .tela.enx .v-num b{font-size:96px}
+.cel .tela.enx .enx-seg{height:56px;gap:2px}
+.cel .tela.enx .enx-seg i{padding:0 0 6px 5px}
+.cel .tela.enx .enx-seg b{font-size:17px}
+.cel .tela.enx .enx-chave span{padding:8px 6px 0;font-size:13px}
+.cel .tela.enx .enx-chave b{font-size:14px}
+.cel .tela.enx .enx-fam{grid-template-columns:repeat(2,1fr);gap:18px}
+.cel .tela.enx .enx-kits{flex-direction:column;align-items:flex-start;gap:10px}
+/* número herói: o span do contador herda o tamanho; mais escala no palco */
+.tela.enx .v-num b span{display:inline;font-size:inherit;margin:0;max-width:none;line-height:inherit}
+.tela.enx .v-corpo{gap:36px}
+.tela.enx .enx-seg{height:112px}
+.tela.enx .enx-seg b{font-size:42px}
+.tela.enx .enx-chave span{font-size:15px}
+.tela.enx .enx-chave b{font-size:20px}
+.tela.enx .enx-fam h3{font-size:24px}
+.tela.enx .enx-fam p{font-size:16px}
+.cel .tela.enx .enx-seg{height:56px}
+.cel .tela.enx .enx-seg b{font-size:17px}
+.cel .tela.enx .v-num b{font-size:96px}
 
 /* ===== v2 · execução (s23 a s28) e anexo (s90+) ===== */
 

@@ -1,13 +1,13 @@
 # Friboi × 75 LAB + Vouchtrade · Charque e Jerked Beef · Trade 2027
 
 Apresentação em HTML do plano anual "Almoço da Semana" para a reunião de 11/12/2026 (14h) com Ana Carolina Rosa El Chacra.
-Versão 2 (02/12/2026): 28 telas principais, uma ideia por tela, sem abas, com entrada animada por elemento, e 8 telas de anexo técnico (A1 a A7). Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
+Versão 2 (02/12/2026): 29 telas principais, uma ideia por tela, sem abas, com entrada animada por elemento, e 8 telas de anexo técnico (A1 a A7). Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
 
 ## Abrir
 
 - Publicada: https://projetos.75lab.com.br/friboi-charque-trade-2027/ (repositório público caiquebecker75/friboi-charque-trade-2027, GitHub Pages na main). Para atualizar: build, commit e push.
 - Apresentação: abrir `index.html` no navegador. Setas ou clique avançam; `M` abre o sumário; `N` mostra o roteiro de fala; `Home` e `End` vão para a primeira e a última tela.
-- PDF: `friboi-charque-75lab-trade-2027.pdf` (37 páginas: capa com QR e link, mais uma por tela).
+- PDF: `friboi-charque-75lab-trade-2027.pdf` (38 páginas: capa com QR e link, mais uma por tela).
 - Algumas telas revelam blocos por clique (seta ou espaço); o contador mostra pontos enquanto falta bloco.
 - Celular: abaixo de 900 px as telas viram blocos empilhados, sem rolagem lateral.
 
@@ -15,7 +15,7 @@ Versão 2 (02/12/2026): 28 telas principais, uma ideia por tela, sem abas, com e
 
 | Pasta | O que tem |
 |---|---|
-| `src/` | Fonte das telas (`s01-capa.html` a `s28-fim.html`), `shell.html`, CSS (`base`, `quem`, `telas`, `celular`) e `deck.js` |
+| `src/` | Fonte das telas (`s01-capa.html` a `s28-fim.html`, mais `s21b-enxoval.html`), `shell.html`, CSS (`base`, `quem`, `telas`, `celular`) e `deck.js` |
 | `assets/` | Gerado pelo build (`deck.css`, `deck.js`) e imagens: `kv/`, `pecas/` (P01 a P12, selo, balcão), `3d/` (renders Blender), `fotos/`, `prod/`, `logos/`, `clientes/`, `img/` (QR) |
 | `fonte/` | Scripts: build, PDF, artes, checagens, Blender |
 | `material/` | Briefing, e-mail, treinamento, KVs e o planejamento original. **Confidencial: não publicar.** |
@@ -45,7 +45,7 @@ O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continu
 ## Padrão visual da versão 2
 
 - `src/v2.css`: componentes (`.v-corpo`, `.v-tres`, `.v-linha`, `.v-num`, `.v-conta`, `.v-vaga`, `.v-loc`, `.v-anexo`, `.v-tb`), movimento (`data-a="sobe|esq|dir|zoom|cortina|risca"` com `--d`, `.v-ken`, `.v-desenha`, `.v-cresce-h/w`) e mínimos de legibilidade. Carrega por último.
-- `src/v2-como.css` e `src/v2-exec.css`: telas 14 a 22 e 23 a 28 mais anexo.
+- `src/v2-como.css`, `src/v2-enx.css` e `src/v2-exec.css`: telas 14 a 21, a tela do enxoval (22) e as telas 23 a 29 mais anexo.
 - `node fonte/legivel.mjs "file://$PWD/index.html"`: confere texto abaixo de 13 px e contraste abaixo de 4,5:1 em todas as telas.
 - Fonte das telas da versão 1: `fonte/v1-src/`.
 
@@ -60,7 +60,7 @@ O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continu
 
 - [ ] Nomenclatura por região validada pela Friboi (tela 11): Charque no Nordeste, chamada "carne seca" para Jerked Beef no Sudeste.
 - [ ] Números da homologação culinária (rendimento após dessalga, porção, tempo): hoje as peças P05 e P06 mostram campos, de propósito.
-- [ ] Cotação real das peças, kits e estruturas (telas 13, 14, 21 e 26 usam custos de referência).
-- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 23).
+- [ ] Cotação real das peças, kits e estruturas (telas 13, 14, 21 e 27 usam custos de referência).
+- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 24).
 - [x] Publicada em 02/12/2026; os QRs já abrem o deck.
 - [x] O `.gitignore` deixa de fora `material/`, `fonte/extraido/` e os `.png` de `assets/3d/` (o deck usa os `.webp`).

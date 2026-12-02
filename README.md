@@ -5,6 +5,7 @@ O motor é o mesmo do deck Bordon v3, com o tema Friboi: palco de 1600 × 900, 2
 
 ## Abrir
 
+- Publicada: https://projetos.75lab.com.br/friboi-charque-trade-2027/ (repositório público caiquebecker75/friboi-charque-trade-2027, GitHub Pages na main). Para atualizar: build, commit e push.
 - Apresentação: abrir `index.html` no navegador. Setas ou clique avançam; `M` abre o sumário; `N` mostra o roteiro de fala; `Home` e `End` vão para a primeira e a última tela.
 - PDF: `friboi-charque-75lab-trade-2027.pdf` (45 páginas: capa com QR e link, mais uma página por aba das telas com abas).
 - Celular: abaixo de 900 px as telas viram blocos empilhados, sem rolagem lateral.
@@ -46,5 +47,5 @@ O motor é o mesmo do deck Bordon v3, com o tema Friboi: palco de 1600 × 900, 2
 - [ ] Números da homologação culinária (rendimento após dessalga, porção, tempo): hoje as peças P05 e P06 mostram campos, de propósito.
 - [ ] Cotação real das peças, kits e estruturas (telas 13, 14, 21 e 26 usam custos de referência).
 - [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 23).
-- [ ] QRs apontam para `https://projetos.75lab.com.br/friboi-charque-trade-2027/`: só funcionam depois de publicar.
-- [ ] Ao publicar, deixar de fora `material/`, `fonte/extraido/` e os `.png` de `assets/3d/` (o deck usa os `.webp`).
+- [x] Publicada em 02/12/2026; os QRs já abrem o deck.
+- [x] O `.gitignore` deixa de fora `material/`, `fonte/extraido/` e os `.png` de `assets/3d/` (o deck usa os `.webp`).

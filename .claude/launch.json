@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "charque", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4791", "--directory", "/Volumes/hd caique becker/Mac Caique/Projetos/friboi-charque-trade-2027"], "port": 4791},
+    {"name": "bordon-ref", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4790", "--directory", "/Volumes/hd caique becker/Mac Caique/Projetos/bordon-enlatados-trade/v3"], "port": 4790}
+  ]
+}

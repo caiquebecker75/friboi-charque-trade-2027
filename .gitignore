@@ -1,0 +1,7 @@
+.DS_Store
+# confidencial do cliente: briefing, e-mail, treinamento
+material/
+# arquivos de trabalho pesados
+fonte/extraido/
+fonte/kv-camadas/
+assets/3d/*.png

@@ -1,17 +1,26 @@
 
-  <!-- 24 · QR de serviço e QR de execução: dois celulares e o QR real no centro -->
-  <section class="tela claro v qr2" data-parte="5" data-titulo="QR de serviço e de execução" data-capitulo="5 · Execução">
-    {{marcas claro|(23)|QR}}
-    <span class="v-fundo" aria-hidden="true">QR</span>
+  <!-- 24 · dois QR reais: consumidor e promotor, cada um com a página no ar -->
+  <section class="tela claro v qr3" data-parte="5" data-titulo="Dois QR: consumidor e promotor" data-capitulo="5 · Execução">
+    {{marcas claro|(25)|QR}}
     <div class="v-corpo">
       <div class="v-loc" data-a="sobe"><span>Execução</span><span>Piloto</span><span class="on">Medição</span><span>Investimento</span><span>Próximos passos</span></div>
-      <h2 data-a="sobe" style="--d:1">Um QR ajuda o shopper. <em>Outro prova a execução.</em></h2>
-      <div class="qr2-g cresce">
-        <figure data-a="esq" style="--d:3"><div class="tel2"><div class="hd"><img src="assets/pecas/arte-selo.webp" alt=""><b>Jerked Beef Friboi</b></div><div class="ct"><img class="f" src="assets/fotos/cubos-cebola.jpg" alt=""><span class="st"><i>1</i>Preparo</span><span class="st"><i>2</i>Porção</span><span class="st"><i>3</i>Próxima receita</span><span class="bt">Ver loja</span></div></div><figcaption><b>Serviço</b>público</figcaption></figure>
-        <div class="qr-teste" data-a="zoom" style="--d:5"><img src="assets/img/qr-deck.svg" alt="QR que abre esta apresentação"><b>Teste agora</b><span>abre esta apresentação</span></div>
-        <figure data-a="dir" style="--d:4"><div class="tel2 campo"><div class="hd"><b>Registro · P05</b></div><div class="ct"><span class="ln2">Instalada<b>12/02</b></span><span class="ln2">Estoque<b>ok</b></span><div class="ft"></div><span class="bt">Registrar visita</span></div></div><figcaption><b>Execução</b>equipe</figcaption></figure>
+      <div class="topo lado"><h2 data-a="sobe" style="--d:1">Dois QR, <em>dois trabalhos.</em></h2><p class="sub" data-a="sobe" style="--d:2">As duas páginas já estão no ar. Aponte a câmera e teste agora.</p></div>
+      <div class="qr3-g cresce">
+        <div class="qr3-lado c" data-a="esq" style="--d:3">
+          <div class="qr3-cod"><span class="qr3-tag">Para quem compra</span><img src="assets/img/qr-consumidor.svg" alt="QR da página do consumidor"><b>QR do consumidor</b><small>na placa P05, no cartão P08 e no shelf talker P29</small></div>
+          <svg class="qr3-seta" viewBox="0 0 90 40" aria-hidden="true"><path class="v-fluxo" d="M2 20H80"/><path d="M70 9l12 11l-12 11" class="qr3-pt"/></svg>
+          <div class="qr3-tel"><div class="tel3 atras"><img src="assets/qr/consumidor-2.webp" alt="Receitas na página do consumidor"></div><div class="tel3"><img src="assets/qr/consumidor-1.webp" alt="Dessalga rápida na página do consumidor"></div></div>
+          <ul class="qr3-faz"><li><svg class="ico"><use href="#i-cronometro"/></svg>Dessalga rápida em 4 passos</li><li><svg class="ico"><use href="#i-livro"/></svg>Receitas por região</li><li><svg class="ico"><use href="#i-prato"/></svg>Quanto rende o pacote</li><li><svg class="ico"><use href="#i-mensagem"/></svg>Próxima receita, com consentimento</li></ul>
+        </div>
+        <div class="qr3-meio" data-a="zoom" style="--d:6"><svg class="ico"><use href="#i-painel"/></svg><b>Painel</b><span>interesse do shopper<br>+ execução na loja<br>+ sell-out da rede</span></div>
+        <div class="qr3-lado p" data-a="dir" style="--d:4">
+          <div class="qr3-cod"><span class="qr3-tag">Para quem executa</span><img src="assets/img/qr-promotor.svg" alt="QR da página do promotor"><b>QR do promotor</b><small>no verso das peças e no kit da equipe</small></div>
+          <svg class="qr3-seta" viewBox="0 0 90 40" aria-hidden="true"><path class="v-fluxo" d="M2 20H80"/><path d="M70 9l12 11l-12 11" class="qr3-pt"/></svg>
+          <div class="qr3-tel"><div class="tel3 atras"><img src="assets/qr/promotor-2.webp" alt="Registro de visita na página do promotor"></div><div class="tel3"><img src="assets/qr/promotor-1.webp" alt="Checklist de peças na página do promotor"></div></div>
+          <ul class="qr3-faz"><li><svg class="ico"><use href="#i-prancheta"/></svg>Checklist das peças instaladas</li><li><svg class="ico"><use href="#i-caixa"/></svg>Ruptura, frentes e preço no caixa</li><li><svg class="ico"><use href="#i-camera"/></svg>Foto da gôndola</li><li><svg class="ico"><use href="#i-trofeu"/></svg>Nota de execução da loja</li></ul>
+        </div>
       </div>
     </div>
-    <p class="fonte">Fontes: briefing (QR de acompanhamento da execução); GS1, 2D Barcodes in Retail 1.1.0. Leitura pública indica interação, não presença da peça. Dados pessoais minimizados, conforme a LGPD.</p>
-    <aside class="roteiro" hidden>O briefing pede QR de acompanhamento, e aqui separamos duas finalidades. O QR de serviço é público, sem cadastro: leva à página do SKU, com preparo homologado, receita, porção e a próxima ocasião. O QR de execução é da equipe de campo, com acesso restrito: registra instalação com foto, confirma nas visitas e registra a retirada. Assim calculamos os dias reais em exposição e cruzamos com o sell-out. Uma leitura do QR público mostra interesse, não prova que a peça ficou na loja o mês inteiro. E se quiserem testar agora, esse QR abre a apresentação no celular.</aside>
+    <p class="fonte">Páginas: projetos.75lab.com.br/friboi-charque-trade-2027/qr/ e /qr/promotor/. Protótipos funcionais: nesta versão os registros ficam no aparelho; na versão final vão para o painel. Tempos e porções aguardam a área técnica Friboi. Dados pessoais só com consentimento (LGPD).</p>
+    <aside class="roteiro" hidden>São dois QR, com dois trabalhos diferentes, e as duas páginas já estão no ar: podem apontar a câmera agora. O QR do consumidor fica na placa de preparo, no cartão de receita e no shelf talker. Ele abre a dessalga rápida em quatro passos, as receitas da região, quanto rende o pacote e o convite para receber a próxima receita, sempre com consentimento. O QR do promotor fica no verso das peças e no kit da equipe. Ele faz o check-in na loja, o checklist das peças, registra ruptura, frentes e preço no caixa, tira a foto da gôndola e calcula a nota de execução da loja. No meio fica o painel: cruzamos o interesse do shopper, a execução na loja e o sell-out da rede. Assim sabemos se a peça estava lá quando a venda subiu.</aside>
   </section>

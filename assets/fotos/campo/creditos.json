@@ -1,0 +1,69 @@
+[
+  {
+    "arquivo": "feira-sao-joaquim-charque.jpg",
+    "titulo": "Tabuleiro de charque na Feira de São Joaquim",
+    "autor": "JUCILENE SACRAMENTO DOS SANTOS",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tabuleiro_de_charque_na_Feira_de_S%C3%A3o_Joaquim.jpg",
+    "local": "Feira de São Joaquim, Salvador (BA)",
+    "ano": "2025",
+    "o_que_se_ve": "Mantas de charque empilhadas sobre um tabuleiro em primeiro plano, com uma pessoa desfocada e lâmpadas acesas ao fundo.",
+    "observacao_trade": "Produto exposto a granel, sem embalagem, preço ou marca visível."
+  },
+  {
+    "arquivo": "santo-amaro-ba-jaba-banca.jpg",
+    "titulo": "Santo Amaro.- Jabá Norte Légitime Serra Negra",
+    "autor": "Pierre André Leclercq",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Santo_Amaro.-_Jab%C3%A1_Norte_L%C3%A9gitime_Serra_Negra.jpg",
+    "local": "Mercado de Santo Amaro, Santo Amaro (BA)",
+    "ano": "2005",
+    "o_que_se_ve": "Bloco de jabá prensado e cortado em primeiro plano, com linguiças penduradas, toucinho salgado e carnes defumadas ao fundo da banca.",
+    "observacao_trade": "Jabá vendido em bloco cortado na banca, sem embalagem, etiqueta ou preço visível.",
+    "modificacao": "Imagem recortada na lateral direita (retiradas embalagens de mortadela de marca) e redimensionada."
+  },
+  {
+    "arquivo": "feira-jacobina-carnes-penduradas.jpg",
+    "titulo": "Proteínas 01",
+    "autor": "Todahistória",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Prote%C3%ADnas_01.jpg",
+    "local": "Feira de Jacobina, Jacobina (BA)",
+    "ano": "2025",
+    "o_que_se_ve": "Cerca de quinze peças de carne penduradas em ganchos numa barra metálica, com um adesivo de pagamento com cartão na parede ao lado.",
+    "observacao_trade": "Carne exposta pendurada sem embalagem, preço ou identificação; a única comunicação visível no ponto é o adesivo de pagamento com cartão."
+  },
+  {
+    "arquivo": "mercado-paraiba-rio-carne-de-sol.jpg",
+    "titulo": "Carne de sol, Mercado Paraiba, Rio de Janeiro",
+    "autor": "Wilfredo Rodríguez (Wilfredor)",
+    "licenca": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carne_de_sol,_Mercado_Paraiba,_Rio_de_Janeiro.jpg",
+    "local": "Mercado Paraíba, Centro Luiz Gonzaga de Tradições Nordestinas, Rio de Janeiro (RJ)",
+    "ano": "2023",
+    "o_que_se_ve": "Três mantas de carne de sol penduradas sob placas manuscritas (\"Galinha caipira da Paraíba\", \"Carne de sol 42.00 R$ kg\", \"Temos buchada e cabrito do Norte\"), com pedaços em sacos plásticos e numa caixa plástica sobre o balcão.",
+    "observacao_trade": "Preço por kg em placa manuscrita e apelo de origem nordestina, sem marca nem sugestão de preparo."
+  },
+  {
+    "arquivo": "mercadao-sp-carne-de-sol-balcao.jpg",
+    "titulo": "Sausages and carne-de-sol at a butcher stall of the Mercado Municipal de São Paulo",
+    "autor": "Wilfredo Rodríguez (Wilfredor)",
+    "licenca": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sausages_and_carne-de-sol_at_a_butcher_stall_of_the_Mercado_Municipal_de_S%C3%A3o_Paulo.jpg",
+    "local": "Mercado Municipal de São Paulo, São Paulo (SP)",
+    "ano": "2017",
+    "o_que_se_ve": "Balcão com linguiças e costelas defumadas penduradas, blocos de carnes salgadas empilhados, balança e plaquinhas de preço por kg como \"Carne seca coxão duro 26,00\", \"Carne de sol maturada 30,00\", \"Jabá legítimo 22,00\" e \"Carne seca dianteira 24,00\".",
+    "observacao_trade": "Carne seca segmentada por corte e preço em plaquinhas genéricas, sem marca do fabricante nem informação de preparo ou dessalga."
+  },
+  {
+    "arquivo": "mercadao-sp-banca-carne-seca.jpg",
+    "titulo": "Mercado Municipal of São Paulo, Brazil 2",
+    "autor": "Wilfredo Rodríguez (Wilfredor)",
+    "licenca": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mercado_Municipal_of_S%C3%A3o_Paulo,_Brazil_2.jpg",
+    "local": "Mercado Municipal de São Paulo, São Paulo (SP)",
+    "ano": "2017",
+    "o_que_se_ve": "Banca com defumados pendurados e carnes salgadas empilhadas em caixas de acrílico e bandejas, com placas de preço por kg (coxão mole R$ 29,00, coxão duro R$ 27,50, paleta salgada R$ 19,90, jabá) e atendentes ao fundo.",
+    "observacao_trade": "Carnes salgadas, defumados e miúdos dividem o mesmo balcão e se diferenciam só pela placa de preço; o jabá aparece em sacos plásticos transparentes."
+  }
+]

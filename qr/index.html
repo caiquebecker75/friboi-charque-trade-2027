@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR" data-regiao="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Almoço da Semana · Dessalga rápida e receitas</title>
+<meta name="description" content="Dessalga rápida em 4 passos, receitas, rendimento e a próxima receita do Almoço da Semana. Protótipo 75 LAB para aprovação Friboi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10112F">
+<link rel="icon" href="../assets/kv/selo100.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#10112F;--ink-2:#191B4C;--paper:#F7F2E8;--paper-2:#EFE6D4;--branco:#FFFDF7;
+  --am:#FDC300;--am-2:#F5A300;--lar:#F07D00;--vm:#E2021D;--vm-2:#B70017;
+  --titulo:'Barlow Condensed','Arial Narrow',sans-serif;--corpo:'Barlow',Arial,sans-serif;--mono:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+  --linha:rgba(16,17,47,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:#E6DCC8;color:var(--ink);font:400 16px/1.5 var(--corpo);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;overflow-x:clip;position:relative}
+@media (min-width:520px){.app{border-left:2px solid var(--ink);border-right:2px solid var(--ink);box-shadow:0 0 60px rgba(16,17,47,.18)}}
+
+/* tipografia */
+.eyebrow{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';width:10px;height:10px;background:var(--vm);flex:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:40px;margin:10px 0 12px}
+h2 em,h1 em{font-style:normal}
+.nw{white-space:nowrap}
+.lead{font-size:17px;line-height:1.5}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;min-height:62px;border-bottom:3px solid var(--am)}
+.topo .selo{height:40px;width:auto}
+.reg{display:flex;border:2px solid var(--paper)}
+.reg button{min-height:44px;padding:0 12px;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--paper);transition:background .2s,color .2s}
+.reg button[aria-pressed="true"]{background:var(--am);color:var(--ink)}
+
+/* abertura */
+.abre{background:var(--vm);color:var(--branco);padding:22px 20px 22px;position:relative;overflow:hidden}
+.abre::after{content:'';position:absolute;right:-70px;top:-70px;width:220px;height:220px;border:2px dashed rgba(255,253,247,.35);border-radius:50%;pointer-events:none}
+.abre-g{display:grid;grid-template-columns:1fr 118px;gap:6px;align-items:center;position:relative;z-index:1}
+.abre h1{font-size:44px;font-weight:900;line-height:.9;margin:0 0 10px}
+.abre h1 em{color:var(--am);display:block}
+.abre p{font-size:16px;line-height:1.4}
+.abre .pk{align-self:end;justify-self:end}
+.abre .pack{width:150px;height:auto;max-width:none;margin:0 -16px 6px 0;transform:rotate(-8deg);filter:drop-shadow(5px 7px 0 rgba(16,17,47,.35))}
+.marca{display:inline-flex;align-items:center;gap:10px;background:var(--branco);color:var(--ink);padding:6px 12px 6px 10px;margin-top:14px;border:2px solid var(--ink)}
+.marca img{height:28px;width:auto}
+.marca span{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.provas{display:grid;grid-template-columns:repeat(3,1fr);background:var(--am);border-bottom:2px solid var(--ink)}
+.provas a{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 10px;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.provas a+a{border-left:2px solid var(--ink)}
+.provas b{display:grid;place-items:center;width:26px;height:26px;background:var(--ink);color:var(--am);font-family:var(--titulo);font-size:18px;flex:none}
+
+/* seções */
+.sec{padding:32px 20px 40px;position:relative}
+.sec+.sec{border-top:2px solid var(--ink)}
+
+/* dessalga */
+.des-topo{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
+.des-topo h2{margin-bottom:0;font-size:38px}
+.selo-ds{width:92px;height:92px}
+.selo-ds .anel{transform-origin:60px 60px;animation:gira 22s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.dica{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:var(--paper);padding:12px 14px;margin:14px 0 20px;font-size:16px;line-height:1.45}
+.dica .ico{color:var(--am);margin-top:1px}
+.dica b{color:var(--am);font-weight:700}
+.passos{list-style:none;counter-reset:p}
+.passo{display:grid;grid-template-columns:56px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.passo:not(:last-child)::before{content:'';position:absolute;left:27px;top:60px;bottom:4px;border-left:2px dashed var(--ink);opacity:.5}
+.passo .n{width:56px;height:56px;background:var(--ink);color:var(--am);display:grid;place-items:center;font-family:var(--titulo);font-weight:900;font-size:38px;line-height:1}
+.passo .c{background:var(--branco);border:2px solid var(--ink);padding:12px 14px 14px}
+.passo h3{font-size:24px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.passo h3 .ico{width:26px;height:26px;color:var(--vm)}
+.passo p{font-size:16px;line-height:1.45}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 9px;border:2px dashed var(--vm-2);color:var(--vm-2);font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.02em;background:rgba(255,253,247,.6)}
+.chip .ico{width:16px;height:16px}
+.chip b{font-family:var(--titulo);font-size:17px;font-weight:900}
+.obs{border-left:6px solid var(--am);background:var(--branco);padding:12px 14px;font-size:15px;line-height:1.45;margin-top:4px}
+details.vesp{margin-top:20px;border:2px solid var(--ink);background:var(--paper-2)}
+details.vesp summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer;font-family:var(--titulo);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1}
+details.vesp summary::-webkit-details-marker{display:none}
+details.vesp summary small{display:block;font-family:var(--mono);font-size:14px;font-weight:600;text-transform:none;letter-spacing:.02em;margin-top:3px}
+details.vesp summary .seta{margin-left:auto;transition:transform .25s}
+details.vesp[open] summary .seta{transform:rotate(180deg)}
+details.vesp .dv{padding:2px 16px 16px}
+details.vesp ol{padding-left:22px;font-size:16px;line-height:1.45}
+details.vesp li{margin-bottom:6px}
+details.vesp li::marker{font-family:var(--titulo);font-weight:800}
+
+/* receitas */
+.rec{background:var(--paper-2)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--branco);border:2px solid var(--ink);transition:transform .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.card:active{transform:none;box-shadow:none}
+.card .ft{aspect-ratio:1/1;width:100%;object-fit:cover;border-bottom:2px solid var(--ink);background:var(--paper-2)}
+.bloco{aspect-ratio:1/1;width:100%;display:grid;place-items:center;border-bottom:2px solid var(--ink);background-image:repeating-linear-gradient(135deg,rgba(16,17,47,.07) 0 10px,transparent 10px 20px)}
+.bloco .ico{width:64px;height:64px;stroke-width:1.6;color:var(--ink)}
+.card .cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .ct{display:block;font-family:var(--titulo);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:22px;line-height:.95}
+.card .vr{margin-top:auto;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--vm-2)}
+.card .vr .ico{width:18px;height:18px}
+
+/* folha de receita */
+.folha{position:fixed;inset:0;z-index:60;background:rgba(16,17,47,.62);display:none}
+.folha.on{display:block}
+.folha-in{position:absolute;top:0;bottom:0;left:50%;width:min(100%,480px);transform:translateX(-50%);background:var(--branco);overflow-y:auto;overscroll-behavior:contain;animation:sobe .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes sobe{from{transform:translate(-50%,40px);opacity:0}}
+.folha-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);padding:8px 8px 8px 16px;min-height:60px}
+.folha-bar .eyebrow::before{background:var(--am)}
+.fechar{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:2px solid var(--paper);color:var(--paper);font-family:var(--mono);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.folha .capa{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid var(--ink)}
+.folha .capa.bloco{aspect-ratio:16/10}
+.folha-c{padding:20px 20px 32px}
+.folha h2{font-size:42px;margin:6px 0 10px}
+.folha .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.folha .chips .chip{margin-top:0}
+.folha h3.sub{font-size:24px;margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.folha h3.sub .ico{color:var(--vm)}
+.ing{list-style:none;border-top:2px solid var(--ink)}
+.ing label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--linha);font-size:16px;cursor:pointer}
+.ing input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);background:var(--branco);flex:none;display:grid;place-items:center;cursor:pointer}
+.ing input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FDC300' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/18px no-repeat}
+.ing input:checked+span{text-decoration:line-through;opacity:.6}
+.modo{list-style:none;counter-reset:m}
+.modo li{counter-increment:m;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:16px;line-height:1.45}
+.modo li::before{content:counter(m);width:36px;height:36px;display:grid;place-items:center;background:var(--am);font-family:var(--titulo);font-weight:900;font-size:22px}
+.modo a{font-weight:700;color:var(--vm-2);text-underline-offset:3px}
+.folha .acoes{display:grid;gap:10px;margin-top:24px}
+
+/* botões */
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 18px;font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
+.bt.cheio{background:var(--ink);color:var(--am)}
+.bt.claro{background:var(--branco);color:var(--ink)}
+.bt:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.bt:active{transform:none;box-shadow:none}
+
+/* rendimento */
+.rende{background:var(--am)}
+.rende .eyebrow::before{background:var(--ink)}
+.conta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:20px 0 18px;background:var(--branco);border:2px solid var(--ink);padding:16px 12px}
+.conta .lado{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.conta .lado img{height:86px;width:auto;object-fit:contain}
+.conta .lado span{font-family:var(--titulo);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1}
+.conta .ig{font-family:var(--titulo);font-weight:900;font-size:48px;line-height:1}
+.conta .lado .q{width:86px;height:86px;border:3px dashed var(--vm-2);display:grid;place-items:center;font-family:var(--titulo);font-weight:900;font-size:64px;color:var(--vm-2);line-height:1;animation:pisca 2.4s ease-in-out infinite}
+@keyframes pisca{50%{background:rgba(226,2,29,.08)}}
+.homol{display:flex;gap:12px;align-items:flex-start;border-top:2px solid var(--ink);padding-top:14px}
+.homol .ico{width:28px;height:28px}
+.homol strong{display:block;font-size:17px;line-height:1.3}
+.homol .chip{margin-top:6px;background:var(--branco)}
+.rende p.nota{font-size:16px;margin-top:12px}
+
+/* próxima receita */
+.prox{background:var(--vm-2);color:var(--branco);padding-top:0}
+.prox .foto{margin:0 -20px 24px;width:calc(100% + 40px);max-width:none;aspect-ratio:16/9;object-fit:cover;object-position:60% 40%;border-bottom:2px solid var(--ink)}
+.prox .eyebrow::before{background:var(--am)}
+.prox h2 em{color:var(--am)}
+.form{background:var(--branco);color:var(--ink);border:2px solid var(--ink);padding:20px 16px;margin-top:20px}
+.campo{display:block;margin-bottom:16px}
+.campo>span{display:block;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.campo>span i{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;opacity:.75}
+.campo input{width:100%;height:52px;border:2px solid var(--ink);background:var(--branco);padding:0 14px;font-size:17px;border-radius:0;-webkit-appearance:none;appearance:none}
+.campo input:focus{outline:3px solid var(--am);outline-offset:0}
+.campo input[aria-invalid="true"]{border-color:var(--vm-2);background:#FFF1F1}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer;padding:4px 0 2px}
+.aceite input{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:2px solid var(--ink);flex:none;margin-top:1px;cursor:pointer;background:var(--branco)}
+.aceite input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FDC300' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/20px no-repeat}
+.aceite input[aria-invalid="true"]{border-color:var(--vm-2);box-shadow:0 0 0 2px var(--vm-2)}
+.erro{color:var(--vm-2);font-weight:600;font-size:15px;margin-top:6px;display:none}
+.erro.on{display:block}
+.form .bt{width:100%;margin-top:18px}
+.proto{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:2px dashed var(--ink);font-size:15px;line-height:1.4}
+.proto .ico{width:20px;height:20px;margin-top:1px}
+.ok{text-align:left}
+.ok .marca-ok{width:72px;height:72px;background:var(--ink);display:grid;place-items:center;margin-bottom:14px}
+.ok .marca-ok svg{width:44px;height:44px;fill:none;stroke:var(--am);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok .marca-ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:risca .6s .15s ease forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+.ok h3{font-size:34px;margin-bottom:8px}
+.ok p{font-size:16px}
+.ok .bt{margin-top:16px}
+.link-bt{margin-top:12px;min-height:44px;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+
+/* rodapé */
+.rodape{background:var(--ink);color:var(--paper);padding:28px 20px 36px;font-size:15px;line-height:1.5}
+.rodape .logos{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.rodape .logos img{height:30px;width:auto}
+.rodape .logos .selo{height:44px}
+.rodape p+p{margin-top:8px;opacity:.85}
+
+/* região: um conjunto de textos por região */
+html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{display:none!important}
+
+/* entrada */
+.js [data-a]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js [data-a].vis{opacity:1;transform:none}
+.troca{animation:troca .45s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-a]{opacity:1;transform:none}
+  .ok .marca-ok path{stroke-dashoffset:0}
+}
+@media (max-width:370px){
+  .abre h1{font-size:40px}
+  .card .ct{font-size:20px}
+  .abre-g{grid-template-columns:1fr 100px}
+  .abre .pack{width:132px}
+  h2{font-size:36px}
+  .provas a{font-size:13px;padding:8px 8px;gap:6px}
+  .reg button{padding:0 9px}
+  .topo .selo{height:36px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cubos" viewBox="0 0 24 24"><path d="M3 13h7v7H3zM14 13h7v7h-7zM8.5 3.5h7v7h-7z"/></symbol>
+  <symbol id="i-ferve" viewBox="0 0 24 24"><path d="M3 11h18M5 11v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6M8 4c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3M16 4c0 1.5 1 1.5 1 3"/></symbol>
+  <symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4M12 9s2.2 2.4 2.2 3.9a2.2 2.2 0 0 1-4.4 0C9.8 11.4 12 9 12 9z"/></symbol>
+  <symbol id="i-prova" viewBox="0 0 24 24"><path d="M8 3c2 0 3.4 1.9 3.4 4.1S10 11 8 11 4.6 9.3 4.6 7.1 6 3 8 3zM8 11v10M17 3v18M14.5 3v5a2.5 2.5 0 0 0 5 0V3"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.4 12 3 12 3zM9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3.5 2"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-desce" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-prato" viewBox="0 0 24 24"><path d="M4 13c0 4 3.6 6.5 8 6.5s8-2.5 8-6.5H4zM8 10c0-1.5 1-1.5 1-3M12 10c0-1.5 1-1.5 1-3M16 10c0-1.5 1-1.5 1-3"/></symbol>
+  <symbol id="i-tigela" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM7 8c1-2 3-3 5-3s4 1 5 3M10 15h.01M14 15h.01M12 17h.01"/></symbol>
+  <symbol id="i-travessa" viewBox="0 0 24 24"><path d="M4 9h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9zM1.5 9H4M20 9h2.5M4 13c3 0 3-2 5.3-2s2.4 2 4.7 2s2.7-2 6-2"/></symbol>
+  <symbol id="i-panela" viewBox="0 0 24 24"><path d="M3 10h18M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M1.5 10H3M21 10h1.5M9 3h6M12 3v4"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9c-4.6-1-8-4.5-8-9V6l8-3zM8.5 12l2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5zM8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8l9-12h-7l1-8z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topo">
+    <img class="selo" src="../assets/pecas/arte-selo.webp" alt="Almoço da Semana" width="97" height="40">
+    <div class="reg" role="group" aria-label="Escolha sua região">
+      <button type="button" data-reg="ne" aria-pressed="true">Nordeste</button>
+      <button type="button" data-reg="se" aria-pressed="false">Sudeste</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="abre" aria-labelledby="t-abre">
+      <div class="abre-g">
+        <div>
+          <h1 id="t-abre" data-a><span data-r="ne">Charque</span><span data-r="se">Carne seca</span> <em>sem medo da dessalga</em></h1>
+          <p data-a>Do pacote ao prato em 4 passos, com receita, rendimento e a próxima ideia de almoço.</p>
+          <div class="marca" data-a>
+            <img data-r="ne" src="../assets/logos/bertin.webp" alt="Bertin" width="57" height="28">
+            <img data-r="ne" src="../assets/logos/independencia.webp" alt="Independência" width="31" height="28">
+            <span data-r="ne">Charque</span>
+            <img data-r="se" src="../assets/kv/friboi-vm.webp" alt="Friboi" width="62" height="28">
+            <span data-r="se">Jerked Beef</span>
+          </div>
+        </div>
+        <div class="pk" data-a>
+          <img class="pack" data-r="ne" src="../assets/prod/ch-bertin-ponta-500.webp" alt="Pacote de Charque Bertin" width="415" height="315">
+          <img class="pack" data-r="se" src="../assets/prod/jb-cubos-traseiro.webp" alt="Pacote de Jerked Beef Friboi em cubos" width="687" height="519">
+        </div>
+      </div>
+    </section>
+    <nav class="provas" aria-label="As três provas">
+      <a href="#dessalga"><b>1</b>Como preparar</a>
+      <a href="#rende"><b>2</b>Quanto rende</a>
+      <a href="#proxima"><b>3</b>Próxima receita</a>
+    </nav>
+
+    <!-- 1 · dessalga rápida -->
+    <section class="sec" id="dessalga" aria-labelledby="t-des">
+      <div class="des-topo">
+        <div>
+          <p class="eyebrow" data-a>Prova 1 · Como preparar</p>
+          <h2 id="t-des" data-a>Dessalga rápida <span class="nw">em 4 passos</span></h2>
+        </div>
+        <svg class="selo-ds" viewBox="0 0 120 120" role="img" aria-label="Selo Dessalga rápida" data-a>
+          <defs><path id="circ" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#E2021D"/>
+          <circle cx="60" cy="60" r="31" fill="#FDC300"/>
+          <g class="anel"><text font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.6" fill="#FFFDF7"><textPath href="#circ">DESSALGA RÁPIDA · DESSALGA RÁPIDA ·</textPath></text></g>
+          <g transform="translate(46 44) scale(1.15)" fill="none" stroke="#10112F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.4 12 3 12 3zM9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></g>
+        </svg>
+      </div>
+      <p class="lead" data-a style="margin-top:10px">Para tirar o excesso de sal, é água e fervura. Sem segredo.</p>
+      <div class="dica" data-a>
+        <svg class="ico"><use href="#i-raio"/></svg>
+        <p data-r="ne"><b>Dica:</b> pedaço pequeno solta o sal mais rápido. Por isso a dessalga rápida começa cortando o charque em cubos.</p>
+        <p data-r="se"><b>Dica Friboi:</b> o Jerked Beef precisa de menos tempo para dessalgar e para cozinhar do que o charque.</p>
+      </div>
+
+      <ol class="passos">
+        <li class="passo" data-a>
+          <span class="n" aria-hidden="true">1</span>
+          <div class="c">
+            <h3><svg class="ico"><use href="#i-cubos"/></svg><span data-r="ne">Corte em cubos</span><span data-r="se">Use em cubos</span></h3>
+            <p data-r="ne">Corte o charque em cubos de tamanho parecido, para o sal sair por igual.</p>
+            <p data-r="se">O Jerked Beef Friboi em cubos já vem cortado. Se for a peça inteira, corte em cubos de tamanho parecido.</p>
+          </div>
+        </li>
+        <li class="passo" data-a>
+          <span class="n" aria-hidden="true">2</span>
+          <div class="c">
+            <h3><svg class="ico"><use href="#i-ferve"/></svg>Ferva com água</h3>
+            <p>Coloque os cubos na panela, cubra com bastante água e leve para ferver.</p>
+            <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> min · tempo validado pela Friboi</span>
+          </div>
+        </li>
+        <li class="passo" data-a>
+          <span class="n" aria-hidden="true">3</span>
+          <div class="c">
+            <h3><svg class="ico"><use href="#i-troca"/></svg>Troque a água</h3>
+            <p>Escorra, cubra com água limpa e ferva de novo. Repita a troca.</p>
+            <span class="chip"><svg class="ico"><use href="#i-troca"/></svg><b>?</b> trocas · validado pela Friboi</span>
+          </div>
+        </li>
+        <li class="passo" data-a>
+          <span class="n" aria-hidden="true">4</span>
+          <div class="c">
+            <h3><svg class="ico"><use href="#i-prova"/></svg>Prove e cozinhe</h3>
+            <p>Prove um pedacinho. No ponto, siga a receita. Ainda salgado? Troque a água mais uma vez.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="obs" data-a>Tempos e número de trocas entram aqui depois do teste da área técnica Friboi. Até lá, siga o modo de preparo da embalagem.</p>
+
+      <details class="vesp" data-a>
+        <summary><svg class="ico"><use href="#i-lua"/></svg><span>Dessalga tradicional<small>Para quem prefere deixar de véspera</small></span><svg class="ico seta"><use href="#i-desce"/></svg></summary>
+        <div class="dv">
+          <ol>
+            <li>Lave a carne em água corrente para tirar o sal da superfície.</li>
+            <li>Cubra com bastante água fria, tampe e guarde na geladeira de um dia para o outro.</li>
+            <li>Troque a água algumas vezes nesse período.</li>
+            <li>No dia, escorra, prove um pedacinho e siga a receita.</li>
+          </ol>
+          <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> horas de molho · validação Friboi</span>
+          <span class="chip"><svg class="ico"><use href="#i-troca"/></svg><b>?</b> trocas · validação Friboi</span>
+        </div>
+      </details>
+    </section>
+
+    <!-- receitas -->
+    <section class="sec rec" id="receitas" aria-labelledby="t-rec">
+      <p class="eyebrow" data-a><span data-r="ne">Nordeste · Charque</span><span data-r="se">Sudeste · carne seca</span></p>
+      <h2 id="t-rec" data-a>Receitas do almoço</h2>
+      <p class="lead" data-a>Toque numa receita para ver ingredientes e modo de preparo.</p>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <!-- 2 · quanto rende -->
+    <section class="sec rende" id="rende" aria-labelledby="t-rende">
+      <p class="eyebrow" data-a>Prova 2 · Quanto rende</p>
+      <h2 id="t-rende" data-a>Quanto rende o pacote</h2>
+      <div class="conta" data-a aria-label="Um pacote rende um número de porções ainda em validação">
+        <div class="lado">
+          <img data-r="ne" src="../assets/prod/ch-bertin-dianteiro-500.webp" alt="" width="415" height="315">
+          <img data-r="se" src="../assets/prod/jb-traseiro-400.webp" alt="" width="900" height="671">
+          <span>1 pacote</span>
+        </div>
+        <span class="ig" aria-hidden="true">=</span>
+        <div class="lado">
+          <span class="q" aria-hidden="true">?</span>
+          <span>porções</span>
+        </div>
+      </div>
+      <div class="homol" data-a>
+        <svg class="ico"><use href="#i-escudo"/></svg>
+        <div>
+          <strong>Rendimento homologado pela área técnica Friboi</strong>
+          <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg>pendente de validação</span>
+        </div>
+      </div>
+      <p class="nota" data-a>Quando a Friboi validar, o número de porções por pacote aparece aqui, para você saber quanto levar para a família.</p>
+    </section>
+
+    <!-- 3 · próxima receita -->
+    <section class="sec prox" id="proxima" aria-labelledby="t-prox">
+      <img class="foto" src="../assets/fotos/mae-filha.jpg" alt="Mãe e filha cozinhando juntas" width="1600" height="900" loading="lazy">
+      <p class="eyebrow" data-a>Prova 3 · Próxima receita</p>
+      <h2 id="t-prox" data-a>Receba a <em>próxima receita</em></h2>
+      <p class="lead" data-a>Uma ideia nova de almoço com <span data-r="ne">charque</span><span data-r="se">carne seca</span> por semana, no seu WhatsApp. Você sai quando quiser.</p>
+
+      <div class="form" id="caixaForm" data-a>
+        <form id="form" novalidate>
+          <label class="campo"><span>Nome <i>(opcional)</i></span><input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60"></label>
+          <label class="campo"><span>WhatsApp</span><input id="zap" name="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" aria-describedby="e-zap" required></label>
+          <p class="erro" id="e-zap" role="alert">Confira o número com DDD, por exemplo (81) 91234-5678.</p>
+          <label class="aceite"><input id="lgpd" type="checkbox" required aria-describedby="e-lgpd"><span>Autorizo o uso do meu nome e WhatsApp só para receber receitas do Almoço da Semana, conforme a LGPD. Posso cancelar quando quiser.</span></label>
+          <p class="erro" id="e-lgpd" role="alert">Para receber, marque a autorização.</p>
+          <button class="bt cheio" type="submit"><svg class="ico"><use href="#i-chat"/></svg>Quero receber</button>
+          <p class="proto"><svg class="ico"><use href="#i-info"/></svg><span>Protótipo: nesta versão o cadastro fica só neste aparelho. Nada é enviado.</span></p>
+        </form>
+        <div class="ok" id="ok" hidden tabindex="-1">
+          <div class="marca-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+          <h3 id="okTitulo">Pronto!</h3>
+          <p id="okTexto"></p>
+          <p class="proto"><svg class="ico"><use href="#i-info"/></svg><span>Protótipo: nesta versão o cadastro fica só neste aparelho. Na versão final, a receita chega pelo WhatsApp.</span></p>
+          <a class="bt claro" href="#receitas"><svg class="ico"><use href="#i-prato"/></svg>Ver receitas</a>
+          <button class="link-bt" type="button" id="apagar">Apagar meu cadastro deste aparelho</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="logos">
+      <img class="selo" src="../assets/pecas/arte-selo.webp" alt="Almoço da Semana" width="107" height="44">
+      <img src="../assets/logos/logo-branco.svg" alt="75 LAB" width="43" height="30">
+    </div>
+    <p>Protótipo 75 LAB para aprovação Friboi · conteúdo sujeito à validação de marketing e da área técnica</p>
+    <p>Siga sempre as orientações de preparo e conservação da embalagem.</p>
+  </footer>
+</div>
+
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="fTitulo">
+  <div class="folha-in" id="folhaIn">
+    <div class="folha-bar"><p class="eyebrow" id="fEyebrow">Receita</p><button class="fechar" type="button" data-fechar><svg class="ico"><use href="#i-x"/></svg>Fechar</button></div>
+    <div id="fCapa"></div>
+    <div class="folha-c">
+      <h2 id="fTitulo"></h2>
+      <p class="lead" id="fResumo"></p>
+      <div class="chips" style="margin-top:12px">
+        <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> min · validação Friboi</span>
+        <span class="chip"><svg class="ico"><use href="#i-prato"/></svg><b>?</b> porções · validação Friboi</span>
+      </div>
+      <h3 class="sub"><svg class="ico"><use href="#i-lista"/></svg>Ingredientes</h3>
+      <ul class="ing" id="fIng"></ul>
+      <h3 class="sub"><svg class="ico"><use href="#i-panela"/></svg>Modo de preparo</h3>
+      <ol class="modo" id="fModo"></ol>
+      <div class="acoes">
+        <button class="bt cheio" type="button" id="fProx">Próxima receita<svg class="ico"><use href="#i-seta"/></svg></button>
+        <button class="bt claro" type="button" data-fechar>Voltar para as receitas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var html=document.documentElement;
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  var DES='<a href="#dessalga" data-ir-dessalga>dessalga rápida</a>';
+  var RECEITAS={
+    ne:[
+      {id:'cuscuz',titulo:'Charque com cuscuz',foto:'../assets/kv/prato-ne.webp',resumo:'Cuscuz de milho com charque dourado na manteiga de garrafa.',
+       ing:['Charque Bertin ou Independência','Flocão de milho','Água e uma pitada de sal','Cebola','Alho','Manteiga de garrafa ou óleo','Coentro e cebolinha'],
+       modo:['Dessalgue o charque com a '+DES+'.','Cozinhe em água nova até ficar macio e desfie ou pique em pedaços pequenos.','Hidrate o flocão com água e uma pitada de sal, deixe descansar e cozinhe no vapor da cuscuzeira.','Refogue a cebola e o alho na manteiga de garrafa, junte o charque e deixe dourar.','Sirva o cuscuz com o charque por cima e finalize com coentro e cebolinha.']},
+      {id:'acebolado',titulo:'Charque acebolado',foto:'../assets/fotos/acebolado.webp',resumo:'Cubos dourados com muita cebola. Vai bem com arroz, feijão e macaxeira.',
+       ing:['Charque Bertin ou Independência','Cebolas em rodelas','Alho','Óleo','Pimenta-do-reino','Cheiro-verde'],
+       modo:['Dessalgue o charque em cubos com a '+DES+'.','Cozinhe em água nova até ficar macio e escorra bem.','Doure os cubos no óleo, mexendo de vez em quando.','Junte a cebola e o alho e deixe até a cebola murchar e dourar.','Tempere com pimenta-do-reino e finalize com cheiro-verde.']},
+      {id:'carreteiro',titulo:'Arroz de charque',sub:'carreteiro',foto:null,icone:'i-tigela',cor:'var(--am)',resumo:'Arroz carreteiro de panela única, com o charque refogado junto.',
+       ing:['Charque Bertin ou Independência','Arroz','Cebola','Alho','Tomate','Pimentão','Óleo','Água quente','Cheiro-verde'],
+       modo:['Dessalgue o charque em cubos com a '+DES+'.','Doure o charque no óleo.','Junte cebola, alho, tomate e pimentão e refogue.','Acrescente o arroz e refogue mais um pouco.','Cubra com água quente e cozinhe em fogo baixo até secar. Finalize com cheiro-verde.']},
+      {id:'tapioca',titulo:'Recheio de tapioca',foto:'../assets/fotos/tapioca.webp',resumo:'Charque desfiado e refogado dentro da tapioca.',
+       ing:['Charque Bertin ou Independência','Goma de tapioca','Cebola','Tomate','Coentro','Queijo coalho (opcional)'],
+       modo:['Dessalgue o charque com a '+DES+'.','Cozinhe em água nova até ficar macio e desfie.','Refogue com cebola e tomate e finalize com coentro.','Espalhe a goma na frigideira quente até formar o disco.','Recheie com o charque e o queijo coalho, dobre e sirva.']}
+    ],
+    se:[
+      {id:'feijoada',titulo:'Feijoada',foto:'../assets/kv/prato-se.webp',resumo:'Feijão preto com carne seca, couve, laranja e arroz branco.',
+       ing:['Jerked Beef Friboi (carne seca)','Feijão preto','Linguiça calabresa','Bacon','Cebola','Alho','Folhas de louro','Para servir: arroz, couve, laranja e farofa'],
+       modo:['Deixe o feijão de molho de véspera e dessalgue a carne seca com a '+DES+'.','Cozinhe o feijão com o louro até ficar macio.','Frite o bacon e a calabresa e refogue a cebola e o alho na mesma panela.','Junte o refogado e a carne seca ao feijão e cozinhe até o caldo engrossar.','Sirva com arroz, couve, laranja e farofa.']},
+      {id:'escondidinho',titulo:'Escondidinho de carne seca',foto:null,icone:'i-travessa',cor:'var(--am-2)',resumo:'Carne seca desfiada coberta com purê de mandioca e queijo gratinado.',
+       ing:['Jerked Beef Friboi (carne seca)','Mandioca','Leite','Manteiga','Cebola','Alho','Tomate','Queijo para gratinar'],
+       modo:['Dessalgue a carne seca com a '+DES+'.','Cozinhe em água nova até ficar macia e desfie.','Cozinhe a mandioca até ficar macia e amasse com manteiga e leite.','Refogue a carne com cebola, alho e tomate.','Monte na travessa: carne embaixo, purê por cima e queijo. Leve ao forno até gratinar.']},
+      {id:'arroz',titulo:'Arroz de panela com carne seca',foto:null,icone:'i-panela',cor:'var(--lar)',resumo:'Uma panela só: arroz soltinho com a carne seca refogada.',
+       ing:['Jerked Beef Friboi (carne seca)','Arroz','Cebola','Alho','Tomate','Pimentão','Óleo','Água quente','Cheiro-verde'],
+       modo:['Dessalgue a carne seca em cubos com a '+DES+'.','Doure a carne no óleo.','Junte cebola, alho, tomate e pimentão e refogue.','Acrescente o arroz e refogue mais um pouco.','Cubra com água quente e cozinhe em fogo baixo até secar. Finalize com cheiro-verde.']},
+      {id:'pastel',titulo:'Pastel de carne seca',foto:'../assets/fotos/pastel.jpg',resumo:'Recheio de carne seca desfiada, do jeito da feira.',
+       ing:['Jerked Beef Friboi (carne seca)','Massa de pastel','Cebola','Tomate','Cheiro-verde','Requeijão (opcional)','Óleo para fritar'],
+       modo:['Dessalgue a carne seca com a '+DES+'.','Cozinhe em água nova até ficar macia e desfie.','Refogue com cebola e tomate, junte o cheiro-verde e deixe esfriar.','Recheie a massa, junte o requeijão se quiser e feche apertando com um garfo.','Frite em óleo quente até dourar e escorra em papel.']}
+    ]
+  };
+
+  var regiao='ne';
+  var grade=document.getElementById('grade');
+
+  function capa(r,cls){
+    if(r.foto) return '<img class="'+cls+'" src="'+r.foto+'" alt="'+esc(r.titulo)+'" loading="lazy">';
+    return '<div class="bloco '+(cls==='capa'?'capa':'')+'" style="background-color:'+r.cor+'" role="img" aria-label="'+esc(r.titulo)+'"><svg class="ico"><use href="#'+r.icone+'"/></svg></div>';
+  }
+  function montaGrade(){
+    grade.innerHTML=RECEITAS[regiao].map(function(r,i){
+      return '<button type="button" class="card" data-rec="'+i+'" data-a>'+capa(r,'ft')+
+        '<span class="cb"><span class="ct">'+esc(r.titulo)+'</span><span class="vr">Ver receita<svg class="ico"><use href="#i-seta"/></svg></span></span></button>';
+    }).join('');
+    observa(grade.querySelectorAll('[data-a]'));
+  }
+
+  function setRegiao(r,salva){
+    if(r!=='ne'&&r!=='se') r='ne';
+    regiao=r;
+    html.setAttribute('data-regiao',r);
+    document.querySelectorAll('[data-reg]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-reg')===r));});
+    montaGrade();
+    if(salva){
+      lsSet('almoco.regiao',r);
+      try{var u=new URL(location.href);u.searchParams.set('r',r);history.replaceState(null,'',u.toString());}catch(e){}
+      document.querySelectorAll('main h1, main h2, .marca, .pk').forEach(function(el){el.classList.remove('troca');void el.offsetWidth;el.classList.add('troca');});
+    }
+  }
+
+  /* entrada suave */
+  var io=null;
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduz){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+  }
+  function observa(list){
+    Array.prototype.forEach.call(list,function(el,i){
+      if(!io){el.classList.add('vis');return;}
+      el.style.transitionDelay=Math.min(i%4,3)*70+'ms';
+      io.observe(el);
+    });
+  }
+
+  /* folha de receita */
+  var folha=document.getElementById('folha'),folhaIn=document.getElementById('folhaIn'),atual=0,voltaFoco=null;
+  function abre(i){
+    var lista=RECEITAS[regiao];atual=(i+lista.length)%lista.length;var r=lista[atual];
+    document.getElementById('fEyebrow').textContent='Receita '+(atual+1)+' de '+lista.length+' · '+(regiao==='ne'?'Nordeste':'Sudeste');
+    document.getElementById('fCapa').innerHTML=capa(r,'capa');
+    document.getElementById('fTitulo').textContent=r.titulo+(r.sub?' ('+r.sub+')':'');
+    document.getElementById('fResumo').textContent=r.resumo;
+    document.getElementById('fIng').innerHTML=r.ing.map(function(t){return '<li><label><input type="checkbox"><span>'+esc(t)+'</span></label></li>';}).join('');
+    document.getElementById('fModo').innerHTML=r.modo.map(function(t){return '<li><span>'+t+'</span></li>';}).join('');
+    if(!folha.classList.contains('on')){voltaFoco=document.activeElement;folha.classList.add('on');document.body.style.overflow='hidden';}
+    folhaIn.scrollTop=0;
+    folha.querySelector('.fechar').focus({preventScroll:true});
+  }
+  function fecha(){
+    folha.classList.remove('on');document.body.style.overflow='';
+    if(voltaFoco&&voltaFoco.focus) voltaFoco.focus({preventScroll:true});
+  }
+  grade.addEventListener('click',function(e){var b=e.target.closest('[data-rec]');if(b) abre(+b.getAttribute('data-rec'));});
+  folha.addEventListener('click',function(e){
+    if(e.target===folha||e.target.closest('[data-fechar]')){fecha();return;}
+    var a=e.target.closest('[data-ir-dessalga]');
+    if(a){e.preventDefault();fecha();document.getElementById('dessalga').scrollIntoView({behavior:reduz?'auto':'smooth'});}
+  });
+  document.getElementById('fProx').addEventListener('click',function(){abre(atual+1);});
+  document.addEventListener('keydown',function(e){
+    if(!folha.classList.contains('on')) return;
+    if(e.key==='Escape') fecha();
+    if(e.key==='Tab'){
+      var f=folha.querySelectorAll('button, a[href], input');if(!f.length) return;
+      var p=f[0],u=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}
+      else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}
+    }
+  });
+
+  /* região */
+  document.querySelectorAll('[data-reg]').forEach(function(b){b.addEventListener('click',function(){setRegiao(b.getAttribute('data-reg'),true);});});
+  var q=null;try{q=new URLSearchParams(location.search).get('r');}catch(e){}
+  if(q==='ne'||q==='se'){setRegiao(q,false);lsSet('almoco.regiao',q);}
+  else setRegiao(lsGet('almoco.regiao','ne'),false);
+
+  observa(document.querySelectorAll('main [data-a]:not(.card)'));
+
+  /* próxima receita: cadastro só neste aparelho */
+  var form=document.getElementById('form'),zap=document.getElementById('zap'),lgpd=document.getElementById('lgpd'),ok=document.getElementById('ok');
+  function mascara(v){
+    var d=v.replace(/\D/g,'').slice(0,11);
+    if(d.length<=2) return d.length?'('+d:'';
+    if(d.length<=6) return '('+d.slice(0,2)+') '+d.slice(2);
+    if(d.length<=10) return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);
+    return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+  }
+  zap.addEventListener('input',function(){zap.value=mascara(zap.value);if(zap.hasAttribute('aria-invalid')) valida(false);});
+  lgpd.addEventListener('change',function(){if(lgpd.hasAttribute('aria-invalid')) valida(false);});
+  function marca(el,b){if(b) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');}
+  function valida(mostra){
+    var d=zap.value.replace(/\D/g,''),zOk=d.length>=10&&d.length<=11,lOk=lgpd.checked;
+    var zMostra=!zOk&&(mostra||zap.hasAttribute('aria-invalid')),lMostra=!lOk&&(mostra||lgpd.hasAttribute('aria-invalid'));
+    marca(zap,zMostra);marca(lgpd,lMostra);
+    document.getElementById('e-zap').classList.toggle('on',zMostra);
+    document.getElementById('e-lgpd').classList.toggle('on',lMostra);
+    return zOk&&lOk;
+  }
+  function mostraOk(c,anima){
+    form.hidden=true;ok.hidden=false;
+    var nome=(c.nome||'').trim().split(' ')[0];
+    document.getElementById('okTitulo').textContent=nome?'Pronto, '+nome+'!':'Pronto!';
+    document.getElementById('okTexto').textContent='Cadastro feito para o WhatsApp '+c.zap+'. A próxima receita do Almoço da Semana vai para esse número.';
+    if(anima){var p=ok.querySelector('path');p.style.animation='none';void p.offsetWidth;p.style.animation='';ok.focus({preventScroll:true});}
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!valida(true)){(zap.hasAttribute('aria-invalid')?zap:lgpd).focus();return;}
+    var c={nome:document.getElementById('nome').value.trim(),zap:zap.value,regiao:regiao,consentimento:true,quando:new Date().toISOString()};
+    lsSet('almoco.cadastro',c);
+    mostraOk(c,true);
+  });
+  document.getElementById('apagar').addEventListener('click',function(){
+    lsDel('almoco.cadastro');form.reset();ok.hidden=true;form.hidden=false;zap.focus();
+  });
+  var salvo=lsGet('almoco.cadastro',null);
+  if(salvo&&salvo.zap) mostraOk(salvo,false);
+})();
+</script>
+</body>
+</html>

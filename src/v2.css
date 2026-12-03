@@ -478,3 +478,9 @@
 .tela.v.med2 .cont4{align-content:center}
 .tela.v.canv .can-g{align-content:center}
 .tela.v.a3v .v-tempo{align-content:center;display:grid}
+/* respiro do 4,6x: o número de 150 px com entrelinha .8 encostava no título e no rótulo do gráfico (03/12/2026) */
+.m5-heroi{margin:22px 0 18px}
+.m5-heroi b{line-height:.9;padding-top:6px}
+/* tela 10: o selo "100% Bovina" do KV ficava atrás dos títulos (03/12/2026): foto sobe e o degradê escurece antes do texto */
+.reg9 .r9-lado img{object-position:50% 22%}
+.reg9 .r9-lado::after{background:linear-gradient(180deg,rgba(16,17,47,.35) 0%,rgba(16,17,47,0) 26%,rgba(16,17,47,.55) 50%,rgba(16,17,47,.96) 68%,rgba(16,17,47,.98) 100%)}

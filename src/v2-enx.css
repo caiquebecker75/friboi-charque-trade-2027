@@ -45,3 +45,6 @@
 .cel .tela.enx .enx-seg{height:56px}
 .cel .tela.enx .enx-seg b{font-size:17px}
 .cel .tela.enx .v-num b{font-size:96px}
+/* respiro do 93: rótulo descolado do número (03/12/2026) */
+.tela.enx .v-num b{line-height:.9}
+.tela.enx .v-num>span{margin-top:20px}

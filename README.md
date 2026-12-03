@@ -33,16 +33,18 @@ Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com 
 4. PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs "file://$PWD/"`.
 5. Briefing de criação: depois do build do deck (usa `assets/deck.css`), rodar `python3 fonte/build-briefing.py`. Checar com `node fonte/legivel.mjs "file://$PWD/briefing/index.html"` e `node fonte/celular.mjs` no mesmo endereço. PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs "file://$PWD/briefing/" "$PWD/briefing/friboi-briefing-criacao-trade-2027.pdf"` (a capa é `briefing/pdf-capa.html`).
 
-## Espaços para o time de criação
+## Imagens 3D nas telas
 
-As peças de PDV 3D da 75 LAB (telas 26 a 41) entram com render, explodida e vistas. Os espaços abaixo continuam tracejados com o nome, medida e texto-chave. Quando o time entregar, trocar o `<div class="v-vaga">` pela imagem.
+Desde 03/12/2026 os espaços que estavam tracejados têm imagem 3D da 75 LAB, gerada por `python3 fonte/vagas-3d.py` a partir de `pdv3d/renders/` (estilo em `src/v5-3d.css`):
 
-| Tela | Espaço |
+| Tela | Imagem |
 |---|---|
-| 16 · Ativação 1 | Render 3D do balcão de degustação (1220 × 1440 px, vertical, PNG transparente; testeira "Prove uma ideia para o almoço da semana") |
-| 17 · Ativação 2 | 4 renders de cross: cuscuz, feijoada, carreteiro, recheios |
-| 21 · Peças | Artes P01 a P12 |
-| 24 · Gôndola | Render 3D da gôndola com kit leve |
+| 16 · Ativação 1 | Balcão de degustação H1 revisão R01 (`assets/3d/h1-ativacao.webp`): montantes por fora do tampo e testeira com borda a 2,0 m, para não atrapalhar a promotora |
+| 17 · Ativação 2 | 4 cestos cross com placa de receita: cuscuz, feijoada, carreteiro, recheios (`assets/3d/cross-*.webp`) |
+| 23 · Na loja | Loja ilustrativa em 3D com pinos das peças (`assets/3d/loja.webp`, feita por `pdv3d/blender/loja.py`) |
+| 24 · Gôndola | Gôndola com o kit leve (`assets/3d/gondola-kit.webp`) |
+
+Todas as peças saem sem fundo (PNG transparente com sombra de contato, `SEMFUNDO=1` padrão em `pdv3d/blender/rodar.py`); o ciclorama off-white fica como opção com `SEMFUNDO=0`. Na tela 21 · Peças entram as artes 75 LAB (etiqueta e ficha de porção com o preço de exemplo R$ 34,90).
 
 O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continua no deck como assinatura provisória. Os renders e artes da versão 1 seguem em `assets/3d/` e `assets/pecas/`, e os scripts em `fonte/blender/` e `fonte/artes.*`, só como referência.
 
@@ -66,7 +68,7 @@ O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continu
 ## Antes de enviar ao cliente
 
 - [ ] Nomenclatura por região validada pela Friboi (tela 14): Charque no Nordeste, chamada "carne seca" para Jerked Beef no Sudeste.
-- [ ] Números da homologação culinária (tempo de dessalga, trocas de água, porções por SKU): hoje o selo da tela 15, as peças P05 e P06 e a página do QR mostram campos com ?, de propósito.
+- [ ] Confirmar com a área técnica Friboi os números de preparo, hoje tirados das receitas da própria Friboi (3 fervuras de 5 a 10 min trocando a água; 12 h de molho com troca a cada 3 h; 500 g para 4 pratos) e de rendimentos de receita (feijoada 10, cuscuz 7, carreteiro 6, escondidinho 5 porções). Preço de exemplo R$ 34,90 (mediana de 4 lojas online em 03/12/2026: R$ 34,54; Atacadão R$ 28,90). Uma receita Friboi diz que o Jerked Beef Dianteiro dispensa dessalga e outras pedem 8 a 12 h: alinhar a mensagem.
 - [ ] Cotação real das peças, kits e estruturas (telas 16, 17, 24 e 46 usam custos de referência; a tela 22 usa quantidades de referência).
 - [ ] Metragem de gôndola, SKUs foco e compradores por semana por canal (tela 22) confirmados com a base de lojas.
 - [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 43).

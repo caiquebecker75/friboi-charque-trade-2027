@@ -27,7 +27,7 @@ TXT = {
     'M3': ('Cesto cross', 'acoplável', '14', 'pacotes de frente pendurados na gôndola de mercearia'),
     'M4': ('Máquina', 'de Receitas', '99', 'pacotes de frente e 452 cápsulas de receita'),
     'M5': ('Food', 'Truck', '156', 'pacotes de frente e mais 70 no estoque da própria peça'),
-    'H1': ('Balcão', 'de degustação', '138', 'pacotes em 12 frentes, com degustação em cima'),
+    'H1': ('Balcão', 'de degustação', '138', 'pacotes em 12 frentes; tampo livre para a promotora'),
     'H2': ('Torre giratória', 'de 4 receitas', '160', 'pacotes em 40 frentes, 4 receitas que giram'),
     'H3': ('Ilha', 'Pirâmide', '80', 'pacotes em 20 frentes nas 4 faces'),
     'H4': ('Caminhão', 'Friboi', '480', 'pacotes em 60 frentes nas 2 laterais do baú'),
@@ -45,7 +45,31 @@ def kg(n):
     return (f'{n:.1f}' if n < 10 else f'{n:.0f}').replace('.', ',') + ' kg'
 
 
+# nome curto e número para a grade da abertura (sem código de peça)
+CURTO = {
+    'L1': ('Relógio de dessalga', 'Ø 25 cm na ponta do bloco'), 'L2': ('Régua e porta-bloco', '40 pacotes em 1 m'),
+    'L3': ('Colarinho sanfona', 'faixa de 50 mm'), 'L4': ('Amarelinha do Almoço', '7 casas no piso'),
+    'L5': ('Panela Stopper', '100 receitas A6'), 'M1': ('Pote de dessalga', '18 pacotes de frente'),
+    'M2': ('Totem giratório', '72 pacotes'), 'M3': ('Cesto cross', '14 pacotes'), 'M4': ('Máquina de Receitas', '99 pacotes'),
+    'M5': ('Food Truck', '156 pacotes + 70'), 'H1': ('Balcão de degustação', '138 pacotes'), 'H2': ('Torre de 4 receitas', '160 pacotes'),
+    'H3': ('Ilha Pirâmide', '80 pacotes'), 'H4': ('Caminhão Friboi', '480 pacotes'), 'H5': ('Barraca de feira', '144 pacotes'),
+}
+
+
+def sem_fundo(im, W, H, folga=.03):
+    """render transparente (peça sem fundo): recorta pelo conteúdo, com a sombra, e centraliza num quadro transparente W x H"""
+    a = im.getchannel('A').point(lambda v: 255 if v > 6 else 0)
+    im = im.crop(a.getbbox())
+    s = min(W * (1 - 2 * folga) / im.width, H * (1 - 2 * folga) / im.height)
+    fr = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tela.paste(fr, ((W - fr.width) // 2, (H - fr.height) // 2), fr)
+    return tela
+
+
 def quadro(im, W, H):
+    if im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 255:
+        return sem_fundo(im.convert('RGBA'), W, H)
     """encaixa a foto num quadro W x H sem cortar a peça: a sobra continua o fundo do estúdio
     (a borda da foto esticada e suavizada), com emenda em degradê"""
     im = im.convert('RGB')
@@ -125,8 +149,9 @@ def tela_abertura():
         cel = []
         for p in [c for c in D.ORDEM if c[0] == g]:
             t = TXT[p]
-            cel.append(f'<figure data-a="zoom" style="--d:{d}"><img src="assets/pdv/{p}-t.webp" data-amplia="assets/pdv/{p}.webp" alt="{p} {D.PECAS[p]["nome"]}" loading="lazy">'
-                       f'<figcaption><b>{p}</b> {t[0]} {t[1]}<small>{t[2]} {t[3].split(",")[0].split(":")[0]}</small></figcaption></figure>')
+            c = CURTO[p]
+            cel.append(f'<figure data-a="zoom" style="--d:{d}"><img src="assets/pdv/{p}-t.webp" data-amplia="assets/pdv/{p}.webp" alt="{D.PECAS[p]["nome"]}" loading="lazy">'
+                       f'<figcaption>{c[0]}<small>{c[1]}</small></figcaption></figure>')
             d += 1
         linhas.append(f'<div class="pdv0-l"><h3 data-a="esq" style="--d:{2 + len(linhas)}">{nome}</h3>{"".join(cel)}</div>')
     return f'''
@@ -154,25 +179,27 @@ def tela(p):
     t = TXT[p]
     L_, P_, A_ = P['medidas']
     med = f'{mil(L_)} x {mil(P_)} mm · 0,45 mm' if p == 'L4' else f'{mil(L_)} x {mil(P_)} x {mil(A_)} mm'
-    fun = ''.join(f'<li data-a="esq" style="--d:{4 + i}">{f}</li>' for i, f in enumerate(P['funcoes'][:3]))
+    # funções que não repetem o número do destaque
+    fs = [f for f in P['funcoes'] if not re.search(r'(?<![\d,])' + re.escape(t[2].split()[0]) + r'(?![\d,])', f)][:3]
+    fun = ''.join(f'<li data-a="esq" style="--d:{4 + i}">{f}</li>' for i, f in enumerate(fs))
     nome = P['nome']
     return f'''
-  <!-- 21c · PDV 3D {p}: {nome} -->
-  <section class="tela papel v pdv" data-parte="4" data-titulo="PDV 3D · {p} {nome}" data-capitulo="4 · Como">
+  <!-- 21c · PDV 3D {p}: {nome} (código só no comentário) -->
+  <section class="tela papel v pdv" data-parte="4" data-titulo="PDV 3D · {nome}" data-capitulo="4 · Como">
     {{{{marcas claro|(00)|PDV 3D · {GRUPO[p[0]]}}}}}
     <div class="v-corpo pdv-g">
       <div class="pdv-info">
         {loc(p)}
-        <span class="rot" data-a="sobe" style="--d:1">{p} · peça {P['grupo'].lower()}</span>
+        <span class="rot" data-a="sobe" style="--d:1">Peça {P['grupo'].lower()}</span>
         <h2 data-a="sobe" style="--d:1">{t[0]} <em>{t[1]}</em></h2>
         <div class="v-num medio" data-a="zoom" style="--d:2"><b>{t[2]}</b><span>{t[3]}</span></div>
         <ul class="pdv-f">{fun}</ul>
         <div class="v-chips" data-a="sobe" style="--d:7"><span class="forte">{med}</span><span>{kg(r['kg'])} vazia</span></div>
       </div>
-      <figure class="pdv-render" data-a="zoom" style="--d:1"><img src="assets/pdv/{p}.webp" data-amplia alt="{p} {nome}, render 3D"></figure>
+      <figure class="pdv-render" data-a="zoom" style="--d:1"><img src="assets/pdv/{p}.webp" data-amplia alt="{nome}, render 3D"></figure>
       <div class="pdv-dir">
-        <figure class="pdv-exp" data-a="dir" style="--d:3"><img src="assets/pdv/{p}-exp.webp" data-amplia alt="{p} vista explodida"><figcaption>Vista explodida</figcaption></figure>
-        <figure class="pdv-vis" data-a="dir" style="--d:5"><img src="assets/pdv/{p}-vis.webp" data-amplia="assets/pdv/{p}-folha.webp" alt="{p} vistas cotadas"><figcaption>Vistas cotadas · clique para a folha {"A2" if p in ("H4", "H5") else "A3"}</figcaption></figure>
+        <figure class="pdv-exp" data-a="dir" style="--d:3"><img src="assets/pdv/{p}-exp.webp" data-amplia alt="{nome}, vista explodida"><figcaption>Vista explodida</figcaption></figure>
+        <figure class="pdv-vis" data-a="dir" style="--d:5"><img src="assets/pdv/{p}-vis.webp" data-amplia="assets/pdv/{p}-folha.webp" alt="{nome}, vistas cotadas"><figcaption>Vistas cotadas · clique para a folha {"A2" if Image.open(PD / 'engenharia' / 'folhas' / f'{p}-folha.png').width > 4000 else "A3"}</figcaption></figure>
       </div>
     </div>
     <p class="fonte">Fonte: projeto 75 LAB. Medidas do modelo 3D; vistas no 1º diedro (NBR 10067). Pacote considerado com 500 g até a ficha da Friboi; materiais e custos para cotação.</p>

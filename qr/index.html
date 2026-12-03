@@ -85,7 +85,7 @@ h2 em,h1 em{font-style:normal}
 .passo h3{font-size:24px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .passo h3 .ico{width:26px;height:26px;color:var(--vm)}
 .passo p{font-size:16px;line-height:1.45}
-.chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 9px;border:2px dashed var(--vm-2);color:var(--vm-2);font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.02em;background:rgba(255,253,247,.6)}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 9px;border:2px solid var(--vm-2);color:var(--vm-2);font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.02em;background:rgba(255,253,247,.6)}
 .chip .ico{width:16px;height:16px}
 .chip b{font-family:var(--titulo);font-size:17px;font-weight:900}
 .obs{border-left:6px solid var(--am);background:var(--branco);padding:12px 14px;font-size:15px;line-height:1.45;margin-top:4px}
@@ -226,6 +226,7 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
   .reg button{padding:0 9px}
   .topo .selo{height:36px}
 }
+.chip[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -322,7 +323,7 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
           <div class="c">
             <h3><svg class="ico"><use href="#i-ferve"/></svg>Ferva com água</h3>
             <p>Coloque os cubos na panela, cubra com bastante água e leve para ferver.</p>
-            <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> min · tempo validado pela Friboi</span>
+            <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>5 a 10</b> min cada fervura</span>
           </div>
         </li>
         <li class="passo" data-a>
@@ -330,7 +331,7 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
           <div class="c">
             <h3><svg class="ico"><use href="#i-troca"/></svg>Troque a água</h3>
             <p>Escorra, cubra com água limpa e ferva de novo. Repita a troca.</p>
-            <span class="chip"><svg class="ico"><use href="#i-troca"/></svg><b>?</b> trocas · validado pela Friboi</span>
+            <span class="chip"><svg class="ico"><use href="#i-troca"/></svg><b>3</b> fervuras, trocando a água</span>
           </div>
         </li>
         <li class="passo" data-a>
@@ -341,7 +342,7 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
           </div>
         </li>
       </ol>
-      <p class="obs" data-a>Tempos e número de trocas entram aqui depois do teste da área técnica Friboi. Até lá, siga o modo de preparo da embalagem.</p>
+      <p class="obs" data-a>Tempos das receitas Friboi (friboi.com.br). Cada corte pode pedir um pouco mais ou menos: prove sempre, e na dúvida siga a embalagem.</p>
 
       <details class="vesp" data-a>
         <summary><svg class="ico"><use href="#i-lua"/></svg><span>Dessalga tradicional<small>Para quem prefere deixar de véspera</small></span><svg class="ico seta"><use href="#i-desce"/></svg></summary>
@@ -349,11 +350,11 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
           <ol>
             <li>Lave a carne em água corrente para tirar o sal da superfície.</li>
             <li>Cubra com bastante água fria, tampe e guarde na geladeira de um dia para o outro.</li>
-            <li>Troque a água algumas vezes nesse período.</li>
+            <li>Troque a água a cada 3 horas.</li>
             <li>No dia, escorra, prove um pedacinho e siga a receita.</li>
           </ol>
-          <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> horas de molho · validação Friboi</span>
-          <span class="chip"><svg class="ico"><use href="#i-troca"/></svg><b>?</b> trocas · validação Friboi</span>
+          <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>12</b> horas de molho na geladeira</span>
+          <span class="chip"><svg class="ico"><use href="#i-troca"/></svg>água trocada a cada <b>3</b> horas</span>
         </div>
       </details>
     </section>
@@ -439,8 +440,8 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
       <h2 id="fTitulo"></h2>
       <p class="lead" id="fResumo"></p>
       <div class="chips" style="margin-top:12px">
-        <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg><b>?</b> min · validação Friboi</span>
-        <span class="chip"><svg class="ico"><use href="#i-prato"/></svg><b>?</b> porções · validação Friboi</span>
+        <span class="chip"><svg class="ico"><use href="#i-relogio"/></svg>dessalga rápida: cerca de <b>30</b> min</span>
+        <span class="chip" id="fRende"><svg class="ico"><use href="#i-prato"/></svg>com 500 g, rende <b id="fRendeN"></b> porções</span>
       </div>
       <h3 class="sub"><svg class="ico"><use href="#i-lista"/></svg>Ingredientes</h3>
       <ul class="ing" id="fIng"></ul>
@@ -466,13 +467,13 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
   var DES='<a href="#dessalga" data-ir-dessalga>dessalga rápida</a>';
   var RECEITAS={
     ne:[
-      {id:'cuscuz',titulo:'Charque com cuscuz',foto:'../assets/kv/prato-ne.webp',resumo:'Cuscuz de milho com charque dourado na manteiga de garrafa.',
+      {id:'cuscuz',rende:7,titulo:'Charque com cuscuz',foto:'../assets/kv/prato-ne.webp',resumo:'Cuscuz de milho com charque dourado na manteiga de garrafa.',
        ing:['Charque Bertin ou Independência','Flocão de milho','Água e uma pitada de sal','Cebola','Alho','Manteiga de garrafa ou óleo','Coentro e cebolinha'],
        modo:['Dessalgue o charque com a '+DES+'.','Cozinhe em água nova até ficar macio e desfie ou pique em pedaços pequenos.','Hidrate o flocão com água e uma pitada de sal, deixe descansar e cozinhe no vapor da cuscuzeira.','Refogue a cebola e o alho na manteiga de garrafa, junte o charque e deixe dourar.','Sirva o cuscuz com o charque por cima e finalize com coentro e cebolinha.']},
-      {id:'acebolado',titulo:'Charque acebolado',foto:'../assets/fotos/acebolado.webp',resumo:'Cubos dourados com muita cebola. Vai bem com arroz, feijão e macaxeira.',
+      {id:'acebolado',rende:4,titulo:'Charque acebolado',foto:'../assets/fotos/acebolado.webp',resumo:'Cubos dourados com muita cebola. Vai bem com arroz, feijão e macaxeira.',
        ing:['Charque Bertin ou Independência','Cebolas em rodelas','Alho','Óleo','Pimenta-do-reino','Cheiro-verde'],
        modo:['Dessalgue o charque em cubos com a '+DES+'.','Cozinhe em água nova até ficar macio e escorra bem.','Doure os cubos no óleo, mexendo de vez em quando.','Junte a cebola e o alho e deixe até a cebola murchar e dourar.','Tempere com pimenta-do-reino e finalize com cheiro-verde.']},
-      {id:'carreteiro',titulo:'Arroz de charque',sub:'carreteiro',foto:null,icone:'i-tigela',cor:'var(--am)',resumo:'Arroz carreteiro de panela única, com o charque refogado junto.',
+      {id:'carreteiro',rende:6,titulo:'Arroz de charque',sub:'carreteiro',foto:null,icone:'i-tigela',cor:'var(--am)',resumo:'Arroz carreteiro de panela única, com o charque refogado junto.',
        ing:['Charque Bertin ou Independência','Arroz','Cebola','Alho','Tomate','Pimentão','Óleo','Água quente','Cheiro-verde'],
        modo:['Dessalgue o charque em cubos com a '+DES+'.','Doure o charque no óleo.','Junte cebola, alho, tomate e pimentão e refogue.','Acrescente o arroz e refogue mais um pouco.','Cubra com água quente e cozinhe em fogo baixo até secar. Finalize com cheiro-verde.']},
       {id:'tapioca',titulo:'Recheio de tapioca',foto:'../assets/fotos/tapioca.webp',resumo:'Charque desfiado e refogado dentro da tapioca.',
@@ -480,10 +481,10 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
        modo:['Dessalgue o charque com a '+DES+'.','Cozinhe em água nova até ficar macio e desfie.','Refogue com cebola e tomate e finalize com coentro.','Espalhe a goma na frigideira quente até formar o disco.','Recheie com o charque e o queijo coalho, dobre e sirva.']}
     ],
     se:[
-      {id:'feijoada',titulo:'Feijoada',foto:'../assets/kv/prato-se.webp',resumo:'Feijão preto com carne seca, couve, laranja e arroz branco.',
+      {id:'feijoada',rende:10,titulo:'Feijoada',foto:'../assets/kv/prato-se.webp',resumo:'Feijão preto com carne seca, couve, laranja e arroz branco.',
        ing:['Jerked Beef Friboi (carne seca)','Feijão preto','Linguiça calabresa','Bacon','Cebola','Alho','Folhas de louro','Para servir: arroz, couve, laranja e farofa'],
        modo:['Deixe o feijão de molho de véspera e dessalgue a carne seca com a '+DES+'.','Cozinhe o feijão com o louro até ficar macio.','Frite o bacon e a calabresa e refogue a cebola e o alho na mesma panela.','Junte o refogado e a carne seca ao feijão e cozinhe até o caldo engrossar.','Sirva com arroz, couve, laranja e farofa.']},
-      {id:'escondidinho',titulo:'Escondidinho de carne seca',foto:null,icone:'i-travessa',cor:'var(--am-2)',resumo:'Carne seca desfiada coberta com purê de mandioca e queijo gratinado.',
+      {id:'escondidinho',rende:5,titulo:'Escondidinho de carne seca',foto:null,icone:'i-travessa',cor:'var(--am-2)',resumo:'Carne seca desfiada coberta com purê de mandioca e queijo gratinado.',
        ing:['Jerked Beef Friboi (carne seca)','Mandioca','Leite','Manteiga','Cebola','Alho','Tomate','Queijo para gratinar'],
        modo:['Dessalgue a carne seca com a '+DES+'.','Cozinhe em água nova até ficar macia e desfie.','Cozinhe a mandioca até ficar macia e amasse com manteiga e leite.','Refogue a carne com cebola, alho e tomate.','Monte na travessa: carne embaixo, purê por cima e queijo. Leve ao forno até gratinar.']},
       {id:'arroz',titulo:'Arroz de panela com carne seca',foto:null,icone:'i-panela',cor:'var(--lar)',resumo:'Uma panela só: arroz soltinho com a carne seca refogada.',
@@ -544,6 +545,7 @@ html[data-regiao="ne"] [data-r="se"],html[data-regiao="se"] [data-r="ne"]{displa
     document.getElementById('fEyebrow').textContent='Receita '+(atual+1)+' de '+lista.length+' · '+(regiao==='ne'?'Nordeste':'Sudeste');
     document.getElementById('fCapa').innerHTML=capa(r,'capa');
     document.getElementById('fTitulo').textContent=r.titulo+(r.sub?' ('+r.sub+')':'');
+    document.getElementById('fRende').hidden=!r.rende; document.getElementById('fRendeN').textContent=r.rende||'';
     document.getElementById('fResumo').textContent=r.resumo;
     document.getElementById('fIng').innerHTML=r.ing.map(function(t){return '<li><label><input type="checkbox"><span>'+esc(t)+'</span></label></li>';}).join('');
     document.getElementById('fModo').innerHTML=r.modo.map(function(t){return '<li><span>'+t+'</span></li>';}).join('');

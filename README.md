@@ -1,13 +1,13 @@
 # Friboi × 75 LAB + Vouchtrade · Charque e Jerked Beef · Trade 2027
 
 Apresentação em HTML do plano anual "Almoço da Semana" para a reunião de 11/12/2026 (14h) com Ana Carolina Rosa El Chacra.
-Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
+Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Em 03/12/2026 entraram 16 telas de PDV 3D depois do Enxoval (abertura com as 15 peças e uma tela por peça com render, vista explodida e vistas cotadas que abrem a folha técnica): 48 telas. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
 
 ## Abrir
 
 - Publicada: https://projetos.75lab.com.br/friboi-charque-trade-2027/ (repositório público caiquebecker75/friboi-charque-trade-2027, GitHub Pages na main). Para atualizar: build, commit e push.
 - Apresentação: abrir `index.html` no navegador. Setas ou clique avançam; `M` abre o sumário; `N` mostra o roteiro de fala; `Home` e `End` vão para a primeira e a última tela.
-- PDF: `friboi-charque-75lab-trade-2027.pdf` (33 páginas: capa com QR e link, mais uma por tela).
+- PDF: `friboi-charque-75lab-trade-2027.pdf` (49 páginas: capa com QR e link, mais uma por tela).
 - Algumas telas revelam blocos por clique (seta ou espaço); o contador mostra pontos enquanto falta bloco.
 - Celular: abaixo de 900 px as telas viram blocos empilhados, sem rolagem lateral.
 
@@ -16,9 +16,11 @@ Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com 
 | Pasta | O que tem |
 |---|---|
 | `src/` | Fonte das telas (`s01-capa.html` a `s28-fim.html`, mais as intercaladas `s02b-pilares`, `s05b-varejo`, `s10b-360` e `s21b-enxoval`), `shell.html` (com a biblioteca de ícones `#i-*`), CSS (`base`, `quem`, `telas`, `v2*`, `v3`, `celular`) e `deck.js` |
+| `briefing/` | Briefing de criação para o time (24 telas, mesmo motor do deck): fonte em `briefing/src/` (`b01` a `b24` e `b.css`), montado por `fonte/build-briefing.py` em `briefing/index.html`; PDF em `briefing/friboi-briefing-criacao-trade-2027.pdf` (25 páginas). Ainda não publicado |
 | `qr/` | Páginas reais dos QR: `qr/` (consumidor: dessalga rápida, receitas por região, rendimento, próxima receita) e `qr/promotor/` (check-in, checklist de peças, gôndola, degustação, foto, nota de execução, histórico e CSV). Protótipos: os registros ficam no aparelho |
 | `assets/` | Gerado pelo build (`deck.css`, `deck.js`) e imagens: `kv/`, `pecas/` (P01 a P12, selo, balcão), `3d/` (renders Blender), `fotos/`, `prod/`, `logos/`, `clientes/`, `img/` (QR) |
 | `fonte/` | Scripts: build, PDF, artes, checagens, Blender |
+| `src/s21c-pdv-*.html`, `src/v4-pdv.css`, `assets/pdv/` | Telas de PDV 3D, geradas por `python3 fonte/pdv-telas.py` a partir de `pdv3d/` (renders no formato da tela em `pdv3d/renders/deck/`, feitos por `pdv3d/blender/deck.sh`; folhas e dados de engenharia). O script também renumera os cabeçalhos (NN). Não editar as telas à mão: mudar `fonte/pdv-telas.py` e rodar de novo |
 | `material/` | Briefing, e-mail, treinamento, KVs e o planejamento original. **Confidencial: não publicar.** |
 
 ## Editar e montar
@@ -29,10 +31,11 @@ Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com 
    - `node fonte/sobreposicao.mjs "file://$PWD/" <pasta>`: texto sobre texto na apresentação ao vivo, tela a tela e aba a aba.
    - `node fonte/celular.mjs "file://$PWD/index.html"`: rolagem lateral e elementos fora da tela no celular.
 4. PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs "file://$PWD/"`.
+5. Briefing de criação: depois do build do deck (usa `assets/deck.css`), rodar `python3 fonte/build-briefing.py`. Checar com `node fonte/legivel.mjs "file://$PWD/briefing/index.html"` e `node fonte/celular.mjs` no mesmo endereço. PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs "file://$PWD/briefing/" "$PWD/briefing/friboi-briefing-criacao-trade-2027.pdf"` (a capa é `briefing/pdf-capa.html`).
 
 ## Espaços para o time de criação
 
-Nenhum render 3D nem arte de peça entra no deck: cada um tem um espaço tracejado com o nome, medida e texto-chave. Quando o time entregar, trocar o `<div class="v-vaga">` pela imagem.
+As peças de PDV 3D da 75 LAB (telas 26 a 41) entram com render, explodida e vistas. Os espaços abaixo continuam tracejados com o nome, medida e texto-chave. Quando o time entregar, trocar o `<div class="v-vaga">` pela imagem.
 
 | Tela | Espaço |
 |---|---|
@@ -64,9 +67,9 @@ O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continu
 
 - [ ] Nomenclatura por região validada pela Friboi (tela 14): Charque no Nordeste, chamada "carne seca" para Jerked Beef no Sudeste.
 - [ ] Números da homologação culinária (tempo de dessalga, trocas de água, porções por SKU): hoje o selo da tela 15, as peças P05 e P06 e a página do QR mostram campos com ?, de propósito.
-- [ ] Cotação real das peças, kits e estruturas (telas 16, 17, 24 e 30 usam custos de referência; a tela 22 usa quantidades de referência).
+- [ ] Cotação real das peças, kits e estruturas (telas 16, 17, 24 e 46 usam custos de referência; a tela 22 usa quantidades de referência).
 - [ ] Metragem de gôndola, SKUs foco e compradores por semana por canal (tela 22) confirmados com a base de lojas.
-- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 27).
+- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 43).
 - [ ] Fotos de visita de campo da equipe para a tela 7 (hoje com fotos de varejo de acervo aberto, com crédito).
 - [x] Publicada em 02/12/2026; os QRs já abrem o deck.
 - [x] O `.gitignore` deixa de fora `material/`, `fonte/extraido/` e os `.png` de `assets/3d/` (o deck usa os `.webp`).

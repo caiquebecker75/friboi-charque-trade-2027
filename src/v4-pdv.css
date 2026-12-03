@@ -1,0 +1,46 @@
+/* ===== v4 · PDV 3D: 15 peças com render, vista explodida e vistas cotadas (telas geradas por fonte/pdv-telas.py) ===== */
+/* abertura: texto à esquerda, grade 3 x 5 por grupo */
+.pdv0-g{flex-direction:row;gap:40px;align-items:stretch}
+.pdv0-esq{width:330px;flex:none;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.pdv0 h2{font-size:46px}
+.pdv0 .sub{font-size:17px}
+.pdv0-grade{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.pdv0-l{display:grid;grid-template-columns:96px repeat(5,1fr);gap:12px;align-items:start}
+.pdv0-l h3{font-size:19px;padding-top:70px;color:var(--vm)}
+.pdv0-l figure{margin:0;display:flex;flex-direction:column;gap:5px;min-width:0}
+.pdv0-l img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(16,17,47,.16)}
+.pdv0-l figcaption{font-size:13px;line-height:1.2;font-weight:700}
+.pdv0-l figcaption b{color:var(--vm-2)}
+.pdv0-l figcaption small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+
+/* tela de cada peça: texto | render | explodida + vistas */
+.pdv-g{flex-direction:row;gap:26px;align-items:stretch}
+.pdv-info{width:340px;flex:none;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pdv-info .v-loc{font-size:13px}
+.pdv-info .v-loc span{padding:5px 6px 4px}
+.pdv h2{font-size:40px;line-height:1.02}
+.pdv h2 em{display:block}
+.pdv .v-num.medio b{font-size:66px}
+.pdv .v-num span{font-size:15px;margin-top:6px;max-width:320px}
+.pdv-f{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pdv-f li{font-size:14.5px;line-height:1.38;padding-left:16px;position:relative}
+.pdv-f li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--vm)}
+.pdv-info .v-chips{margin-top:auto}
+.pdv-info .v-chips span{font-size:13px}
+.pdv-render{margin:0;height:100%;aspect-ratio:1;flex:none;max-width:640px}
+.pdv-render img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;box-shadow:0 14px 40px rgba(16,17,47,.22)}
+.pdv-dir{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pdv-dir figure{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0}
+.pdv-exp{flex:none}
+.pdv-exp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;box-shadow:0 8px 24px rgba(16,17,47,.18)}
+.pdv-vis{flex:1}
+.pdv-vis img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff;border-radius:6px;padding:10px;box-sizing:border-box;box-shadow:0 8px 24px rgba(16,17,47,.12)}
+.pdv-dir figcaption{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--vm-2)}
+
+/* celular: tudo empilhado */
+.cel .pdv0-g,.cel .pdv-g{display:flex!important;flex-direction:column!important;gap:16px!important}
+.cel .pdv0-esq,.cel .pdv-info{width:auto}
+.cel .pdv0-l{grid-template-columns:1fr 1fr!important}
+.cel .pdv0-l h3{grid-column:1/-1;padding-top:6px}
+.cel .pdv-render{height:auto;width:100%;max-width:100%}
+.cel .pdv-vis img{flex:none;height:auto}

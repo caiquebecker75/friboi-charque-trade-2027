@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Telas das 15 peças de PDV em 3D (render, vista explodida e vistas cotadas) para o deck.
+# Telas das 15 peças de PDV em 3D para o deck: abertura e uma tela por peça só com render e nome (desde 03/12/2026).
+# Explodida, vistas cotadas e folhas vão para o capítulo Engenharia (fonte/engenharia-telas.py).
 # Lê pdv3d/ (renders, explodidas, folhas e engenharia/dados.py), grava as imagens em assets/pdv/ e as telas em
 # src/s21c-pdv-*.html, e renumera os cabeçalhos (NN) de todas as telas na ordem dos arquivos.
 # Rodar da raiz: python3 fonte/pdv-telas.py && python3 fonte/build.py
@@ -67,6 +68,36 @@ def sem_fundo(im, W, H, folga=.03):
     return tela
 
 
+def heroi(im, W=2200, H=1040):
+    """render da tela de peça: enquadra pela peça (alfa forte), não pela sombra; a sombra continua, mas some em degradê
+    antes da borda do quadro do render e da borda do recorte (sem retângulo nem corte seco)"""
+    import numpy as np
+    im = im.convert('RGBA')
+    a = np.asarray(im.getchannel('A')).astype(np.float32)
+    h, w = a.shape
+    def rampa(n, f):
+        r = np.minimum(np.arange(n), np.arange(n)[::-1]) / (f * n)
+        r = np.clip(r, 0, 1)
+        return r * r * (3 - 2 * r)
+    a = a * rampa(h, .10)[:, None] * rampa(w, .10)[None, :]
+    forte = Image.fromarray((np.asarray(im.getchannel('A')) > 80).astype('uint8') * 255).getbbox()
+    x0, y0, x1, y1 = forte
+    mx, my = (x1 - x0) * .07, (y1 - y0) * .07
+    x0, y0, x1, y1 = int(max(0, x0 - mx)), int(max(0, y0 - my)), int(min(w, x1 + mx)), int(min(h, y1 + my))
+    a = a[y0:y1, x0:x1]
+    hh, ww = a.shape
+    sob = np.asarray(im.getchannel('A'))[y0:y1, x0:x1] > 80           # a peça em si nunca esmaece
+    fade = rampa(hh, .06)[:, None] * rampa(ww, .06)[None, :]
+    a = np.where(sob, a, a * fade)
+    c = im.crop((x0, y0, x1, y1))
+    c.putalpha(Image.fromarray(np.clip(a, 0, 255).astype('uint8')))
+    s = min(W * .985 / c.width, H * .985 / c.height)
+    c = c.resize((round(c.width * s), round(c.height * s)), Image.LANCZOS)
+    tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tela.paste(c, ((W - c.width) // 2, (H - c.height) // 2), c)
+    return tela
+
+
 def quadro(im, W, H):
     if im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 255:
         return sem_fundo(im.convert('RGBA'), W, H)
@@ -128,6 +159,8 @@ def imagens(p):
     fin = Image.open(dk / f'{p}.png') if (dk / f'{p}.png').exists() else Image.open(PD / 'renders' / 'final' / f'{p}.jpg')
     webp(quadro(fin, 1240, 1240), f'{p}.webp')
     webp(quadro(fin, 360, 360), f'{p}-t.webp')
+    if fin.mode == 'RGBA':
+        webp(heroi(fin), f'{p}-heroi.webp', q=86)
     exp = Image.open(dk / f'{p}-exp.png') if (dk / f'{p}-exp.png').exists() else Image.open(PD / 'renders' / 'explodida' / f'{p}.jpg')
     webp(quadro(exp, 1000, 750), f'{p}-exp.webp')
     vis, folha = recorte_folha(p)
@@ -174,35 +207,19 @@ def tela_abertura():
 
 
 def tela(p):
+    """tela da peça (pedido do Caique, 03/12/2026): só o render 3D grande e o nome da peça. A engenharia (explodida, vistas,
+    contas) vai para o capítulo Engenharia (fonte/engenharia-telas.py)."""
     P = D.PECAS[p]
-    r = RES[p]
     t = TXT[p]
-    L_, P_, A_ = P['medidas']
-    med = f'{mil(L_)} x {mil(P_)} mm · 0,45 mm' if p == 'L4' else f'{mil(L_)} x {mil(P_)} x {mil(A_)} mm'
-    # funções que não repetem o número do destaque
-    fs = [f for f in P['funcoes'] if not re.search(r'(?<![\d,])' + re.escape(t[2].split()[0]) + r'(?![\d,])', f)][:3]
-    fun = ''.join(f'<li data-a="esq" style="--d:{4 + i}">{f}</li>' for i, f in enumerate(fs))
     nome = P['nome']
     return f'''
   <!-- 21c · PDV 3D {p}: {nome} (código só no comentário) -->
-  <section class="tela papel v pdv" data-parte="4" data-titulo="PDV 3D · {nome}" data-capitulo="4 · Como">
+  <section class="tela papel v pdv1" data-parte="4" data-titulo="PDV 3D · {nome}" data-capitulo="4 · Como">
     {{{{marcas claro|(00)|PDV 3D · {GRUPO[p[0]]}}}}}
-    <div class="v-corpo pdv-g">
-      <div class="pdv-info">
-        {loc(p)}
-        <span class="rot" data-a="sobe" style="--d:1">Peça {P['grupo'].lower()}</span>
-        <h2 data-a="sobe" style="--d:1">{t[0]} <em>{t[1]}</em></h2>
-        <div class="v-num medio" data-a="zoom" style="--d:2"><b>{t[2]}</b><span>{t[3]}</span></div>
-        <ul class="pdv-f">{fun}</ul>
-        <div class="v-chips" data-a="sobe" style="--d:7"><span class="forte">{med}</span><span>{kg(r['kg'])} vazia</span></div>
-      </div>
-      <figure class="pdv-render" data-a="zoom" style="--d:1"><img src="assets/pdv/{p}.webp" data-amplia alt="{nome}, render 3D"></figure>
-      <div class="pdv-dir">
-        <figure class="pdv-exp" data-a="dir" style="--d:3"><img src="assets/pdv/{p}-exp.webp" data-amplia alt="{nome}, vista explodida"><figcaption>Vista explodida</figcaption></figure>
-        <figure class="pdv-vis" data-a="dir" style="--d:5"><img src="assets/pdv/{p}-vis.webp" data-amplia="assets/pdv/{p}-folha.webp" alt="{nome}, vistas cotadas"><figcaption>Vistas cotadas · clique para a folha {"A2" if Image.open(PD / 'engenharia' / 'folhas' / f'{p}-folha.png').width > 4000 else "A3"}</figcaption></figure>
-      </div>
+    <div class="v-corpo">
+      <h2 data-a="sobe">{t[0]} <em>{t[1]}</em></h2>
+      <figure class="pdv1-r" data-a="zoom" style="--d:1"><img src="assets/pdv/{p}-heroi.webp" data-amplia alt="{nome}, render 3D"></figure>
     </div>
-    <p class="fonte">Fonte: projeto 75 LAB. Medidas do modelo 3D; vistas no 1º diedro (NBR 10067). Pacote considerado com 500 g até a ficha da Friboi; materiais e custos para cotação.</p>
     <aside class="roteiro" hidden>{P['resumo']}</aside>
   </section>
 '''

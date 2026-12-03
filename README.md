@@ -1,13 +1,13 @@
 # Friboi × 75 LAB + Vouchtrade · Charque e Jerked Beef · Trade 2027
 
 Apresentação em HTML do plano anual "Almoço da Semana" para a reunião de 11/12/2026 (14h) com Ana Carolina Rosa El Chacra.
-Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Em 03/12/2026 entraram 16 telas de PDV 3D depois do Enxoval (abertura com as 15 peças e uma tela por peça com render, vista explodida e vistas cotadas que abrem a folha técnica): 48 telas. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
+Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Em 03/12/2026 entraram 16 telas de PDV 3D depois do Enxoval (abertura com as 15 peças e uma tela por peça só com o render e o nome) e o capítulo 5 · Engenharia com 8 telas (fonte única, vistas explodidas, folhas cotadas, verificação estrutural, insumos comuns, produção por processo e reuso); a Execução passou a ser o capítulo 6: 56 telas. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
 
 ## Abrir
 
 - Publicada: https://projetos.75lab.com.br/friboi-charque-trade-2027/ (repositório público caiquebecker75/friboi-charque-trade-2027, GitHub Pages na main). Para atualizar: build, commit e push.
 - Apresentação: abrir `index.html` no navegador. Setas ou clique avançam; `M` abre o sumário; `N` mostra o roteiro de fala; `Home` e `End` vão para a primeira e a última tela.
-- PDF: `friboi-charque-75lab-trade-2027.pdf` (49 páginas: capa com QR e link, mais uma por tela).
+- PDF: `friboi-charque-75lab-trade-2027.pdf` (57 páginas: capa com QR e link, mais uma por tela).
 - Algumas telas revelam blocos por clique (seta ou espaço); o contador mostra pontos enquanto falta bloco.
 - Celular: abaixo de 900 px as telas viram blocos empilhados, sem rolagem lateral.
 
@@ -20,6 +20,7 @@ Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com 
 | `qr/` | Páginas reais dos QR: `qr/` (consumidor: dessalga rápida, receitas por região, rendimento, próxima receita) e `qr/promotor/` (check-in, checklist de peças, gôndola, degustação, foto, nota de execução, histórico e CSV). Protótipos: os registros ficam no aparelho |
 | `assets/` | Gerado pelo build (`deck.css`, `deck.js`) e imagens: `kv/`, `pecas/` (P01 a P12, selo, balcão), `3d/` (renders Blender), `fotos/`, `prod/`, `logos/`, `clientes/`, `img/` (QR) |
 | `fonte/` | Scripts: build, PDF, artes, checagens, Blender |
+| `src/s21d-eng-*.html`, `src/v6-eng.css` | Capítulo Engenharia, gerado por `python3 fonte/engenharia-telas.py` (rodar depois de `fonte/pdv-telas.py`). Todo número sai de `pdv3d/engenharia` (lista de materiais, verificações, tiragem); não editar à mão |
 | `src/s21c-pdv-*.html`, `src/v4-pdv.css`, `assets/pdv/` | Telas de PDV 3D, geradas por `python3 fonte/pdv-telas.py` a partir de `pdv3d/` (renders no formato da tela em `pdv3d/renders/deck/`, feitos por `pdv3d/blender/deck.sh`; folhas e dados de engenharia). O script também renumera os cabeçalhos (NN). Não editar as telas à mão: mudar `fonte/pdv-telas.py` e rodar de novo |
 | `material/` | Briefing, e-mail, treinamento, KVs e o planejamento original. **Confidencial: não publicar.** |
 

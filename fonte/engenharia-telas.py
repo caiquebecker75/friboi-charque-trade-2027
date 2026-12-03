@@ -293,10 +293,59 @@ def e7():
                f'A terceira economia é o reuso. Nas médias e pesadas, só {MH_IMP} de {MH_COMP} componentes levam impressão. Todo o resto é estrutura: MDF, aço, LED, ferragem. Então, quando a receita da vez muda, troca-se a impressão e a peça fica. O totem gira três receitas, a torre gira quatro, no cesto cross a placa troca e o cesto fica, e na barraca as lousas são penduradas e trocam sem ferramenta. E as peças montam com minifix e cavilha: desmontam sem quebrar, e as maiores passam por uma porta de oitenta centímetros para ir à próxima loja.')
 
 
+def ea():
+    """deck de 25 telas: abertura + fonte única numa tela só"""
+    dk = PD / 'renders' / 'deck'
+    T.webp(T.heroi(Image.open(dk / 'H1.png'), 800, 1000), 'eng-h1-modelo.webp', q=86)
+    T.webp(T.heroi(Image.open(dk / 'H1-exp.png'), 800, 1000), 'eng-h1-exp.webp', q=86)
+    h1 = len(COMP['H1'])
+    folha = 'A2' if Image.open(PD / 'engenharia' / 'folhas' / 'H1-folha.png').width > 4000 else 'A3'
+    cards = [('assets/pdv/eng-h1-modelo.webp', 'assets/pdv/H1-heroi.webp', 'Modelo 3D', 'medida real de cada componente', '', 1),
+             ('assets/pdv/eng-h1-exp.webp', 'assets/pdv/H1-exp.webp', 'Vista explodida', 'como monta, peça a peça', '', 1.1),
+             ('assets/pdv/H1-vis.webp', 'assets/pdv/H1-folha.webp', 'Folha cotada', f'NBR 10067, folha {folha}', ' branco', 1.6),
+             ('assets/pdv/eng-faca.webp', 'assets/pdv/eng-faca.webp', 'Faca de corte', 'DXF: corte, dobra e furo', ' branco', 1.2)]
+    html = ''
+    for k, (src, amp, tit, sub, cls, fl) in enumerate(cards):
+        html += (f'<figure class="eng1-c{cls}" data-a="sobe" style="--d:{2 + k * .5:.1f};flex:{fl}"><div class="eng1-im"><img src="{src}" data-amplia="{amp}" alt="{tit} do balcão de degustação" loading="lazy"></div>'
+                 f'<figcaption><b>{tit}</b>{sub}</figcaption></figure><i class="eng1-seta"></i>')
+    html += (f'<figure class="eng1-c lista" data-a="sobe" style="--d:4;flex:.85"><div class="eng1-im"><span class="eng1-n">{h1}</span><span class="eng1-l">componentes</span>'
+             f'<ul><li>material</li><li>medida</li><li>processo</li><li>massa</li></ul></div><figcaption><b>Lista de materiais</b>planilha para cotar</figcaption></figure>')
+    nums = (f'<div><b>{len(ORD)}</b><span>peças modeladas</span></div><div><b>{N_COMP}</b><span>componentes com material, medida e processo</span></div>'
+            f'<div><b>{N_OK}</b><span>contas de estrutura aprovadas, {N_REP if N_REP else "nenhuma"} reprovada</span></div><div><b>{mil(TIRAGEM)}</b><span>peças na tiragem de referência</span></div>')
+    corpo = f'''
+      <div class="topo lado"><div class="topo"><span class="rot" data-a="sobe">Engenharia inteligente</span><h2 data-a="sobe" style="--d:1">Do 3D para a fábrica, <em>sem redesenhar nada.</em></h2></div><p class="sub" data-a="sobe" style="--d:2">Cada peça nasce num modelo só, e dele sai tudo o que a fábrica precisa. Quando a testeira do balcão subiu para liberar a promotora, folha, faca e contas foram refeitas no mesmo dia.</p></div>
+      <div class="eng1-g engA-g">{html}</div>
+      <div class="engA-n" data-a="sobe" style="--d:5">{nums}</div>'''
+    return sec('engA', 'Engenharia: do 3D para a fábrica', 'Engenharia', corpo,
+               'Fonte: engenharia 75 LAB das 15 peças, 03/12/2026. Exemplo: balcão de degustação, revisão R01. Desenho técnico pelas NBR 10067, 10068 e 10126; facas em DXF R2018. Tiragem de referência para cotação.',
+               f'A engenharia por trás das peças. Cada uma nasce num modelo só, e dele sai tudo o que a fábrica precisa: a vista explodida, a folha cotada no padrão de desenho técnico, a faca de corte que vai direto para a máquina e a lista de materiais. No exemplo, o balcão de degustação: quando a testeira foi para cima, para não atrapalhar a promotora, folha, faca e contas foram refeitas no mesmo dia. No total são {N_COMP} componentes e {N_OK} contas de estrutura aprovadas, sem nenhuma reprovada.')
+
+
+def eb():
+    mdf = len(USO['chapa_mdf18_1830x2750'])
+    cols = [(f'{N_OK}', 'Testada antes do protótipo', f'Em {len(R00)} peças a prateleira subiu de MDF 15 para 18 na conta. Carregada, toda peça de chão só tomba acima de {min(TOMB.values()):.0f}°.'),
+            (f'{mdf}', 'Peças com os mesmos insumos', 'Mesma chapa de MDF, mesmo minifix, mesma fita de LED e mesmo perfil de preço: compra consolidada e reposição comum.'),
+            (f'{dec(CH_2F * 100, 0)}%', 'Das chapas em 2 formatos', 'Um fornecedor por processo e peças diferentes do mesmo material no mesmo plano de corte, com menos sobra.'),
+            (f'{MH_IMP}', f'De {MH_COMP} componentes levam impressão', 'Renovar a campanha é reimprimir. MDF, aço, LED e ferragem ficam na loja, e as peças desmontam sem quebrar.')]
+    html = ''.join(f'<div data-a="sobe" style="--d:{2 + k * .5:.1f}"><span class="n">{n}</span><h3>{h}</h3><p>{t}</p></div>' for k, (n, h, t) in enumerate(cols))
+    ex = ''.join(f'<img src="assets/pdv/{p}-exp-g.webp" data-amplia="assets/pdv/{p}-exp.webp" alt="{NOME[p]}, vista explodida" loading="lazy">' for p in ('M2', 'H2', 'H4', 'H5', 'M5'))
+    corpo = f'''
+      <div class="topo"><span class="rot" data-a="sobe">Produção otimizada</span><h2 data-a="sobe" style="--d:1">Engenharia que <em>barateia a produção.</em></h2></div>
+      <div class="v-tres quatro engB-n">{html}</div>
+      <div class="engB-ex" data-a="sobe" style="--d:4">{ex}</div>'''
+    for p in ('M2', 'H2', 'H4', 'H5', 'M5'):
+        f = PD / 'renders' / 'deck' / f'{p}-exp.png'
+        T.webp(T.heroi(Image.open(f), 800, 600), f'{p}-exp-g.webp', q=84)
+    return sec('engB', 'Engenharia: produção otimizada', 'Engenharia', corpo,
+               f'Fonte: engenharia 75 LAB. Flecha com fluência do MDF (kdef 2,25, Eurocode 5) e limite L/300; tombamento pelo centro de gravidade vazio e no pior caso. Chapas estimadas para a tiragem de referência ({mil(TIRAGEM)} peças) com aproveitamento de 70 %; o plano de corte real fecha com a fábrica.',
+               f'E é a engenharia que deixa a produção mais barata. Primeiro, a peça é testada na conta antes do protótipo: {N_OK} contas aprovadas, e em {len(R00)} peças a prateleira já sai em MDF 18 porque a de 15 cederia. Segundo, as médias e pesadas usam os mesmos insumos: a mesma chapa, o mesmo minifix, a mesma fita de LED, então a compra é em volume e a reposição é comum. Terceiro, {dec(CH_2F * 100, 0)} por cento das chapas estão em dois formatos de mercado: um fornecedor por processo e um plano de corte só. E quarto, só {MH_IMP} de {MH_COMP} componentes levam impressão: quando a campanha muda, reimprime-se a comunicação e a estrutura fica na loja.')
+
+
 if __name__ == '__main__':
     for f in (R / 'src').glob('s21d-eng-*.html'):
         f.unlink()
-    for i, fn in enumerate((e0, e1, e2, e3, e4, e5, e6, e7)):
+    # deck de no máximo 25 telas (03/12/2026): engenharia em 2 telas; e0 a e7 ficam como referência
+    for i, fn in enumerate((ea, eb)):
         (R / 'src' / f's21d-eng-{i}.html').write_text(fn())
     print(f'eng: {N_COMP} componentes, {N_OK} ok, {N_REP} reprovadas, {N_REG} registros, tiragem {TIRAGEM}, chapas {CH_TOT:.0f} ({CH_2F:.1%} em 2 formatos), impressos {MH_IMP}/{MH_COMP}')
     print('cabeçalhos', T.renumerar())

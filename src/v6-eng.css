@@ -153,3 +153,40 @@
 .cel .eng5-l>b,.cel .eng5-l>em,.cel .eng5-l .c{height:auto;min-height:36px;padding:4px 0}
 .cel .eng6-b{grid-template-columns:120px minmax(0,1fr) 30px;gap:8px}
 .cel .eng6-b span{font-size:14px}
+
+/* ===== deck de 25 telas: peças 3D por grupo (só render e nome) ===== */
+.pdvg .v-corpo{bottom:40px;gap:14px}
+.pdvg h2{font-size:54px;max-width:none}
+.pdvg-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:stretch}
+.pdvg-g figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.pdvg-im{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.pdvg-im img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pdvg-g figcaption{font-family:var(--titulo);font-weight:800;font-size:21px;text-transform:uppercase;text-align:center;line-height:1.05}
+.pdvg-L .pdvg-g{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;row-gap:16px}
+.pdvg-L .pdvg-g figure{grid-column:span 2}
+.pdvg-L .pdvg-g figure:nth-child(4){grid-column:2/span 2}
+.pdvg-L .pdvg-im{align-items:center}
+.cel .pdvg-g,.cel .pdvg-L .pdvg-g{grid-template-columns:1fr 1fr;grid-template-rows:none}
+.cel .pdvg-g figure,.cel .pdvg-L .pdvg-g figure,.cel .pdvg-L .pdvg-g figure:nth-child(4){grid-column:auto}
+.cel .pdvg-im{height:220px;flex:none}
+
+/* engenharia em 2 telas */
+.engA .eng1-im{height:330px}
+.engA .eng1-g{flex:none}
+.engA-n{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid rgba(16,17,47,.12);padding-top:16px;gap:24px}
+.engA-n div{display:flex;align-items:baseline;gap:12px}
+.engA-n b{font-family:var(--titulo);font-weight:900;font-size:46px;line-height:1;color:var(--vm)}
+.engA-n span{font-size:15px;line-height:1.3}
+.engB .v-corpo{gap:34px}
+.engB-n{margin-top:10px}
+.engB-n .n{font-size:84px}
+.engB-n h3{font-size:24px}
+.engB-n p{font-size:16px;line-height:1.5}
+.engB-ex{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;align-items:end}
+.engB-ex img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+.cel .engA-n{grid-template-columns:1fr 1fr}
+.cel .engB-ex{grid-template-columns:repeat(3,1fr);height:140px;flex:none}
+/* 25 telas: folga entre título e "São João" (tela 3) e legenda das peças longe do contador (telas 17 a 19) */
+.tela.obj3 .semanas52{margin-top:34px}
+.tela.obj3 .semanas52 .anot{top:-18px}
+.pdvg .v-corpo{bottom:76px}

@@ -225,6 +225,36 @@ def tela(p):
 '''
 
 
+TITULO_G = {'L': ('Peças', 'leves'), 'M': ('Peças', 'médias'), 'H': ('Peças', 'pesadas')}
+FRAME_G = {'L': (900, 600), 'M': (560, 1000), 'H': (560, 1000)}
+
+
+def tela_grupo(g):
+    """deck de no máximo 25 telas (03/12/2026): as 15 peças em 3 telas, uma por grupo; só render e nome"""
+    ps = [c for c in D.ORDEM if c[0] == g]
+    W, H = FRAME_G[g]
+    cel = ''
+    for i, p in enumerate(ps):
+        fin = Image.open(PD / 'renders' / 'deck' / f'{p}.png')
+        webp(heroi(fin, W, H), f'{p}-g.webp', q=86)
+        cel += (f'<figure data-a="zoom" style="--d:{1 + i * .5:.1f}"><div class="pdvg-im"><img src="assets/pdv/{p}-g.webp" data-amplia="assets/pdv/{p}-heroi.webp" alt="{D.PECAS[p]["nome"]}, render 3D"></div>'
+                f'<figcaption>{CURTO[p][0]}</figcaption></figure>')
+    t = TITULO_G[g]
+    rot = (f'As peças {GRUPO[g].lower()}, todas modeladas em 3D com o produto em primeiro lugar: ' +
+           '; '.join(f'{CURTO[p][0].lower()}, {CURTO[p][1]}' for p in ps) + '. Clique em qualquer uma para ver maior.')
+    return f'''
+  <!-- 21c · PDV 3D: peças {GRUPO[g].lower()} (render e nome; códigos só no comentário: {", ".join(ps)}) -->
+  <section class="tela papel v pdvg pdvg-{g}" data-parte="4" data-titulo="PDV 3D · peças {GRUPO[g].lower()}" data-capitulo="4 · Como">
+    {{{{marcas claro|(00)|PDV 3D}}}}
+    <div class="v-corpo">
+      <h2 data-a="sobe">{t[0]} <em>{t[1]}</em> em 3D</h2>
+      <div class="pdvg-g">{cel}</div>
+    </div>
+    <aside class="roteiro" hidden>{rot}</aside>
+  </section>
+'''
+
+
 def renumerar():
     n = 0
     for f in sorted(p for p in (R / 'src').glob('s[0-9]*.html')):
@@ -242,9 +272,9 @@ def renumerar():
 if __name__ == '__main__':
     for f in (R / 'src').glob('s21c-pdv-*.html'):
         f.unlink()
-    (R / 'src' / 's21c-pdv-00.html').write_text(tela_abertura())
-    for i, p in enumerate(D.ORDEM, 1):
+    for p in D.ORDEM:
         imagens(p)
-        (R / 'src' / f's21c-pdv-{i:02d}-{p}.html').write_text(tela(p))
         print('ok', p)
+    for i, g in enumerate('LMH', 1):
+        (R / 'src' / f's21c-pdv-{i}-{g}.html').write_text(tela_grupo(g))
     print('cabeçalhos', renumerar())

@@ -344,8 +344,8 @@ def eb():
 if __name__ == '__main__':
     for f in (R / 'src').glob('s21d-eng-*.html'):
         f.unlink()
-    # deck de no máximo 25 telas (03/12/2026): engenharia em 2 telas; e0 a e7 ficam como referência
-    for i, fn in enumerate((ea, eb)):
-        (R / 'src' / f's21d-eng-{i}.html').write_text(fn())
+    # deck de no máximo 25 telas com uma peça por tela (03/12/2026): engenharia em 1 tela (produção otimizada);
+    # ea e e0 a e7 ficam como referência
+    (R / 'src' / 's21d-eng-1.html').write_text(eb())
     print(f'eng: {N_COMP} componentes, {N_OK} ok, {N_REP} reprovadas, {N_REG} registros, tiragem {TIRAGEM}, chapas {CH_TOT:.0f} ({CH_2F:.1%} em 2 formatos), impressos {MH_IMP}/{MH_COMP}')
     print('cabeçalhos', T.renumerar())

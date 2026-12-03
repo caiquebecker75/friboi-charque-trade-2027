@@ -210,14 +210,14 @@ def tela(p):
     """tela da peça (pedido do Caique, 03/12/2026): só o render 3D grande e o nome da peça. A engenharia (explodida, vistas,
     contas) vai para o capítulo Engenharia (fonte/engenharia-telas.py)."""
     P = D.PECAS[p]
-    t = TXT[p]
     nome = P['nome']
+    nm = CURTO[p][0].split(' ', 1)   # mesmo nome da plataforma e da planta da loja
     return f'''
   <!-- 21c · PDV 3D {p}: {nome} (código só no comentário) -->
   <section class="tela papel v pdv1" data-parte="4" data-titulo="PDV 3D · {nome}" data-capitulo="4 · Como">
     {{{{marcas claro|(00)|PDV 3D · {GRUPO[p[0]]}}}}}
     <div class="v-corpo">
-      <h2 data-a="sobe">{t[0]} <em>{t[1]}</em></h2>
+      <h2 data-a="sobe">{nm[0]} <em>{nm[1] if len(nm) > 1 else ''}</em></h2>
       <figure class="pdv1-r" data-a="zoom" style="--d:1"><img src="assets/pdv/{p}-heroi.webp" data-amplia alt="{nome}, render 3D"></figure>
     </div>
     <aside class="roteiro" hidden>{P['resumo']}</aside>
@@ -269,12 +269,116 @@ def renumerar():
     return n
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# 03/12/2026, pedido do Caique: uma peça por tela (só o nome), e ficar claro (1) a que ativação cada peça serve e (2) onde
+# ela entra na loja. Fonte única dessas duas ligações: ATIV e ZONAS. Ativações e provas vêm de src/_fora/s13 a s16.
+ATIV = [
+    (1, 'Preparo que dá confiança', 'Preparo', 'Provas 1 e 2',
+     'A promotora mostra a dessalga e dá a prova da receita, ao lado do produto.', ['H1', 'L1', 'M1', 'L3']),
+    (2, 'Espaço da refeição', 'Espaço da refeição', 'Provas 2 e 3',
+     'O Jerked Beef junto da receita: cuscuz, feijoada, carreteiro e recheios.', ['M3', 'H2', 'M2', 'H5']),
+    (3, 'Segunda receita', 'Segunda receita', 'Prova 3',
+     'Cada compra leva a próxima receita: um motivo para voltar na outra semana.', ['L5', 'M4', 'L2', 'L4']),
+    (4, 'Cozinha profissional', 'Cozinha profissional', 'Provas 2 e 3 no B2B',
+     'No atacarejo, volume e custo por prato para quem cozinha para vender.', ['M5', 'H4', 'H3']),
+]
+DA_ATIV = {p: a for a in ATIV for p in a[5]}
+assert sorted(DA_ATIV) == sorted(D.ORDEM), 'toda peça precisa de uma ativação'
+# planta esquemática: (nome, onde, peças, left, top, width, height em % da planta). Local de cada peça tirado de dados.py
+ZONAS = [
+    ('Açougue', 'no balcão ou no caixa', ['M1'], 0, 0, 17, 50),
+    ('Ponto natural', 'gôndola de carnes salgadas', ['L1', 'L2', 'L3', 'L5'], 17, 0, 50, 50),
+    ('Degustação', 'ao lado do setor', ['H1'], 67, 0, 33, 50),
+    ('Mercearia', 'gôndola de feijão, arroz e flocão', ['M3'], 0, 50, 17, 50),
+    ('Corredor', 'da entrada até o setor', ['L4'], 17, 50, 17, 50),
+    ('Ponto extra', 'uma destas por loja, conforme o espaço', ['M2', 'M4', 'M5', 'H2', 'H3', 'H4', 'H5'], 34, 50, 66, 50),
+]
+assert sorted(p for z in ZONAS for p in z[2]) == sorted(D.ORDEM), 'toda peça precisa de um lugar na loja'
+
+
+def mini(p):
+    fin = Image.open(PD / 'renders' / 'deck' / f'{p}.png')
+    webp(heroi(fin, 420, 360), f'{p}-mini.webp', q=84)
+
+
+def li_peca(p, d=None, num=True):
+    a = DA_ATIV[p][0]
+    st = f' data-a="sobe" style="--d:{d}"' if d is not None else ''
+    b = f'<i class="a7-n a7-{a}">{a}</i>' if num else ''
+    return (f'<li{st}><img src="assets/pdv/{p}-mini.webp" data-amplia="assets/pdv/{p}-heroi.webp" alt="{D.PECAS[p]["nome"]}, render 3D">'
+            f'<span>{b}{CURTO[p][0]}</span></li>')
+
+
+def tela_plataforma():
+    cols = ''
+    for n, nome, _, prov, frase, ps in ATIV:
+        cols += (f'<div class="a7-col" data-a="sobe" style="--d:{2 + n}"><div class="a7-cab"><b class="a7-{n}">{n}</b><div><h3>{nome}</h3>'
+                 f'<small>{prov}</small></div></div><p>{frase}</p><ul class="a7-pc">{"".join(li_peca(p, num=False) for p in ps)}</ul></div>')
+    rot = ('A plataforma Almoço da Semana precisa provar três coisas ao shopper: que ele sabe preparar, que rende e que vale voltar. '
+           'Quatro ativações entregam essas provas, e cada peça que criamos trabalha para uma delas. ' +
+           ' '.join(f'Ativação {n}, {nome.lower()}: {frase[0].lower() + frase[1:]} Peças: ' + ', '.join(CURTO[p][0].lower() for p in ps) + '.'
+                    for n, nome, _, prov, frase, ps in ATIV) +
+           ' Nas próximas telas, cada peça aparece sozinha, na ordem das ativações.')
+    return f'''
+  <!-- 10 · a plataforma: 3 provas, 4 ativações e as peças de cada uma (gerado por fonte/pdv-telas.py, ATIV) -->
+  <section class="tela papel v ativ7" data-parte="3" data-titulo="A plataforma: 3 provas, 4 ativações" data-capitulo="3 · A ideia">
+    {{{{marcas claro|(00)|A ideia}}}}
+    <div class="v-corpo">
+      <div class="a7-topo">
+        <div><span class="rot" data-a="sobe">A plataforma Almoço da Semana</span>
+        <h2 data-a="cortina" style="--d:1">Três provas, <em>quatro ativações.</em></h2></div>
+        <ol class="a7-provas" data-a="sobe" style="--d:2"><li><i>1</i>Sabe preparar</li><li><i>2</i>Vê quanto rende</li><li><i>3</i>Volta a comprar</li></ol>
+      </div>
+      <div class="a7-cols">{cols}</div>
+    </div>
+    <p class="fonte">Fontes: planejamento 75 LAB e Vouchtrade; peças 3D 75 LAB (clique para ampliar). Nome da plataforma sujeito à aprovação de marketing Friboi.</p>
+    <aside class="roteiro" hidden>{rot}</aside>
+  </section>
+'''
+
+
+def tela_loja():
+    zs = ''
+    d = 2
+    for nome, onde, ps, x, y, w, h in ZONAS:
+        lis = ''
+        for p in ps:
+            lis += li_peca(p, d)
+            d += .4
+        zs += (f'<div class="l7-z" style="left:calc({x}% + 7px);top:calc({y}% + 7px);width:calc({w}% - 14px);height:calc({h}% - 14px)"><span class="l7-t"><b>{nome}</b>{onde}</span>'
+               f'<ul class="l7-pc">{lis}</ul></div>')
+    leg = ''.join(f'<span><i class="a7-n a7-{n}">{n}</i>{curto}</span>' for n, _, curto, *_ in ATIV)
+    rot = ('Este é o mapa de onde cada peça entra na loja. ' +
+           ' '.join(f'{nome}, {onde}: ' + ', '.join(CURTO[p][0].lower() for p in ps) + '.' for nome, onde, ps, *_ in ZONAS) +
+           ' O número ao lado do nome diz a qual ativação a peça serve. As peças grandes do ponto extra são alternativas: '
+           'a loja recebe a que cabe no espaço dela.')
+    return f'''
+  <!-- 20 · na loja: onde entra cada peça (gerado por fonte/pdv-telas.py, ZONAS) -->
+  <section class="tela papel v loja7" data-parte="4" data-titulo="Na loja: onde entra cada peça" data-capitulo="4 · Como">
+    {{{{marcas claro|(00)|Na loja}}}}
+    <div class="v-corpo">
+      <div class="l7-topo"><h2 data-a="sobe">Onde entra <em>cada peça.</em></h2><div class="l7-leg" data-a="sobe" style="--d:1"><small>Ativação</small>{leg}</div></div>
+      <div class="l7-planta">{zs}<span class="l7-entrada">Entrada</span></div>
+    </div>
+    <p class="fonte">Fonte: planejamento 75 LAB e Vouchtrade; local de cada peça pelo projeto 3D 75 LAB. Planta esquemática, sem escala. Clique numa peça para ampliar.</p>
+    <aside class="roteiro" hidden>{rot}</aside>
+  </section>
+'''
+
+
 if __name__ == '__main__':
     for f in (R / 'src').glob('s21c-pdv-*.html'):
         f.unlink()
     for p in D.ORDEM:
         imagens(p)
+        mini(p)
         print('ok', p)
-    for i, g in enumerate('LMH', 1):
-        (R / 'src' / f's21c-pdv-{i}-{g}.html').write_text(tela_grupo(g))
+    i = 0
+    for n, _, curto, *_, ps in ATIV:
+        for p in ps:
+            i += 1
+            s = tela(p).replace(f'PDV 3D · {GRUPO[p[0]]}}}}}', f'Ativação {n} · {curto}}}}}')
+            (R / 'src' / f's21c-pdv-{i:02d}-{p}.html').write_text(s)
+    (R / 'src' / 's10-plataforma.html').write_text(tela_plataforma())
+    (R / 'src' / 's20-mapa.html').write_text(tela_loja())
     print('cabeçalhos', renumerar())

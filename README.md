@@ -1,7 +1,7 @@
 # Friboi × 75 LAB + Vouchtrade · Charque e Jerked Beef · Trade 2027
 
 Apresentação em HTML do plano anual "Almoço da Semana" para a reunião de 11/12/2026 (14h) com Ana Carolina Rosa El Chacra.
-Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Em 03/12/2026 entraram 16 telas de PDV 3D depois do Enxoval (abertura com as 15 peças e uma tela por peça só com o render e o nome) e o capítulo 5 · Engenharia com 8 telas (fonte única, vistas explodidas, folhas cotadas, verificação estrutural, insumos comuns, produção por processo e reuso); a Execução passou a ser o capítulo 6. Ainda em 03/12/2026 o deck foi enxugado para 25 telas (limite para reunião com cliente): as peças 3D ficaram em 3 telas por grupo (leves, médias e pesadas, só render e nome), a Engenharia em 2 telas (fluxo da fonte única e produção otimizada) e 12 telas saíram do build para `src/_fora/` (pilares, diagnóstico, região, jornada, 360, comunicação, canais, gôndola, enxoval, QR, medição e governança), guardadas para anexo. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
+Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com entrada animada por elemento, ícones, conectores e infográficos animados. Em 03/12/2026 entraram 16 telas de PDV 3D depois do Enxoval (abertura com as 15 peças e uma tela por peça só com o render e o nome) e o capítulo 5 · Engenharia com 8 telas (fonte única, vistas explodidas, folhas cotadas, verificação estrutural, insumos comuns, produção por processo e reuso); a Execução passou a ser o capítulo 6. No fim de 03/12/2026 o deck ficou em 25 telas com uma peça por tela: capa, objetivo, insight, a plataforma (3 provas, 4 ativações e as peças de cada uma), a planta da loja com o lugar de cada peça, as 15 peças em 3D (só o render e o nome, na ordem das ativações), engenharia (produção otimizada), calendário, piloto, investimento e decisões. As telas cortadas ficam em `src/_fora/` (75 LAB, estratégia, mercado, varejo real, nomenclatura, dessalga, as 4 ativações detalhadas, 12 peças 2D, a versão anterior da plataforma e da loja 3D, e as de 02/12), guardadas para anexo. Motor do deck Bordon v3 com tema Friboi: palco de 1600 × 900, roteiro de fala em todas, celular e PDF. A versão 1 (densa, com abas e renders) está em `v1/` e publicada em /v1/.
 
 ## Abrir
 
@@ -15,13 +15,13 @@ Versão 3 (02/12/2026): 32 telas, uma ideia por tela, sem abas e sem anexo, com 
 
 | Pasta | O que tem |
 |---|---|
-| `src/` | Fonte das telas (`s01-capa.html` a `s28-fim.html`, mais a intercalada `s05b-varejo`); `src/_fora/` guarda telas fora do build (o build só lê `src/s[0-9]*.html`), `shell.html` (com a biblioteca de ícones `#i-*`), CSS (`base`, `quem`, `telas`, `v2*`, `v3`, `celular`) e `deck.js` |
+| `src/` | Fonte das telas (`s01-capa.html` a `s28-fim.html`, ); `src/_fora/` guarda telas fora do build (o build só lê `src/s[0-9]*.html`), `shell.html` (com a biblioteca de ícones `#i-*`), CSS (`base`, `quem`, `telas`, `v2*`, `v3`, `celular`) e `deck.js` |
 | `briefing/` | Briefing de criação para o time (24 telas, mesmo motor do deck): fonte em `briefing/src/` (`b01` a `b24` e `b.css`), montado por `fonte/build-briefing.py` em `briefing/index.html`; PDF em `briefing/friboi-briefing-criacao-trade-2027.pdf` (25 páginas). Ainda não publicado |
 | `qr/` | Páginas reais dos QR: `qr/` (consumidor: dessalga rápida, receitas por região, rendimento, próxima receita) e `qr/promotor/` (check-in, checklist de peças, gôndola, degustação, foto, nota de execução, histórico e CSV). Protótipos: os registros ficam no aparelho |
 | `assets/` | Gerado pelo build (`deck.css`, `deck.js`) e imagens: `kv/`, `pecas/` (P01 a P12, selo, balcão), `3d/` (renders Blender), `fotos/`, `prod/`, `logos/`, `clientes/`, `img/` (QR) |
 | `fonte/` | Scripts: build, PDF, artes, checagens, Blender |
-| `src/s21d-eng-0.html` e `s21d-eng-1.html`, `src/v6-eng.css` | Capítulo Engenharia (2 telas), gerado por `python3 fonte/engenharia-telas.py` (rodar depois de `fonte/pdv-telas.py`). Todo número sai de `pdv3d/engenharia` (lista de materiais, verificações, tiragem); não editar à mão |
-| `src/s21c-pdv-1-L.html`, `-2-M`, `-3-H`, `src/v4-pdv.css`, `assets/pdv/` | Telas de PDV 3D (uma por grupo: leves, médias e pesadas), geradas por `python3 fonte/pdv-telas.py` a partir de `pdv3d/` (renders no formato da tela em `pdv3d/renders/deck/`, feitos por `pdv3d/blender/deck.sh`; folhas e dados de engenharia). O script também renumera os cabeçalhos (NN). Não editar as telas à mão: mudar `fonte/pdv-telas.py` e rodar de novo |
+| `src/s21d-eng-1.html`, `src/v6-eng.css` | Capítulo Engenharia (1 tela), gerado por `python3 fonte/engenharia-telas.py` (rodar depois de `fonte/pdv-telas.py`). Todo número sai de `pdv3d/engenharia` (lista de materiais, verificações, tiragem); não editar à mão |
+| `src/s21c-pdv-NN-<código>.html`, `src/s10-plataforma.html`, `src/s20-mapa.html`, `src/v7-ativ.css`, `assets/pdv/` | Telas de PDV 3D (uma por peça) e as telas da plataforma e da loja; a ativação e o lugar na loja de cada peça estão em `ATIV` e `ZONAS` de `fonte/pdv-telas.py`, geradas por `python3 fonte/pdv-telas.py` a partir de `pdv3d/` (renders no formato da tela em `pdv3d/renders/deck/`, feitos por `pdv3d/blender/deck.sh`; folhas e dados de engenharia). O script também renumera os cabeçalhos (NN). Não editar as telas à mão: mudar `fonte/pdv-telas.py` e rodar de novo |
 | `material/` | Briefing, e-mail, treinamento, KVs e o planejamento original. **Confidencial: não publicar.** |
 
 ## Editar e montar
@@ -45,7 +45,7 @@ Desde 03/12/2026 os espaços que estavam tracejados têm imagem 3D da 75 LAB, ge
 | 23 · Na loja | Loja ilustrativa em 3D com pinos das peças (`assets/3d/loja.webp`, feita por `pdv3d/blender/loja.py`) |
 | 24 · Gôndola | Gôndola com o kit leve (`assets/3d/gondola-kit.webp`) |
 
-Todas as peças saem sem fundo (PNG transparente com sombra de contato, `SEMFUNDO=1` padrão em `pdv3d/blender/rodar.py`); o ciclorama off-white fica como opção com `SEMFUNDO=0`. Na tela 15 · Peças entram as artes 75 LAB (etiqueta e ficha de porção com o preço de exemplo R$ 34,90).
+Todas as peças saem sem fundo (PNG transparente com sombra de contato, `SEMFUNDO=1` padrão em `pdv3d/blender/rodar.py`); o ciclorama off-white fica como opção com `SEMFUNDO=0`. Nas telas `src/_fora/s18-pecas.html` entram as artes 75 LAB (etiqueta e ficha de porção com o preço de exemplo R$ 34,90).
 
 O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continua no deck como assinatura provisória. Os renders e artes da versão 1 seguem em `assets/3d/` e `assets/pecas/`, e os scripts em `fonte/blender/` e `fonte/artes.*`, só como referência.
 
@@ -63,16 +63,16 @@ O selo da plataforma "Almoço da Semana" (`assets/pecas/arte-selo.webp`) continu
 - IBGE, POF 2017-2018 (Tabelas 1.1 e 3.1 a 3.5, aquisição alimentar domiciliar per capita por UF) e POF 2024-2025. Planilhas em `/Volumes/hd caique becker/Mac Caique/Downloads/friboi-charque-trade-2027/ibge-pof/`.
 - ANICS via Revista Mais Carne (03/06/2024); Comex Stat/MDIC, NCM 0210.20.00; IN SDA/MAPA 92/2020.
 - Teoria citada nas telas: Fogg (2009), Romaniuk (2023), Sharp (2010), Wood e Neal (2007), Chandukala, Dotson e Liu (2017), Bezawada et al. (2009).
-- Fotos de varejo (tela 6): Wikimedia Commons; autores, licenças e o recorte da foto 5 em `assets/fotos/campo/creditos.json`.
+- Fotos de varejo (`src/_fora/s05b-varejo.html`): Wikimedia Commons; autores, licenças e o recorte da foto 5 em `assets/fotos/campo/creditos.json`.
 - Briefing Categoria Charque 2027, e-mail de 27/11/2026 e treinamento Friboi (pasta `material/`).
 
 ## Antes de enviar ao cliente
 
-- [ ] Nomenclatura por região validada pela Friboi (tela 9): Charque no Nordeste, chamada "carne seca" para Jerked Beef no Sudeste.
+- [ ] Nomenclatura por região validada pela Friboi (`src/_fora/s11-nomenclatura.html`): Charque no Nordeste, chamada "carne seca" para Jerked Beef no Sudeste.
 - [ ] Confirmar com a área técnica Friboi os números de preparo, hoje tirados das receitas da própria Friboi (3 fervuras de 5 a 10 min trocando a água; 12 h de molho com troca a cada 3 h; 500 g para 4 pratos) e de rendimentos de receita (feijoada 10, cuscuz 7, carreteiro 6, escondidinho 5 porções). Preço de exemplo R$ 34,90 (mediana de 4 lojas online em 03/12/2026: R$ 34,54; Atacadão R$ 28,90). Uma receita Friboi diz que o Jerked Beef Dianteiro dispensa dessalga e outras pedem 8 a 12 h: alinhar a mensagem.
-- [ ] Cotação real das peças, kits e estruturas (telas 15 e 24 usam custos de referência; o enxoval em `src/_fora/` usa quantidades de referência).
+- [ ] Cotação real das peças, kits e estruturas (a tela de investimento usa custos de referência; o enxoval em `src/_fora/` usa quantidades de referência).
 - [ ] Metragem de gôndola, SKUs foco e compradores por semana por canal (telas de canais e gôndola, hoje em `src/_fora/`) confirmados com a base de lojas.
-- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela 23).
-- [ ] Fotos de visita de campo da equipe para a tela 6 (hoje com fotos de varejo de acervo aberto, com crédito).
+- [ ] Base de lojas, sell-out e preço para fechar o piloto de 20 pares (tela de piloto).
+- [ ] Fotos de visita de campo da equipe para a tela de varejo real, hoje fora do deck (hoje com fotos de varejo de acervo aberto, com crédito).
 - [x] Publicada em 02/12/2026; os QRs já abrem o deck.
 - [x] O `.gitignore` deixa de fora `material/`, `fonte/extraido/` e os `.png` de `assets/3d/` (o deck usa os `.webp`).

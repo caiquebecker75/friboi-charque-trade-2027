@@ -2484,6 +2484,55 @@ svg.ico use{stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoff
 .tela.obj3 .semanas52{margin-top:34px}
 .tela.obj3 .semanas52 .anot{top:-18px}
 .pdvg .v-corpo{bottom:76px}
+/* 03/12/2026 · uma peça por tela: plataforma com as 4 ativações e suas peças (.ativ7) e planta da loja com o lugar de cada peça (.loja7).
+   Gerado por fonte/pdv-telas.py (ATIV, ZONAS). Cor por ativação: 1 vermelho, 2 amarelo, 3 azul-marinho, 4 laranja. */
+.a7-n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;font-style:normal;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1;margin-right:6px;vertical-align:2px;letter-spacing:0}
+.a7-1{background:var(--vm);color:#fff}.a7-2{background:var(--am);color:var(--ink)}.a7-3{background:var(--ink-3);color:#fff}.a7-4{background:var(--lar);color:var(--ink)}
+
+.ativ7 .v-corpo{gap:18px}
+.a7-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.ativ7 h2,.loja7 h2{font-size:56px;margin:4px 0 0}
+.a7-provas{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.a7-provas li{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-family:var(--titulo);font-weight:700;font-size:20px;letter-spacing:.02em;text-transform:uppercase;padding:10px 16px}
+.a7-provas i{font-style:normal;color:var(--am)}
+.a7-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.a7-col{background:#fff;border-top:6px solid var(--ink);display:flex;flex-direction:column;padding:16px 16px 12px;min-height:0;box-shadow:0 1px 0 rgba(16,17,47,.08)}
+.a7-col:nth-child(1){border-color:var(--vm)}.a7-col:nth-child(2){border-color:var(--am)}.a7-col:nth-child(3){border-color:var(--ink-3)}.a7-col:nth-child(4){border-color:var(--lar)}
+.a7-cab{display:flex;gap:12px;align-items:center}
+.a7-cab b{flex:none;display:grid;place-items:center;width:50px;height:50px;font-family:var(--titulo);font-size:36px;font-weight:800;line-height:1}
+.a7-cab h3{font-family:var(--titulo);font-size:25px;line-height:1;font-weight:800;text-transform:uppercase;margin:0 0 3px}
+.a7-cab small{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vm-2)}
+.a7-col p{font-size:15px;line-height:1.35;margin:10px 0 6px;min-height:3.9em}
+.a7-pc{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px 10px}
+.a7-pc li,.l7-pc li{display:flex;flex-direction:column;align-items:center;min-height:0;min-width:0}
+.a7-pc img,.l7-pc img{flex:1;min-height:0;width:100%;object-fit:contain;cursor:zoom-in;display:block}
+.a7-pc span,.l7-pc span{font-family:var(--titulo);font-weight:700;font-size:15px;letter-spacing:.01em;text-transform:uppercase;text-align:center;line-height:1.05;margin-top:4px}
+
+.loja7 .v-corpo{gap:14px}
+.l7-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.l7-leg{display:flex;gap:18px;align-items:center;font-family:var(--titulo);font-weight:700;font-size:17px;text-transform:uppercase;padding-bottom:6px}
+.l7-leg small{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:rgba(16,17,47,.78)}
+.l7-planta{position:relative;flex:1;min-height:0;border:4px solid var(--ink);background:#E9E3D6;margin-bottom:24px}
+.l7-z{position:absolute;box-sizing:border-box;padding:9px 12px 6px;display:flex;flex-direction:column;background:#FFFDF8;border:1.5px solid rgba(16,17,47,.16)}
+.l7-t{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:rgba(16,17,47,.78);line-height:1.15}
+.l7-t b{display:block;font-family:var(--titulo);font-size:21px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.l7-pc{list-style:none;margin:4px 0 0;padding:0;flex:1;min-height:0;display:flex;gap:8px;justify-content:space-around}
+.l7-pc li{flex:1 1 0;max-width:210px}
+.l7-pc span{font-size:14px}
+.l7-entrada{position:absolute;left:calc(17% + 14px);width:calc(17% - 28px);bottom:-30px;height:30px;box-sizing:border-box;padding-top:9px;text-align:center;background:linear-gradient(#E9E3D6,#E9E3D6) top/100% 4px no-repeat;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.l7-entrada::before{content:'↑ '}
+
+.cel .a7-topo,.cel .l7-topo{flex-direction:column;align-items:flex-start;gap:12px}
+.cel .a7-provas{flex-wrap:wrap}
+.cel .a7-cols{display:flex;flex-direction:column}
+.cel .a7-pc{grid-template-rows:none}
+.cel .a7-pc img,.cel .l7-pc img{flex:none;height:110px}
+.cel .l7-leg{flex-wrap:wrap;gap:10px}
+.cel .l7-planta{border:0;background:none;margin:0}
+.cel .l7-z{position:static;width:auto!important;height:auto!important;margin-bottom:12px}
+.cel .l7-pc{flex-wrap:wrap}
+.cel .l7-pc li{flex:0 0 46%}
+.cel .l7-entrada{display:none}
 
 /* ===== celular e tablet estreito: telas empilhadas, sem escala e sem rolagem lateral ===== */
 html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}

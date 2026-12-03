@@ -331,7 +331,7 @@ def tela_plataforma():
       </div>
       <div class="a7-cols">{cols}</div>
     </div>
-    <p class="fonte">Fontes: planejamento 75 LAB e Vouchtrade; peças 3D 75 LAB (clique para ampliar). Nome da plataforma sujeito à aprovação de marketing Friboi.</p>
+    <p class="fonte">Fontes: planejamento 75 LAB; peças 3D 75 LAB (clique para ampliar). Nome da plataforma sujeito à aprovação de marketing Friboi.</p>
     <aside class="roteiro" hidden>{rot}</aside>
   </section>
 '''
@@ -360,7 +360,7 @@ def tela_loja():
       <div class="l7-topo"><h2 data-a="sobe">Onde entra <em>cada peça.</em></h2><div class="l7-leg" data-a="sobe" style="--d:1"><small>Ativação</small>{leg}</div></div>
       <div class="l7-planta">{zs}<span class="l7-entrada">Entrada</span></div>
     </div>
-    <p class="fonte">Fonte: planejamento 75 LAB e Vouchtrade; local de cada peça pelo projeto 3D 75 LAB. Planta esquemática, sem escala. Clique numa peça para ampliar.</p>
+    <p class="fonte">Fonte: planejamento 75 LAB; local de cada peça pelo projeto 3D 75 LAB. Planta esquemática, sem escala. Clique numa peça para ampliar.</p>
     <aside class="roteiro" hidden>{rot}</aside>
   </section>
 '''

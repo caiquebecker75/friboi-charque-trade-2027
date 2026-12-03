@@ -14,7 +14,7 @@ def marcas(m):
     lab = 'assets/logos/logo-branco.svg' if tema == 'escuro' else 'assets/logos/logo-preto.png'
     eb = f'<span class="eyebrow"><b>{num}</b> {rot}</span>' if rot else ''
     return (f'<div class="marcas"><div class="par"><img class="bd" src="{fb}" alt="Logo Friboi"><span class="x">×</span>'
-            f'<img class="lab" src="{lab}" alt="Logo 75 LAB"><span class="vt">+ Vouchtrade</span></div>{eb}</div>')
+            f'<img class="lab" src="{lab}" alt="Logo 75 LAB"></div>{eb}</div>')
 
 
 telas = ''.join((S / f).read_text() for f in sorted(p.name for p in S.glob('s[0-9]*.html')))

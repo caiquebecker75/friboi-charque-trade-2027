@@ -341,11 +341,40 @@ def eb():
                f'E é a engenharia que deixa a produção mais barata. Primeiro, a peça é testada na conta antes do protótipo: {N_OK} contas aprovadas, e em {len(R00)} peças a prateleira já sai em MDF 18 porque a de 15 cederia. Segundo, as médias e pesadas usam os mesmos insumos: a mesma chapa, o mesmo minifix, a mesma fita de LED, então a compra é em volume e a reposição é comum. Terceiro, {dec(CH_2F * 100, 0)} por cento das chapas estão em dois formatos de mercado: um fornecedor por processo e um plano de corte só. E quarto, só {MH_IMP} de {MH_COMP} componentes levam impressão: quando a campanha muda, reimprime-se a comunicação e a estrutura fica na loja.')
 
 
+def ec():
+    """ordem nova do deck (03/12/2026): uma engenharia mostrada (balcão de degustação) e as vantagens e a escala"""
+    dk = PD / 'renders' / 'deck'
+    T.webp(T.heroi(Image.open(dk / 'H1-exp.png'), 800, 1000), 'eng-h1-exp.webp', q=86)
+    h1 = len(COMP['H1'])
+    folha = 'A2' if Image.open(PD / 'engenharia' / 'folhas' / 'H1-folha.png').width > 4000 else 'A3'
+    mdf = len(USO['chapa_mdf18_1830x2750'])
+    vt = [(f'{N_OK}', 'contas de estrutura aprovadas antes do protótipo', f'{N_REP if N_REP else "nenhuma"} reprovada; em {len(R00)} peças a prateleira já sai em MDF 18.'),
+          (f'{mdf}', 'peças com os mesmos insumos', 'mesma chapa, minifix, LED e perfil de preço: compra em volume.'),
+          (f'{dec(CH_2F * 100, 0)}%', 'das chapas em 2 formatos de mercado', 'um fornecedor por processo e um plano de corte só.'),
+          (f'{MH_IMP}', f'de {MH_COMP} componentes levam impressão', 'nova campanha é só reimprimir; a estrutura fica na loja.')]
+    lis = ''.join(f'<li data-a="esq" style="--d:{3 + k * .5:.1f}"><b>{n}</b><span><strong>{h}</strong>{x}</span></li>' for k, (n, h, x) in enumerate(vt))
+    corpo = f'''
+      <div class="topo"><span class="rot" data-a="sobe">Engenharia inteligente</span><h2 data-a="sobe" style="--d:1">Uma engenharia, <em>pronta para escalar.</em></h2></div>
+      <div class="ec-g">
+        <div class="ec-ex">
+          <figure data-a="zoom" style="--d:2"><div class="ec-im"><img src="assets/pdv/eng-h1-exp.webp" data-amplia="assets/pdv/H1-exp.webp" alt="Balcão de degustação, vista explodida"></div><figcaption><b>Vista explodida</b>como monta, peça a peça</figcaption></figure>
+          <figure class="branco" data-a="zoom" style="--d:2.5"><div class="ec-im"><img src="assets/pdv/H1-vis.webp" data-amplia="assets/pdv/H1-folha.webp" alt="Balcão de degustação, folha cotada"></div><figcaption><b>Folha cotada</b>NBR 10067, folha {folha}, faca em DXF</figcaption></figure>
+          <p class="ec-ex-t" data-a="sobe" style="--d:3"><b>Exemplo: balcão de degustação</b>{h1} componentes, cada um com material, medida, processo e massa. As 15 peças seguem o mesmo padrão.</p>
+        </div>
+        <div class="ec-v"><span class="ec-k">Vantagens</span><ul>{lis}</ul>
+          <div class="ec-esc" data-a="sobe" style="--d:5"><span class="ec-k">Escala</span><div><b>{len(ORD)}</b>peças</div><div><b>{N_COMP}</b>componentes</div><div><b>{mil(TIRAGEM)}</b>peças na tiragem de referência</div></div>
+        </div>
+      </div>'''
+    return sec('engC', 'Engenharia: uma peça, vantagens e escala', 'Engenharia', corpo,
+               f'Fonte: engenharia 75 LAB das 15 peças, 03/12/2026. Exemplo: balcão de degustação, revisão R01. Desenho técnico pelas NBR 10067, 10068 e 10126; facas em DXF R2018. Flecha com fluência do MDF (kdef 2,25, Eurocode 5) e limite L/300. Chapas estimadas para a tiragem de referência ({mil(TIRAGEM)} peças) com aproveitamento de 70 %; o plano de corte real fecha com a fábrica.',
+               f'Uma engenharia, para mostrar como todas foram feitas: o balcão de degustação. Ele tem {h1} componentes, cada um com material, medida, processo e massa. Do mesmo modelo saem a vista explodida, que mostra como monta, a folha cotada no padrão de desenho técnico e a faca de corte que vai direto para a máquina. As vantagens: {N_OK} contas de estrutura aprovadas antes do protótipo; {mdf} peças com os mesmos insumos, então a compra é em volume; {dec(CH_2F * 100, 0)} por cento das chapas em dois formatos de mercado; e só {MH_IMP} de {MH_COMP} componentes levam impressão, então uma campanha nova é só reimprimir. E a escala: {len(ORD)} peças, {N_COMP} componentes e {mil(TIRAGEM)} peças na tiragem de referência.')
+
+
 if __name__ == '__main__':
     for f in (R / 'src').glob('s21d-eng-*.html'):
         f.unlink()
     # deck de no máximo 25 telas com uma peça por tela (03/12/2026): engenharia em 1 tela (produção otimizada);
     # ea e e0 a e7 ficam como referência
-    (R / 'src' / 's21d-eng-1.html').write_text(eb())
+    (R / 'src' / 's21d-eng-1.html').write_text(ec())   # ordem nova (03/12/2026): uma tela, uma engenharia mostrada
     print(f'eng: {N_COMP} componentes, {N_OK} ok, {N_REP} reprovadas, {N_REG} registros, tiragem {TIRAGEM}, chapas {CH_TOT:.0f} ({CH_2F:.1%} em 2 formatos), impressos {MH_IMP}/{MH_COMP}')
     print('cabeçalhos', T.renumerar())

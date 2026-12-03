@@ -366,19 +366,33 @@ def tela_loja():
 '''
 
 
+# ponto de contato da tela "Pontos de contato" (src/s08-contato.html) em que cada zona da loja entra: número e nome
+TOQUE = {'Açougue': '4 · Açougue ou 7 · Caixa', 'Ponto natural': '2 · Ponto natural', 'Degustação': '3 · Degustação',
+         'Mercearia': '5 · Mercearia', 'Corredor': '1 · Entrada e corredor', 'Ponto extra': '6 · Ponto extra'}
+DA_ZONA = {p: z[0] for z in ZONAS for p in z[2]}
+
+
+def tag(p):
+    """pequena tag no canto da tela da peça: a ativação que ela entrega e o ponto de contato da loja (03/12/2026)"""
+    n, nome = DA_ATIV[p][0], DA_ATIV[p][1]
+    return (f'<div class="pdv-tag" data-a="sobe" style="--d:2"><span><i class="a7-n a7-{n}">{n}</i><small>Ativação</small>{nome}</span>'
+            f'<span><small>Ponto de contato</small>{TOQUE[DA_ZONA[p]]}</span></div>')
+
+
 if __name__ == '__main__':
+    import os
     for f in (R / 'src').glob('s21c-pdv-*.html'):
         f.unlink()
-    for p in D.ORDEM:
-        imagens(p)
-        mini(p)
-        print('ok', p)
+    if os.environ.get('SEM_IMAGENS') != '1':
+        for p in D.ORDEM:
+            imagens(p)
+            mini(p)
+            print('ok', p)
     i = 0
     for n, _, curto, *_, ps in ATIV:
         for p in ps:
             i += 1
-            s = tela(p).replace(f'PDV 3D · {GRUPO[p[0]]}}}}}', f'Ativação {n} · {curto}}}}}')
+            s = tela(p).replace(f'PDV 3D · {GRUPO[p[0]]}}}}}', 'Peças 3D}}').replace('<div class="v-corpo">', '<div class="v-corpo">' + tag(p), 1)
             (R / 'src' / f's21c-pdv-{i:02d}-{p}.html').write_text(s)
-    (R / 'src' / 's10-plataforma.html').write_text(tela_plataforma())
-    (R / 'src' / 's20-mapa.html').write_text(tela_loja())
+    # a plataforma com as peças e a planta com as peças (tela_plataforma, tela_loja) saíram do deck em 03/12/2026: src/_fora/
     print('cabeçalhos', renumerar())

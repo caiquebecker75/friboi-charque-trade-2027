@@ -16,6 +16,9 @@ H_PLANO, H_AF, H_EX, N_PECAS = 47.99, 3.13, 7.59, 15
 # de jul a out/2026 = R$ 366.800, dividido pelas 1.462,4 h apontadas nesses clientes no mesmo período = R$ 250,82 com
 # impostos. Sem os impostos: x (1 - 17,35%) = R$ 207,29.
 VALOR_HORA = 207.29
+# 07/12/2026, pedido do Caique: "Reduza o valor para a metade do preço hora". A Friboi paga metade do valor-hora médio.
+FATOR_HORA = 0.5
+HORA_FRIBOI = round(VALOR_HORA * FATOR_HORA + 1e-9, 2)   # R$ 103,65, arredondado ao centavo para a conta da tela fechar
 # Impostos: Simples Nacional, alíquota efetiva de serviço da 75 LAB no Ariuno (aliquotas, 2026) = 17,3537%.
 IMPOSTO = 0.173537
 
@@ -49,7 +52,7 @@ def tela_projeto():
          f'{br(H_EX, 1)} h por peça, média de 11 executivos', round(H_EX * N_PECAS)),
     ]
     horas = sum(f[3] for f in fases)
-    liquido = horas * VALOR_HORA
+    liquido = horas * HORA_FRIBOI
     preco = liquido / (1 - IMPOSTO)
     imp = preco - liquido
     linhas = ''.join(
@@ -64,7 +67,7 @@ def tela_projeto():
       <div class="pj9-topo">
         <div><span class="rot" data-a="sobe">Projeto 75 LAB</span>
         <h2 data-a="cortina" style="--d:1">O projeto, <em>em horas reais.</em></h2></div>
-        <p class="sub" data-a="sobe" style="--d:2">O preço sai do nosso sistema de gestão: as horas que projetos iguais a este levaram, vezes o nosso valor-hora médio, mais os impostos.</p>
+        <p class="sub" data-a="sobe" style="--d:2">O preço sai do nosso sistema de gestão: as horas que projetos iguais a este levaram, vezes metade do nosso valor-hora médio, mais os impostos.</p>
       </div>
       <div class="pj9-g">
         <div class="pj9-fases">
@@ -74,7 +77,7 @@ def tela_projeto():
         </div>
         <div class="pj9-conta" data-a="sobe" style="--d:4">
           <div><small>Horas</small><b>{br(horas)} h</b></div>
-          <div><small>× valor-hora médio da 75 LAB</small><b>R$ {br(VALOR_HORA, 2)}</b></div>
+          <div><small>× valor-hora: metade do médio da 75 LAB (R$ {br(VALOR_HORA, 2)})</small><b>R$ {br(HORA_FRIBOI, 2)}</b></div>
           <div class="s"><small>= serviço</small><b>R$ {br(liquido)}</b></div>
           <div><small>+ impostos (Simples Nacional, {br(IMPOSTO * 100, 2)}% do preço)</small><b>R$ {br(imp)}</b></div>
           <div class="p"><small>Preço do projeto</small><b>R$ {br(preco)}</b></div>
@@ -82,8 +85,8 @@ def tela_projeto():
       </div>
       <div class="pj9-fora" data-a="sobe" style="--d:7"><b>Fora deste preço</b><span>produção das peças (próxima tela)</span><span>cotação e acompanhamento da produção, que entram na produção quando ela é feita pela 75 LAB</span><span>leitura do piloto e painel do QR</span></div>
     </div>
-    <p class="fonte">Fonte: sistema de gestão da 75 LAB (Ariuno), horas apontadas de jul a dez/2026. Valor-hora médio = faturamento dos contratos de serviço ÷ horas apontadas nos mesmos clientes, de jul a out/2026, sem impostos. Impostos: alíquota efetiva de serviço da 75 LAB no Simples Nacional em 2026. Valores de referência; escopo e condições vão na proposta comercial.</p>
-    <aside class="roteiro" hidden>Para o valor do projeto, usamos um racional simples, tirado do nosso sistema de gestão, onde toda hora é apontada. São três fases. Planejamento e criação: a média de cinco planos de trade com PDV que entregamos em 2026 dá {br(round(H_PLANO))} horas. Arte-final das 15 peças: {br(H_AF, 1)} horas por peça, {br(round(H_AF * N_PECAS))} no total. Executivo de produção, com desenho cotado, lista de materiais e faca: {br(H_EX, 1)} horas por peça, {br(round(H_EX * N_PECAS))} no total. São {br(horas)} horas, vezes o nosso valor-hora médio de {br(VALOR_HORA, 2)} reais, mais os impostos do Simples. O projeto fica em {br(preco)} reais. A produção das peças vem na próxima tela.</aside>
+    <p class="fonte">Fonte: sistema de gestão da 75 LAB (Ariuno), horas apontadas de jul a dez/2026. Valor-hora médio = faturamento dos contratos de serviço ÷ horas apontadas nos mesmos clientes, de jul a out/2026, sem impostos; para este projeto, metade dele. Impostos: alíquota efetiva de serviço da 75 LAB no Simples Nacional em 2026. Valores de referência; escopo e condições vão na proposta comercial.</p>
+    <aside class="roteiro" hidden>Para o valor do projeto, usamos um racional simples, tirado do nosso sistema de gestão, onde toda hora é apontada. São três fases. Planejamento e criação: a média de cinco planos de trade com PDV que entregamos em 2026 dá {br(round(H_PLANO))} horas. Arte-final das 15 peças: {br(H_AF, 1)} horas por peça, {br(round(H_AF * N_PECAS))} no total. Executivo de produção, com desenho cotado, lista de materiais e faca: {br(H_EX, 1)} horas por peça, {br(round(H_EX * N_PECAS))} no total. São {br(horas)} horas, vezes metade do nosso valor-hora médio: {br(HORA_FRIBOI, 2)} reais em vez de {br(VALOR_HORA, 2)}, mais os impostos do Simples. O projeto fica em {br(preco)} reais. A produção das peças vem na próxima tela.</aside>
   </section>
 ''', preco
 

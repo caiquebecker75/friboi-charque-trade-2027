@@ -170,3 +170,73 @@
 .cel .kv8b-r{flex-direction:column!important}
 .cel .kv8b-ap{flex-wrap:wrap}
 .cel .kv8b-ap img{height:auto!important;width:100%}
+
+/* ------------------------------------------------ insight: mercado e comportamento sobre a foto (08/12/2026) */
+.i6-dados{position:absolute;z-index:2;right:36px;bottom:76px;width:calc(47% - 72px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.i6-dr{grid-column:1/-1;justify-self:start;background:var(--am);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px}
+.i6-d{background:rgba(16,17,47,.86);backdrop-filter:blur(6px);color:#fff;padding:14px 16px 12px;border-top:4px solid var(--am);display:flex;flex-direction:column;gap:4px}
+.i6-d b{font-family:var(--titulo);font-weight:800;font-size:46px;line-height:.95;color:var(--am)}
+.tela.v .i6-d p{font-size:15px;line-height:1.28;margin:0;font-weight:600}
+.i6-d small{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:auto}
+.cel .i6-dados{position:static;width:auto;margin:16px}
+.tela.ins6 .fonte{right:calc(47% + 32px)}
+
+/* ------------------------------------------------ ativações: barreira riscada vira ativação (08/12/2026) */
+.at9{position:relative;gap:10px!important;align-items:flex-start;padding:20px 22px 18px!important;overflow:hidden}
+.at9-bar{position:relative;width:100%;background:rgba(183,0,23,.07);padding:10px 14px 12px}
+.at9-bar small{display:block;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vm-2);margin-bottom:2px}
+.at9-bar q{font-family:var(--titulo);font-weight:700;font-size:28px;line-height:1.05;quotes:"“" "”";color:var(--ink)}
+.at9-risco{position:absolute;left:12px;right:12px;top:58%;height:4px;background:var(--vm)}
+.at9-seta{width:24px;height:40px;margin-left:12px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.at9-ico{display:flex;align-items:center;gap:14px}
+.at9-ico b{font-family:var(--titulo);font-size:84px;font-weight:800;line-height:.8}
+.at9-ico .ico{width:58px;height:58px;color:var(--ink)}
+.at8-c.a1 .at9-ico b{color:var(--vm)}.at8-c.a2 .at9-ico b{color:#B47A00}.at8-c.a3 .at9-ico b{color:var(--ink-3)}.at8-c.a4 .at9-ico b{color:#B45A00}
+.tela.v .at9 .o{font-size:20px!important;line-height:1.3}
+.at9 h3{font-size:34px!important}
+.at9>*{position:relative;z-index:1}
+.at9-seta{height:40px!important}
+.at9-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.at9-num b{font-family:var(--titulo);font-weight:800;font-size:48px;line-height:1;color:var(--ink)}
+.at9-num>span{font-size:17px;font-weight:600}
+.at9-foto{margin:auto -22px -18px;width:calc(100% + 44px);height:160px;flex:none;overflow:hidden;position:relative}
+.at9-foto img{width:100%;height:100%;object-fit:cover}
+.at9>.pr{position:absolute;left:22px;bottom:18px;z-index:2;margin:0}
+.at8-c.a1 .at9-foto img{object-position:30% 20%}.at8-c.a3 .at9-foto img{object-position:50% 40%}
+.cel .at9-foto{height:180px}
+.cel .at9>.pr{position:static}
+
+/* ------------------------------------------------ calendário: curva do ano, faixas por região e cursor que passa pelos meses (08/12/2026) */
+.tela.cal9 .cal-g{position:relative;grid-template-rows:118px 30px minmax(92px,1fr) minmax(104px,1fr) minmax(92px,1fr) 46px}
+.tela.cal9 .cal-m i{display:none}
+.tela.cal9 .cal-m{position:relative;z-index:2}
+.cal9-curva{position:relative;z-index:1;width:100%;height:calc(100% - 30px);align-self:start;overflow:visible}
+.cal9-area{fill:url(#cal9g);opacity:0;transition:opacity 1.4s ease 1.6s}
+.tela.ativa .cal9-area{opacity:1}
+.cal9-linha{fill:none;stroke:var(--vm);stroke-width:3.5;stroke-linecap:round}
+.tela.cal9 .cal-rot[style*="grid-row:3"],.tela.cal9 .cal-rot[style*="grid-row:4"],.tela.cal9 .cal-rot[style*="grid-row:5"]{justify-self:start;color:#fff;background:var(--ink);padding:6px 8px;font-size:13px}
+.tela.cal9 .cal-rot[style*="grid-row:4"]{background:var(--vm)}
+.tela.cal9 .cal-rot[style*="grid-row:5"]{background:var(--ink-3)}
+.cal9-faixa{grid-column:2 / -1;z-index:0;background:rgba(16,17,47,.045);border-left:4px solid var(--ink)}
+.cal9-faixa.r4{background:rgba(227,6,19,.07);border-color:var(--vm)}
+.cal9-faixa.r5{background:rgba(40,42,110,.07);border-color:var(--ink-3)}
+.tela.cal3.cal9 .cal-ev{z-index:1;box-shadow:0 8px 18px rgba(16,17,47,.12);margin:0 2px;transition-delay:calc(var(--m) * 380ms + 700ms)!important}
+.tela.cal3.cal9 .cal-ev.forte{background:var(--vm);color:#fff;border-left-color:var(--am)}
+.tela.cal3.cal9 .cal-ev.forte .ico{color:var(--am)}
+.tela.cal3.cal9 .cal-ev.forte span{color:#fff}
+.tela.cal3.cal9 .cal-ev .ico{width:30px;height:30px}
+.tela.cal3.cal9 .cal-ev span{font-size:18px}
+.tela.cal3.cal9 .cal-ev.cinza{box-shadow:none}
+.cal9-cursor{grid-column:2 / -1;grid-row:1 / 7;position:relative;z-index:3;pointer-events:none}
+.cal9-cursor::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--am);box-shadow:0 0 0 4px rgba(255,199,44,.25);opacity:0}
+.tela.ativa .cal9-cursor::before{animation:cal9corre 5.2s cubic-bezier(.45,0,.55,1) .6s 1 both}
+@keyframes cal9corre{0%{left:0;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.pdf .cal9-cursor,.cel .cal9-cursor,.cel .cal9-curva,.cel .cal9-faixa{display:none}
+.pdf .cal9-area{transition:none}
+.cel .tela.cal3.cal9 .cal-ev{margin:0}
+
+/* cross entre marcas: categorias parceiras (08/12/2026) */
+.mc9-cat{display:flex;flex-wrap:wrap;gap:5px}
+.mc9-cat small{flex-basis:100%;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--vm-2)}
+.mc9-cat span{font-size:13.5px;font-weight:700;line-height:1;padding:5px 7px;background:#FDEBD6;border:1.5px solid var(--lar)}
+.cel .i6-dr{font-size:14px!important}

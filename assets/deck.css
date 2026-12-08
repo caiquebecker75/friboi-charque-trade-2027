@@ -2844,6 +2844,13 @@ svg.ico use{stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoff
 .mq9-r small{font-size:14px}
 .pd9-c.e small{color:var(--ink)}
 .cel .mq9-c span,.cel .mq9-base span{font-size:15px}.cel .mq9-verba b{font-size:14px}
+/* 08/12/2026: o fim da cortina era clip-path:inset(0), que corta o que passa da caixa da linha (o ç de "preguiça" com line-height .92).
+   A cortina passa a revelar com folga em cima, embaixo e nos lados. */
+.tela.v [data-a="cortina"]{clip-path:inset(-.3em 100% -.3em -.2em)}
+.tela.v [data-a="cortina-baixo"]{clip-path:inset(100% -.2em -.3em -.2em)}
+.tela.v.ativa [data-a="cortina"],.tela.v.ativa [data-a="cortina-baixo"]{clip-path:inset(-.3em -.2em -.3em -.2em)}
+/* texto animado de qualquer tipo também ganha folga no fim (g, j, p, ç dos títulos com line-height curto); imagens seguem recortadas */
+.tela.v.ativa :is(h1,h2,h3,h4,p,span,em,b,small,div.fim8-f)[data-a]{clip-path:inset(-.3em -.2em -.3em -.2em)}
 
 /* ===== celular e tablet estreito: telas empilhadas, sem escala e sem rolagem lateral ===== */
 html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}

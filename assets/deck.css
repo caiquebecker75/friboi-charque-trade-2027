@@ -2956,6 +2956,29 @@ svg.ico use{stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoff
 .mc9-cat span{font-size:13.5px;font-weight:700;line-height:1;padding:5px 7px;background:#FDEBD6;border:1.5px solid var(--lar)}
 .cel .i6-dr{font-size:14px!important}
 
+/* ------------------------------------------------ pontos de contato na loja 3D, com setas (08/12/2026) */
+.ct9{position:relative;width:100%;flex:none;margin-top:4px}
+.ct9-loja{position:absolute;filter:drop-shadow(0 16px 22px rgba(16,17,47,.12))}
+.ct9-setas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.ct9-setas path{fill:none;stroke:var(--vm);stroke-width:3;stroke-linecap:round}
+.ct9-setas marker path{fill:var(--vm);stroke:none}
+.ct9-p{position:absolute;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px}
+.ct9-p i{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--vm);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-family:var(--titulo);font-weight:800;font-size:22px;box-shadow:0 6px 14px rgba(16,17,47,.3)}
+.ct9-p::before{content:"";position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--vm);opacity:0}
+.tela.ativa .ct9-p::before{animation:ct9pulso 2.2s ease-out calc(var(--d) * 130ms + 600ms) 2}
+@keyframes ct9pulso{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+.ct9-p.forte i{background:var(--ink);color:var(--am)}
+.ct9-r{position:absolute;z-index:3;width:262px;background:#fff;border-top:5px solid var(--vm);padding:10px 14px 11px 58px;box-shadow:0 10px 24px rgba(16,17,47,.1)}
+.ct9-r .n{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--vm);color:#fff;display:grid;place-items:center;font-family:var(--titulo);font-weight:800;font-size:20px}
+.ct9-r h3{font-family:var(--titulo);font-size:23px;font-weight:800;text-transform:uppercase;line-height:1;margin:2px 0 0}
+.ct9-r small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--vm-2);margin-top:2px}
+.tela.v .ct9-r p{font-size:15px;line-height:1.3;margin:5px 0 0}
+.pdf .ct9-p::before{display:none}
+.cel .ct9{height:auto!important;display:flex;flex-direction:column;gap:10px}
+.cel .ct9-loja{position:static;width:100%!important;height:auto!important}
+.cel .ct9-setas,.cel .ct9-p{display:none}
+.cel .ct9-r{position:relative!important;left:auto!important;top:auto!important;width:auto!important}
+
 /* ===== celular e tablet estreito: telas empilhadas, sem escala e sem rolagem lateral ===== */
 html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
 .cel #wrap{position:static;overflow:visible;background:none}

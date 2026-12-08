@@ -27,7 +27,7 @@ iw = round(ih * cw / ch)
 il, it = round((LARG - iw) / 2), round((ALT - ih) / 2)
 
 
-AJUSTE = {'5': (0, 40)}       # o pino 5 desce para não cobrir a placa MERCEARIA
+AJUSTE = {'2': (-46, -6), '3': (16, 16), '5': (-34, 26)}   # 2 e 3 ficam lado a lado; o 5 sai de cima da placa MERCEARIA
 
 
 def pino(k):
@@ -46,8 +46,9 @@ TXT = {
     '7': ('Caixa', '', 'Última decisão da visita: lembrete e impulso.'),
 }
 ROT_W, ROT_H = 262, 128
-# rótulos: esquerda (4, 5, 7) e direita (3, 2, 6, 1), na altura do pino quando dá
-lados = {'e': ['4', '5', '7'], 'd': ['3', '2', '6', '1']}
+# rótulos: os 3 pinos mais à esquerda ficam com rótulo à esquerda, os outros 4 à direita
+por_x = sorted('1234567', key=lambda k: pino(k)[0])
+lados = {'e': por_x[:3], 'd': por_x[3:]}
 pos = {}
 for lado, ks in lados.items():
     ks = sorted(ks, key=lambda k: pino(k)[1])
@@ -95,8 +96,8 @@ ini = s.index('      <div class="ct8-planta"') if '      <div class="ct8-planta"
 fim = s.index('    </div>\n    <p class="fonte">')
 s = s[:ini] + palco + s[fim:]
 s = s.replace('<!-- 08 · pontos de contato da loja com o consumidor e o porquê (sem peças) -->',
-              '<!-- 08 · pontos de contato na loja 3D (render de pdv3d/blender/loja.py, vista contato; gerado por fonte/contato-3d.py) -->')
+              '<!-- 08 · pontos de contato na loja 3D (render de pdv3d/blender/loja-real.py; gerado por fonte/contato-3d.py) -->')
 import re
-s = re.sub(r'<p class="fonte">.*?</p>', '<p class="fonte">Fonte: planejamento 75 LAB sobre a jornada de compra (8 dúvidas do shopper) e o briefing Friboi. Loja modelada em 3D pela 75 LAB, sem escala, com as peças reais nas zonas. A numeração segue o caminho do shopper.</p>', s, flags=re.S)
+s = re.sub(r'<p class="fonte">.*?</p>', '<p class="fonte">Fonte: planejamento 75 LAB sobre a jornada de compra (8 dúvidas do shopper) e o briefing Friboi. Loja 3D: modelo “Supermarket 2” de Pasha (Sketchfab, licença CC BY 4.0), aberto e sem a marca da rede; açougue, carnes salgadas, placas e peças da campanha modelados pela 75 LAB. A numeração segue o caminho do shopper.</p>', s, flags=re.S)
 (R / 'src/s08-contato.html').write_text(s)
 print('imagem', iw, 'x', ih, '· pinos', {k: tuple(round(v) for v in pino(k)) for k in '1234567'})

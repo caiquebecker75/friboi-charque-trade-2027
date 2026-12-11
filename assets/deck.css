@@ -1148,6 +1148,13 @@ svg.ico use{stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoff
 .pdv-qr .so-cel,.cel .pdv-qr .so-pc{display:none}
 .cel .pdv-qr .so-cel{display:inline}
 
+/* 09 · KV Friboi inteiro em tela cheia, com aproximação lenta */
+.tela.kv9 .kv9-kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transform:scale(1.06);transition:transform 9s cubic-bezier(.2,.6,.2,1),opacity 1s;opacity:0}
+.tela.kv9.ativa .kv9-kv,.pdf .tela.kv9 .kv9-kv{transform:none;opacity:1}
+.pdf .tela.kv9 .kv9-kv{transition:none}
+.cel .tela.kv9{min-height:0;padding:0!important;aspect-ratio:16/9}
+.cel .tela.kv9 .kv9-kv{transform:none;opacity:1}
+
 /* ===== v2 · Como (telas 14 a 22): layouts próprios por tela ===== */
 .tela .a2-tt{display:flex;flex-direction:column;gap:14px}
 .tela .at-tit .v-loc{align-self:flex-start}

@@ -21,3 +21,9 @@
 .tela.gonv .fonte{max-width:calc(60% - 140px)}
 .a2-corredor .cross3d{justify-content:center;gap:14px}
 .a2-corredor .cross3d img{flex:none;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+
+/* tela 07 · hipermercado em maquete branca sobre painel escuro (como maquete fotografada em fundo preto) */
+.ct8 .ct9::before{content:"";position:absolute;left:272px;right:272px;top:-8px;bottom:-8px;border-radius:16px;background:radial-gradient(70% 70% at 55% 45%,#2A2C5E,#121332 75%);box-shadow:0 20px 40px rgba(16,17,47,.22)}
+.ct8 .ct9-loja{filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.cel .ct8 .ct9::before{display:none}
+.cel .ct8 .ct9-loja{background:radial-gradient(70% 70% at 55% 45%,#2A2C5E,#121332 75%);border-radius:12px;padding:10px;box-sizing:border-box}

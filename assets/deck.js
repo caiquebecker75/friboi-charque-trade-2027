@@ -117,7 +117,7 @@
     else if(e.key==='m'||e.key==='M')sum.classList.add('aberto');
   });
   /* toque: deslizar */
-  let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest&&e.target.closest('model-viewer')?null:e.touches[0].clientX;},{passive:true});
   addEventListener('touchend',e=>{if(x0===null||html.classList.contains('cel'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)ir(dx<0?atual+1:atual-1);x0=null;});
 
   /* cursor em dois tons, visível sobre amarelo, vermelho, fotos e fundo escuro */
@@ -217,4 +217,22 @@ document.querySelectorAll('[data-calc]').forEach(function(c){
   sec.querySelectorAll('[data-cen] button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();k=+b.dataset.k;desenha();});});
   sec.querySelectorAll('[data-eq] button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();c=+b.dataset.c;desenha();});});
   desenha();
+})();
+
+/* peças em 3D: ao entrar na tela o render dá lugar ao modelo girando, com a montagem e o abastecimento (assets/ar, pdv3d/blender/ar.py).
+   O model-viewer só é carregado na primeira tela de peça; no PDF fica o render. */
+(function(){
+  if(document.documentElement.classList.contains('pdf'))return;
+  var mvs=[].slice.call(document.querySelectorAll('model-viewer[data-src]')); if(!mvs.length)return;
+  var lib=false;
+  function carrega(){if(lib)return;lib=true;var s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';document.head.appendChild(s);}
+  mvs.forEach(function(mv){
+    var sec=mv.closest('.tela'), fig=mv.closest('figure');
+    mv.addEventListener('load',function(){mv.animationName=mv.availableAnimations[0];mv.play();mv.pause();mv.currentTime=Math.max(0,mv.duration-.05);requestAnimationFrame(function(){mv.updateFraming().then(function(){mv.currentTime=0;setTimeout(function(){fig.classList.add('m3d');mv.play({repetitions:Infinity});},sec.classList.contains('ativa')?700:0);});});});
+    function chk(){
+      if(sec.classList.contains('ativa')){carrega();if(!mv.getAttribute('src'))mv.setAttribute('src',mv.dataset.src);else if(mv.loaded){mv.currentTime=0;mv.play({repetitions:Infinity});}}
+      else if(mv.loaded&&!mv.paused)mv.pause();
+    }
+    new MutationObserver(chk).observe(sec,{attributes:true,attributeFilter:['class']});chk();
+  });
 })();

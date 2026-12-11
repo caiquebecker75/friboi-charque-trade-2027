@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# Tela "Sete pontos de contato" com a loja 3D: recorta o render (fundo transparente), grava assets/3d/loja-contato.webp
+# Tela "Sete pontos de contato" com o hipermercado 3D em maquete branca (pdv3d/blender/hiper.py, modelado pela 75 LAB): recorta o render (fundo transparente), grava assets/3d/loja-contato.webp
 # e monta src/s08-contato.html com os 7 pinos na foto e as setas saindo de cada rótulo até a área.
-# Rodar da raiz: python3 fonte/contato-3d.py [render.png]   (padrão: pdv3d/renders/deck/loja-contato.png)
-import json, pathlib, sys
+# Rodar da raiz: python3 fonte/contato-3d.py [render.png]   (padrão: pdv3d/renders/deck/hiper-contato.png)
+import json, pathlib, re, sys
 from PIL import Image
 
 R = pathlib.Path(__file__).resolve().parent.parent
-png = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R / 'pdv3d/renders/deck/loja-contato.png'
+png = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R / 'pdv3d/renders/deck/hiper-contato.png'
 pinos = json.loads(png.with_name(png.stem + '-pinos.json').read_text())
 
 im = Image.open(png).convert('RGBA')
@@ -17,17 +17,17 @@ im.putalpha(a)
 bx0, by0, bx1, by1 = a.getbbox()
 pad = 6
 bx0, by0, bx1, by1 = max(0, bx0 - pad), max(0, by0 - pad), min(W0, bx1 + pad), min(H0, by1 + pad)
-im.crop((bx0, by0, bx1, by1)).save(R / 'assets/3d/loja-contato.webp', quality=86, method=6)
+im.crop((bx0, by0, bx1, by1)).save(R / 'assets/3d/hiper-contato.webp', quality=86, method=6)
 cw, ch = bx1 - bx0, by1 - by0
 
 # palco dentro do .v-corpo: 1408 x ALT px
 LARG, ALT = 1408, 590
-ih = 576
+ih = 552
 iw = round(ih * cw / ch)
 il, it = round((LARG - iw) / 2), round((ALT - ih) / 2)
 
 
-AJUSTE = {'2': (-46, -6), '3': (16, 16), '5': (-34, 26)}   # 2 e 3 ficam lado a lado; o 5 sai de cima da placa MERCEARIA
+AJUSTE = {}
 
 
 def pino(k):
@@ -86,7 +86,7 @@ for k in '1234567':
 
 palco = (
     f'      <div class="ct9" style="height:{ALT}px">\n'
-    f'        <img class="ct9-loja" src="assets/3d/loja-contato.webp" alt="Loja em 3D com o percurso do shopper e as sete áreas de contato" '
+    f'        <img class="ct9-loja" src="assets/3d/hiper-contato.webp" alt="Hipermercado em maquete 3D com as sete áreas de contato marcadas" '
     f'style="left:{il}px;top:{it}px;width:{iw}px;height:{ih}px;--d:1" data-a="zoom">\n'
     f'        <svg class="ct9-setas" viewBox="0 0 {LARG} {ALT}" aria-hidden="true"><defs><marker id="ct9-ponta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>'
     + ''.join(setas) + '</svg>\n        ' + '\n        '.join(pins_html) + '\n        ' + '\n        '.join(rot_html) + '\n      </div>\n')
@@ -95,9 +95,7 @@ s = (R / 'src/s08-contato.html').read_text()
 ini = s.index('      <div class="ct8-planta"') if '      <div class="ct8-planta"' in s else s.index('      <div class="ct9"')
 fim = s.index('    </div>\n    <p class="fonte">')
 s = s[:ini] + palco + s[fim:]
-s = s.replace('<!-- 08 · pontos de contato da loja com o consumidor e o porquê (sem peças) -->',
-              '<!-- 08 · pontos de contato na loja 3D (render de pdv3d/blender/loja-real.py; gerado por fonte/contato-3d.py) -->')
-import re
-s = re.sub(r'<p class="fonte">.*?</p>', '<p class="fonte">Fonte: planejamento 75 LAB sobre a jornada de compra (8 dúvidas do shopper) e o briefing Friboi. Loja 3D: modelo “Supermarket 2” de Pasha (Sketchfab, licença CC BY 4.0), aberto e sem a marca da rede; açougue, carnes salgadas, placas e peças da campanha modelados pela 75 LAB. A numeração segue o caminho do shopper.</p>', s, flags=re.S)
+s = re.sub(r'<!-- 08 · pontos de contato.*?-->', '<!-- 08 · pontos de contato no hipermercado 3D (render de pdv3d/blender/hiper.py; gerado por fonte/contato-3d.py) -->', s)
+s = re.sub(r'<p class="fonte">.*?</p>', '<p class="fonte">Fonte: planejamento 75 LAB sobre a jornada de compra (8 dúvidas do shopper) e o briefing Friboi. Hipermercado em maquete 3D modelado pela 75 LAB; em cor, as áreas onde a campanha aparece. A numeração segue o caminho do shopper.</p>', s, flags=re.S)
 (R / 'src/s08-contato.html').write_text(s)
 print('imagem', iw, 'x', ih, '· pinos', {k: tuple(round(v) for v in pino(k)) for k in '1234567'})

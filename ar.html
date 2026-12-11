@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peças em realidade aumentada · Almoço da Semana · Friboi × 75 LAB</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/kv/selo100.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<!-- Página de AR das 15 peças (pedido do Caique, 11/12/2026). iPhone: AR Quick Look com o .usdz; Android: Scene Viewer / WebXR com o .glb.
+     A animação de montagem e abastecimento vem dentro dos arquivos (pdv3d/blender/ar.py). Escala real travada (ar-scale="fixed"). -->
+<style>
+:root{--ink:#10112F;--ink2:#191B4C;--am:#FDC300;--vm:#E2021D;--paper:#F4F0E6}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:radial-gradient(900px 600px at 50% 60%,#2A2C78,#14153F 70%);color:#fff;font-family:Barlow,Arial,sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 22px;z-index:3}
+header img{height:34px}
+header span{font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--am)}
+model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.info{position:fixed;left:22px;top:70px;z-index:3;max-width:520px;pointer-events:none}
+.info small{font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--am)}
+.info h1{font:800 clamp(30px,5vw,54px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:6px}
+.info p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.8);max-width:420px}
+.botao-ar{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--am);color:var(--ink);border:0;border-radius:40px;padding:14px 24px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+.botao-ar svg{width:22px;height:22px}
+.lista{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,10,35,.85) 30%);scrollbar-width:none}
+.lista::-webkit-scrollbar{display:none}
+.lista button{flex:none;width:92px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;padding:6px 4px 7px;cursor:pointer;font:600 11px/1.15 Barlow,sans-serif}
+.lista button img{width:72px;height:60px;object-fit:contain;display:block;margin:0 auto 4px}
+.lista button.on{border-color:var(--am);background:rgba(253,195,0,.12)}
+.qr{position:fixed;right:22px;top:70px;z-index:3;background:#fff;color:var(--ink);border-radius:14px;padding:12px;text-align:center;width:170px;display:none}
+.qr canvas,.qr img{width:146px;height:146px;display:block}
+.qr b{display:block;font:800 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:8px}
+.qr span{font-size:12px}
+@media (hover:hover) and (pointer:fine) and (min-width:760px){.qr{display:block}}
+</style>
+</head>
+<body>
+<header><img src="assets/kv/friboi-br.webp" alt="Friboi"><span>× 75 LAB · Almoço da Semana</span></header>
+<div class="info"><small id="cod">Peça em 3D</small><h1 id="nome">…</h1><p id="txt">Gire com o dedo. No celular, toque em "Ver no seu espaço" para colocar a peça em tamanho real na sua frente: ela é montada e abastecida ali.</p></div>
+<model-viewer id="mv" alt="Peça Friboi em 3D" camera-controls auto-rotate rotation-per-second="14deg" interaction-prompt="none" autoplay
+  shadow-intensity="1" shadow-softness=".9" exposure="1.05" tone-mapping="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
+  <button slot="ar-button" class="botao-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>Ver no seu espaço</button>
+</model-viewer>
+<div class="qr" id="qr"><img id="qrImg" alt="QR code para abrir esta peça no celular"><b>Abra no celular</b><span>e veja em realidade aumentada</span></div>
+<nav class="lista" id="lista" aria-label="Peças"></nav>
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script>
+var PECAS = [
+  ['H1', 'Balcão de degustação'], ['L1', 'Relógio de dessalga'], ['M1', 'Display pote de dessalga'], ['L3', 'Colarinho de pacote'],
+  ['M3', 'Cesto cross acoplável'], ['H2', 'Torre giratória de receitas'], ['M2', 'Totem de receita giratório'], ['H5', 'Barraca de feira'],
+  ['L5', 'Panela stopper'], ['M4', 'Máquina de receitas'], ['L2', 'Régua de canaleta'], ['L4', 'Amarelinha do Almoço'],
+  ['M5', 'Food truck'], ['H4', 'Caminhão Friboi'], ['H3', 'Ilha pirâmide']
+];
+var mv = document.getElementById('mv'), lista = document.getElementById('lista');
+PECAS.forEach(function (p, i) {
+  var b = document.createElement('button');
+  b.innerHTML = '<img src="assets/pdv/' + p[0] + '-t.webp" alt="">' + p[1];
+  b.onclick = function () { abre(i, true); };
+  lista.appendChild(b);
+});
+function abre(i, hist) {
+  var p = PECAS[i];
+  mv.setAttribute('src', 'assets/ar/' + p[0] + '.glb');
+  mv.setAttribute('ios-src', 'assets/ar/' + p[0] + '.usdz');
+  mv.setAttribute('poster', 'assets/pdv/' + p[0] + '-t.webp');
+  document.getElementById('nome').textContent = p[1];
+  document.getElementById('cod').textContent = 'Peça ' + (i + 1) + ' de ' + PECAS.length;
+  [].forEach.call(lista.children, function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
+  if (hist) history.replaceState(null, '', '?p=' + p[0]);
+  document.getElementById('qrImg').src = 'assets/ar/qr-' + p[0] + '.svg';
+}
+mv.addEventListener('load', function () {
+  mv.animationName = mv.availableAnimations[0];
+  mv.currentTime = Math.max(0, mv.duration - .05);
+  requestAnimationFrame(function () { mv.updateFraming().then(function () { mv.currentTime = 0; mv.play({ repetitions: Infinity }); }); });
+});
+var q = new URLSearchParams(location.search).get('p');
+var k = PECAS.findIndex(function (p) { return p[0] === q; });
+abre(k < 0 ? 0 : k, false);
+</script>
+</body>
+</html>

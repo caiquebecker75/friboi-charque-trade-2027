@@ -117,7 +117,7 @@
     else if(e.key==='m'||e.key==='M')sum.classList.add('aberto');
   });
   /* toque: deslizar */
-  let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest&&e.target.closest('model-viewer')?null:e.touches[0].clientX;},{passive:true});
+  let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest&&e.target.closest('model-viewer,.pdv-ctl')?null:e.touches[0].clientX;},{passive:true});
   addEventListener('touchend',e=>{if(x0===null||html.classList.contains('cel'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)ir(dx<0?atual+1:atual-1);x0=null;});
 
   /* cursor em dois tons, visível sobre amarelo, vermelho, fotos e fundo escuro */
@@ -219,20 +219,62 @@ document.querySelectorAll('[data-calc]').forEach(function(c){
   desenha();
 })();
 
-/* peças em 3D: ao entrar na tela o render dá lugar ao modelo girando, com a montagem e o abastecimento (assets/ar, pdv3d/blender/ar.py).
-   O model-viewer só é carregado na primeira tela de peça; no PDF fica o render. */
+/* peças em 3D: em cada tela de peça dá para escolher a foto (render parado) ou a montagem em 3D, com barra para pausar, tocar e
+   arrastar a animação (pedido do Caique, 11/12/2026). Arquivos em assets/ar, gerados por pdv3d/blender/ar.py.
+   O model-viewer só é carregado na primeira tela de peça; no PDF fica o render. A escolha Foto/3D vale para as próximas peças. */
 (function(){
   if(document.documentElement.classList.contains('pdf'))return;
   var mvs=[].slice.call(document.querySelectorAll('model-viewer[data-src]')); if(!mvs.length)return;
-  var lib=false;
+  var lib=false, modo='3d';
   function carrega(){if(lib)return;lib=true;var s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';document.head.appendChild(s);}
+  function mmss(t){t=Math.max(0,t||0);return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2);}
+  var IC_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>', IC_PAUSA='<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+  var todos=[];
+  /* no celular as telas rolam e nenhuma fica 'ativa': vale estar à vista */
+  function ativa(sec){return sec.classList.contains('ativa')||sec.dataset.vis==='1';}
+  /* peça sempre inteira e no centro: o alvo da câmera é o centro da peça montada e a distância vem da esfera que a envolve
+     (medidas em assets/ar/enquadra.json, gravadas no HTML), recalculada pela proporção da área livre do quadro */
+  function enquadra(mv){
+    var R=+mv.dataset.r; if(!R)return; var w=mv.clientWidth||16, h=mv.clientHeight||9, v=30*Math.PI/180;
+    var hz=2*Math.atan(Math.tan(v/2)*w/h), a=Math.min(v,hz), d=R/Math.sin(a/2)*1.04;
+    var o=(mv.getAttribute('camera-orbit')||'').split(' '); mv.cameraOrbit=o[0]+' '+o[1]+' '+d.toFixed(3)+'m';
+    mv.maxCameraOrbit='auto auto '+(d*1.6).toFixed(3)+'m'; mv.minCameraOrbit='auto auto '+(d*.5).toFixed(3)+'m';
+  }
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){enquadra(e.target);});});mvs.forEach(function(m){ro.observe(m);});}
   mvs.forEach(function(mv){
     var sec=mv.closest('.tela'), fig=mv.closest('figure');
-    mv.addEventListener('load',function(){mv.animationName=mv.availableAnimations[0];mv.play();mv.pause();mv.currentTime=Math.max(0,mv.duration-.05);requestAnimationFrame(function(){mv.updateFraming().then(function(){mv.currentTime=0;setTimeout(function(){fig.classList.add('m3d');mv.play({repetitions:Infinity});},sec.classList.contains('ativa')?700:0);});});});
-    function chk(){
-      if(sec.classList.contains('ativa')){carrega();if(!mv.getAttribute('src'))mv.setAttribute('src',mv.dataset.src);else if(mv.loaded){mv.currentTime=0;mv.play({repetitions:Infinity});}}
-      else if(mv.loaded&&!mv.paused)mv.pause();
+    var c=document.createElement('div'); c.className='pdv-ctl carregando';
+    c.innerHTML='<div class="pdv-modo" role="group" aria-label="Ver a peça"><button type="button" data-m="foto">Foto</button><button type="button" data-m="3d">Montagem 3D</button></div>'+
+      '<div class="pdv-tl"><button type="button" class="pdv-play" aria-label="Pausar">'+IC_PAUSA+'</button>'+
+      '<input type="range" min="0" max="1000" value="0" step="1" aria-label="Linha do tempo da montagem"><span class="pdv-t">0:00 / 0:00</span></div>';
+    fig.appendChild(c);
+    var bt=c.querySelector('.pdv-play'), rg=c.querySelector('input'), tx=c.querySelector('.pdv-t'), tocando=true, arrastando=false, voltaTocar=false, pronto=false;
+    ['click','pointerdown','touchstart','keydown','wheel'].forEach(function(ev){c.addEventListener(ev,function(e){e.stopPropagation();},{passive:ev!=='keydown'&&ev!=='click'});});
+    function marca(){c.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===(pronto?modo:'foto'));});c.classList.toggle('so-foto',!pronto||modo==='foto');}
+    function icone(){bt.innerHTML=tocando?IC_PAUSA:IC_PLAY;bt.setAttribute('aria-label',tocando?'Pausar':'Tocar');}
+    function desenha(){if(!pronto)return;var d=mv.duration||1;if(!arrastando)rg.value=Math.round(mv.currentTime/d*1000);rg.style.setProperty('--p',(rg.value/10)+'%');tx.textContent=mmss(mv.currentTime)+' / '+mmss(d);}
+    function laco(){desenha();if(ativa(sec)&&modo==='3d')requestAnimationFrame(laco);}
+    function aplica(){
+      marca();
+      if(!pronto)return;
+      if(modo==='foto'){fig.classList.remove('m3d');if(!mv.paused)mv.pause();}
+      else{fig.classList.add('m3d');if(tocando&&ativa(sec))mv.play({repetitions:Infinity});requestAnimationFrame(laco);}
     }
-    new MutationObserver(chk).observe(sec,{attributes:true,attributeFilter:['class']});chk();
+    c.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){if(!pronto)return;modo=b.dataset.m;todos.forEach(function(f){f();});});});
+    bt.addEventListener('click',function(){if(!pronto)return;tocando=!tocando;icone();if(tocando){if(mv.currentTime>=mv.duration-.03)mv.currentTime=0;mv.play({repetitions:Infinity});requestAnimationFrame(laco);}else mv.pause();});
+    rg.addEventListener('pointerdown',function(){if(!arrastando){arrastando=true;voltaTocar=tocando;mv.pause();}});
+    rg.addEventListener('input',function(){if(!pronto)return;if(!arrastando){arrastando=true;voltaTocar=tocando;mv.pause();}mv.currentTime=rg.value/1000*mv.duration;rg.style.setProperty('--p',(rg.value/10)+'%');tx.textContent=mmss(mv.currentTime)+' / '+mmss(mv.duration);});
+    function solta(){if(!arrastando)return;arrastando=false;if(voltaTocar){mv.play({repetitions:Infinity});requestAnimationFrame(laco);}}
+    rg.addEventListener('change',solta);rg.addEventListener('pointerup',solta);rg.addEventListener('pointercancel',solta);
+    rg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();var v=Math.max(0,Math.min(1000,+rg.value+(e.key==='ArrowRight'?25:-25)));rg.value=v;mv.currentTime=v/1000*mv.duration;tocando=false;mv.pause();icone();desenha();}});
+    todos.push(aplica);
+    enquadra(mv);
+    mv.addEventListener('load',function(){mv.animationName=mv.availableAnimations[0];mv.currentTime=0;enquadra(mv);mv.jumpCameraToGoal();setTimeout(function(){pronto=true;c.classList.remove('carregando');tocando=true;icone();aplica();},ativa(sec)?700:0);});
+    function chk(){
+      if(ativa(sec)){carrega();if(!mv.getAttribute('src'))mv.setAttribute('src',mv.dataset.src);else if(pronto){mv.currentTime=0;tocando=true;icone();aplica();}}
+      else if(pronto&&!mv.paused)mv.pause();
+    }
+    new MutationObserver(chk).observe(sec,{attributes:true,attributeFilter:['class','data-vis']});marca();chk();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){var v=en.isIntersecting&&document.documentElement.classList.contains('cel')?'1':'0';if(sec.dataset.vis!==v)sec.dataset.vis=v;});},{threshold:.35}).observe(fig);
   });
 })();

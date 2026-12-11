@@ -18,13 +18,31 @@ html,body{height:100%;background:radial-gradient(900px 600px at 50% 60%,#2A2C78,
 header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 22px;z-index:3}
 header img{height:34px}
 header span{font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--am)}
-model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+model-viewer{position:fixed;left:0;right:0;top:200px;bottom:236px;width:auto;height:auto;--poster-color:transparent;background:transparent;outline:none}
 .info{position:fixed;left:22px;top:70px;z-index:3;max-width:520px;pointer-events:none}
 .info small{font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--am)}
 .info h1{font:800 clamp(30px,5vw,54px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:6px}
 .info p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.8);max-width:420px}
-.botao-ar{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--am);color:var(--ink);border:0;border-radius:40px;padding:14px 24px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+.doca{position:fixed;left:0;right:0;bottom:122px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px}
+.botao-ar{display:none;align-items:center;gap:10px;background:var(--am);color:var(--ink);border:0;border-radius:40px;padding:12px 22px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+.botao-ar.pode{display:flex}
 .botao-ar svg{width:22px;height:22px}
+.ctl{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:40px;padding:5px;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:100%}
+.modo{display:flex;background:rgba(25,27,76,.08);border-radius:30px;padding:3px;flex:none}
+.modo button{border:0;background:transparent;border-radius:30px;padding:8px 14px;font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.modo button.on{background:var(--ink);color:#fff}
+.tl{display:flex;align-items:center;gap:8px;padding-right:12px;min-width:0}
+.ctl.pronta .tl{display:none}
+.play{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--am);display:grid;place-items:center;cursor:pointer;padding:0}
+.play svg{width:16px;height:16px;fill:var(--ink)}
+.tl input{-webkit-appearance:none;appearance:none;width:280px;min-width:60px;flex:1;height:22px;background:transparent;cursor:pointer;--p:0%}
+.tl input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--vm) var(--p),rgba(25,27,76,.15) var(--p))}
+.tl input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--vm) var(--p),rgba(25,27,76,.15) var(--p))}
+.tl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid #fff}
+.tl span{font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:rgba(25,27,76,.75);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.tl input{width:110px}.tl span{display:none}.modo button{padding:7px 10px;font-size:14px}}
+@media (min-width:900px){model-viewer{top:70px;bottom:190px;left:340px;right:340px}.info{max-width:300px}.info p{max-width:300px}.doca{bottom:128px}}
 .lista{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,10,35,.85) 30%);scrollbar-width:none}
 .lista::-webkit-scrollbar{display:none}
 .lista button{flex:none;width:92px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;padding:6px 4px 7px;cursor:pointer;font:600 11px/1.15 Barlow,sans-serif}
@@ -34,25 +52,30 @@ model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transp
 .qr canvas,.qr img{width:146px;height:146px;display:block}
 .qr b{display:block;font:800 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:8px}
 .qr span{font-size:12px}
-@media (hover:hover) and (pointer:fine) and (min-width:760px){.qr{display:block}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.qr{display:block}}
 </style>
 </head>
 <body>
 <header><img src="assets/kv/friboi-br.webp" alt="Friboi"><span>× 75 LAB · Almoço da Semana</span></header>
-<div class="info"><small id="cod">Peça em 3D</small><h1 id="nome">…</h1><p id="txt">Gire com o dedo. No celular, toque em "Ver no seu espaço" para colocar a peça em tamanho real na sua frente: ela é montada e abastecida ali.</p></div>
-<model-viewer id="mv" alt="Peça Friboi em 3D" camera-controls auto-rotate rotation-per-second="14deg" interaction-prompt="none" autoplay
+<div class="info"><small id="cod">Peça em 3D</small><h1 id="nome">…</h1><p id="txt">Gire com o dedo. Pause ou arraste a barra para ver cada passo da montagem. No celular, toque em "Ver no seu espaço" para colocar a peça em tamanho real na sua frente.</p></div>
+<model-viewer id="mv" alt="Peça Friboi em 3D" camera-controls disable-pan auto-rotate rotation-per-second="14deg" interaction-prompt="none" field-of-view="30deg"
   shadow-intensity="1" shadow-softness=".9" exposure="1.05" tone-mapping="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
-  <button slot="ar-button" class="botao-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>Ver no seu espaço</button>
+  <span slot="ar-button" hidden></span>
 </model-viewer>
+<div class="doca">
+  <button class="botao-ar" id="botaoAr" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>Ver no seu espaço</button>
+  <div class="ctl" id="ctl"><div class="modo" role="group" aria-label="Ver a peça"><button type="button" data-m="pronta">Peça pronta</button><button type="button" data-m="montagem" class="on">Montagem</button></div>
+    <div class="tl"><button type="button" class="play" id="play" aria-label="Pausar"></button><input id="rg" type="range" min="0" max="1000" value="0" step="1" aria-label="Linha do tempo da montagem"><span id="tempo">0:00 / 0:00</span></div></div>
+</div>
 <div class="qr" id="qr"><img id="qrImg" alt="QR code para abrir esta peça no celular"><b>Abra no celular</b><span>e veja em realidade aumentada</span></div>
 <nav class="lista" id="lista" aria-label="Peças"></nav>
 <script type="module" src="assets/vendor/model-viewer.min.js"></script>
 <script>
 var PECAS = [
-  ['H1', 'Balcão de degustação'], ['L1', 'Relógio de dessalga'], ['M1', 'Display pote de dessalga'], ['L3', 'Colarinho de pacote'],
-  ['M3', 'Cesto cross acoplável'], ['H2', 'Torre giratória de receitas'], ['M2', 'Totem de receita giratório'], ['H5', 'Barraca de feira'],
-  ['L5', 'Panela stopper'], ['M4', 'Máquina de receitas'], ['L2', 'Régua de canaleta'], ['L4', 'Amarelinha do Almoço'],
-  ['M5', 'Food truck'], ['H4', 'Caminhão Friboi'], ['H3', 'Ilha pirâmide']
+  ['H1', 'Balcão de degustação', 1.562, [-0, 1.263, 0]], ['L1', 'Relógio de dessalga', 0.549, [0, 0.013, -0.059]], ['M1', 'Display pote de dessalga', 0.723, [0, 0.517, 0.084]], ['L3', 'Colarinho de pacote', 0.545, [-0.078, 0.089, -0.007]],
+  ['M3', 'Cesto cross acoplável', 0.634, [0, -0.2, -0.063]], ['H2', 'Torre giratória de receitas', 1.152, [0, 1.011, -0]], ['M2', 'Totem de receita giratório', 1.033, [-0, 0.959, 0]], ['H5', 'Barraca de feira', 1.738, [0, 1.257, -0]],
+  ['L5', 'Panela stopper', 0.531, [-0.1, 0.022, -0.014]], ['M4', 'Máquina de receitas', 1.007, [0, 0.873, 0.048]], ['L2', 'Régua de canaleta', 0.618, [0, -0.022, -0.106]], ['L4', 'Amarelinha do Almoço', 1.993, [0, 0.9, -1.665]],
+  ['M5', 'Food truck', 1.333, [0.002, 0.874, 0.079]], ['H4', 'Caminhão Friboi', 1.744, [-0.309, 1.061, -0]], ['H3', 'Ilha pirâmide', 1.163, [0, 0.836, 0]]
 ];
 var mv = document.getElementById('mv'), lista = document.getElementById('lista');
 PECAS.forEach(function (p, i) {
@@ -61,11 +84,42 @@ PECAS.forEach(function (p, i) {
   b.onclick = function () { abre(i, true); };
   lista.appendChild(b);
 });
+var IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>', IC_PAUSA = '<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+var ctl = document.getElementById('ctl'), play = document.getElementById('play'), rg = document.getElementById('rg'), tempo = document.getElementById('tempo'), botaoAr = document.getElementById('botaoAr');
+var modo = 'montagem', tocando = true, arrastando = false, volta = false, R = 1, ang = '-28deg 74deg';
+function mmss(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2); }
+function icone() { play.innerHTML = tocando ? IC_PAUSA : IC_PLAY; play.setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar'); }
+/* peça sempre inteira e no centro da área livre: alvo no centro da peça montada, distância pela esfera que a envolve */
+function enquadra() {
+  var w = mv.clientWidth || 16, h = mv.clientHeight || 9, v = 30 * Math.PI / 180, hz = 2 * Math.atan(Math.tan(v / 2) * w / h);
+  var d = R / Math.sin(Math.min(v, hz) / 2) * 1.04;
+  mv.cameraOrbit = ang + ' ' + d.toFixed(3) + 'm'; mv.maxCameraOrbit = 'auto auto ' + (d * 1.6).toFixed(3) + 'm'; mv.minCameraOrbit = 'auto auto ' + (d * .5).toFixed(3) + 'm';
+}
+if ('ResizeObserver' in window) new ResizeObserver(enquadra).observe(mv);
+function desenha() { if (!mv.loaded) return; var d = mv.duration || 1; if (!arrastando) rg.value = Math.round(mv.currentTime / d * 1000); rg.style.setProperty('--p', (rg.value / 10) + '%'); tempo.textContent = mmss(mv.currentTime) + ' / ' + mmss(d); }
+(function laco() { desenha(); requestAnimationFrame(laco); })();
+function aplica() {
+  ctl.querySelectorAll('[data-m]').forEach(function (b) { b.classList.toggle('on', b.dataset.m === modo); });
+  ctl.classList.toggle('pronta', modo === 'pronta');
+  if (!mv.loaded) return;
+  if (modo === 'pronta') { mv.pause(); mv.currentTime = Math.max(0, mv.duration - .05); }
+  else if (tocando) mv.play({ repetitions: Infinity });
+}
+ctl.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { modo = b.dataset.m; if (modo === 'montagem') { tocando = true; icone(); mv.currentTime = 0; } aplica(); }; });
+play.onclick = function () { tocando = !tocando; icone(); if (tocando) { if (mv.currentTime >= mv.duration - .03) mv.currentTime = 0; mv.play({ repetitions: Infinity }); } else mv.pause(); };
+rg.addEventListener('pointerdown', function () { if (!arrastando) { arrastando = true; volta = tocando; mv.pause(); } });
+rg.addEventListener('input', function () { if (!mv.loaded) return; if (!arrastando) { arrastando = true; volta = tocando; mv.pause(); } mv.currentTime = rg.value / 1000 * mv.duration; rg.style.setProperty('--p', (rg.value / 10) + '%'); tempo.textContent = mmss(mv.currentTime) + ' / ' + mmss(mv.duration); });
+function solta() { if (!arrastando) return; arrastando = false; if (volta) mv.play({ repetitions: Infinity }); }
+rg.addEventListener('change', solta); rg.addEventListener('pointerup', solta); rg.addEventListener('pointercancel', solta);
+botaoAr.onclick = function () { mv.activateAR(); };
 function abre(i, hist) {
   var p = PECAS[i];
+  R = p[2]; mv.cameraTarget = p[3][0] + 'm ' + p[3][1] + 'm ' + p[3][2] + 'm';
+  ang = /^L/.test(p[0]) ? '-28deg 70deg' : '-28deg 74deg';
   mv.setAttribute('src', 'assets/ar/' + p[0] + '.glb');
   mv.setAttribute('ios-src', 'assets/ar/' + p[0] + '.usdz');
   mv.setAttribute('poster', 'assets/pdv/' + p[0] + '-t.webp');
+  enquadra();
   document.getElementById('nome').textContent = p[1];
   document.getElementById('cod').textContent = 'Peça ' + (i + 1) + ' de ' + PECAS.length;
   [].forEach.call(lista.children, function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
@@ -74,9 +128,12 @@ function abre(i, hist) {
 }
 mv.addEventListener('load', function () {
   mv.animationName = mv.availableAnimations[0];
-  mv.currentTime = Math.max(0, mv.duration - .05);
-  requestAnimationFrame(function () { mv.updateFraming().then(function () { mv.currentTime = 0; mv.play({ repetitions: Infinity }); }); });
+  mv.currentTime = 0; enquadra(); mv.jumpCameraToGoal();
+  botaoAr.classList.toggle('pode', !!mv.canActivateAR);
+  if (modo === 'montagem') tocando = true;
+  icone(); aplica();
 });
+icone();
 var q = new URLSearchParams(location.search).get('p');
 var k = PECAS.findIndex(function (p) { return p[0] === q; });
 abre(k < 0 ? 0 : k, false);

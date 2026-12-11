@@ -79,3 +79,73 @@
 .cel .lab9 .l9-marcas{height:auto;padding:12px 0}
 .cel .lab9 .l9-marcas .l9-tag{position:static!important;transform:none;display:inline-block;margin:0 12px 10px;box-shadow:none;max-width:none}
 .cel .lab9 .l9-esteira{position:relative;left:auto;height:60px}
+
+/* 08b · pré-capa do visual */
+.tela.cv9{background:radial-gradient(900px 600px at 50% 70%,#2A2C78,#14153F 70%);overflow:hidden}
+.tela.cv9::after{display:none}
+.cv9-sol{position:absolute;left:50%;top:84%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;border-radius:50%;background:repeating-conic-gradient(rgba(253,195,0,.10) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:cv9gira 90s linear infinite}
+@keyframes cv9gira{to{transform:rotate(360deg)}}
+.cv9-luz{position:absolute;left:50%;top:78%;width:1100px;height:700px;margin:-350px 0 0 -550px;background:radial-gradient(closest-side,rgba(253,195,0,.28),transparent);filter:blur(10px)}
+.cv9-txt{position:absolute;left:120px;right:120px;top:150px;text-align:center}
+.cv9-eb{display:inline-block;font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--am);border:1px solid rgba(253,195,0,.6);padding:7px 14px}
+.tela.v.cv9 h2{margin:22px 0 0;font-family:var(--kv);font-weight:900;font-size:120px;line-height:.98;letter-spacing:-.03em;color:#fff;text-transform:none;max-width:none}
+.tela.v.cv9 h2 em{color:var(--am)}
+.cv9-txt p{margin:22px auto 0;max-width:760px;font-size:22px;line-height:1.4;color:rgba(255,255,255,.86)}
+.cv9-prato{position:absolute;left:50%;top:575px;width:1040px;margin-left:-520px}
+.tela.v.cv9 .cv9-prato[data-a="sobe"]{transform:translateY(260px)}
+.tela.v.ativa.cv9 .cv9-prato[data-a="sobe"]{transform:none}
+.cv9-prato img{width:100%;display:block;animation:pratoGira 80s linear infinite}
+.cv9-raios{position:absolute;left:1120px;top:520px;width:300px;transform:rotate(14deg)}
+.pdf .cv9-sol,.pdf .cv9-prato img{animation:none}
+
+/* 09 · KV em tela cheia */
+.kv9-onda{position:absolute;right:-80px;bottom:-60px;width:1300px;transform:scaleY(-1)}
+.tela.v .kv9-onda[data-a="sobe"]{transform:scaleY(-1) translateY(-46px)}
+.tela.v.ativa .kv9-onda[data-a="sobe"]{transform:scaleY(-1)}
+.kv9-fb{position:absolute;right:90px;bottom:70px;width:205px}
+.kv9-raios{position:absolute;left:1130px;top:26px;width:330px;transform:rotate(14deg)}
+.kv9-pr{position:absolute;left:650px;top:84px;width:740px;height:740px}
+.kv9-prato{width:100%;display:block;animation:pratoGira 120s linear infinite;cursor:zoom-in}
+.kv9-pr::before,.cv9-prato::before{content:'';position:absolute;inset:4%;border-radius:50%;box-shadow:0 34px 60px rgba(0,0,0,.5)}
+.kv9-p100{position:absolute;left:1250px;top:600px;width:160px;transform:rotate(-8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.kv9-selo{position:absolute;left:84px;top:84px;width:360px}
+.tela.v .kv9-h{position:absolute;left:96px;top:286px;font-family:var(--kv);font-weight:900;font-size:124px;line-height:1;letter-spacing:-.02em;color:#fff;text-transform:none;max-width:none}
+.tela.v .kv9-h em{color:var(--am)}
+.kv9-faixa{position:absolute;left:80px;top:722px;width:540px;height:70px;background:url(kv/pincel.webp) left center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;font-family:var(--kv);font-weight:800;font-size:28px;color:#fff}
+.pdf .kv9-prato{animation:none}
+
+/* 21b · pré-capa das peças */
+.tela.cp9{background:radial-gradient(1000px 500px at 50% 100%,#2B2E7E,#111232 70%);overflow:hidden}
+.tela.cp9::after{display:none}
+.cp9-luz{position:absolute;left:50%;bottom:-260px;width:1500px;height:600px;margin-left:-750px;border-radius:50%;background:radial-gradient(closest-side,rgba(253,195,0,.22),transparent);filter:blur(8px)}
+.cp9-txt{position:absolute;left:96px;top:118px;width:1400px}
+.cp9-eb{display:inline-block;font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--am);border:1px solid rgba(253,195,0,.6);padding:7px 14px}
+.tela.v.cp9 h2{margin:18px 0 0;font-size:84px;line-height:.95;max-width:1300px;color:#fff}
+.tela.v.cp9 h2 b{color:var(--am);font-weight:900}
+.tela.v.cp9 h2 em{color:var(--am)}
+.cp9-txt p{margin:16px 0 0;max-width:900px;font-size:20px;line-height:1.45;color:rgba(255,255,255,.84)}
+.cp9-vitrine{position:absolute;left:40px;right:40px;top:440px;height:420px}
+.cp9-fila{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.cp9-fila.f1{top:0}
+.cp9-fila.f2{top:200px}
+.cp9-fila img{width:186px;height:186px;object-fit:contain;filter:brightness(0) drop-shadow(0 0 1px rgba(253,195,0,.8));opacity:.5;transform:translateY(16px) scale(.92)}
+.tela.ativa.cp9 .cp9-fila img{animation:cp9acende .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .2s + .9s)}
+@keyframes cp9acende{0%{filter:brightness(0) drop-shadow(0 0 1px rgba(253,195,0,.8));opacity:.5;transform:translateY(16px) scale(.92)}60%{filter:brightness(1.35) drop-shadow(0 0 22px rgba(253,195,0,.7));opacity:1}100%{filter:brightness(1) drop-shadow(0 14px 18px rgba(0,0,0,.45));opacity:1;transform:none}}
+.pdf .cp9-fila img{animation:none!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));opacity:1;transform:none}
+
+/* celular: capas e KV */
+.cel .cv9-txt,.cel .cp9-txt,.cel .cp9-vitrine,.cel .cv9-prato,.cel .kv9-pr,.cel .kv9-selo,.cel .tela.v .kv9-h,.cel .kv9-faixa{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;margin:14px 0 0!important}
+.cel .tela.v.cv9 h2{font-size:54px}
+.cel .cv9-prato{height:260px;overflow:hidden}
+.cel .cv9-raios,.cel .kv9-raios,.cel .kv9-p100{display:none}
+.cel .tela.v.cp9 h2{font-size:44px}
+.cel .cp9-vitrine{height:auto}
+.cel .cp9-fila{position:static;flex-wrap:wrap;gap:0}
+.cel .cp9-fila img{width:33%;height:110px;animation:none!important;filter:none;opacity:1;transform:none}
+.cel .kv9-pr{height:auto;width:100%!important}
+.cel .kv9-selo{width:220px!important}
+.cel .tela.v .kv9-h{font-size:58px!important}
+.cel .kv9-faixa{width:320px!important;height:50px;font-size:18px}
+.cel .kv9-onda{width:600px;right:-120px;bottom:-30px}
+.cel .kv9-fb{width:130px;right:20px;bottom:16px}
+.cel .tela.kv9{padding-bottom:150px}

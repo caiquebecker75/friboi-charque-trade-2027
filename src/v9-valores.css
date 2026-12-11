@@ -141,13 +141,6 @@
 .tela.kv9{background:#1B1B50;overflow:hidden}
 .tela.kv9::after{display:none}
 .kv9-linhas{position:absolute;inset:-200px -100px;background:url(kv/linhas.webp) 30% 55%/1900px auto no-repeat;opacity:.16;pointer-events:none}
-.kv9-prato{position:absolute;left:780px;top:130px;width:740px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
-.kv9-raios{position:absolute;left:900px;top:52px;width:360px;transform:rotate(-6deg)}
-.kv9-selo{position:absolute;left:96px;top:96px;width:330px}
-.tela.v .kv9-h{position:absolute;left:96px;top:300px;font-family:var(--kv);font-weight:900;font-size:128px;line-height:1;letter-spacing:-.02em;color:#fff;text-transform:none;max-width:none}
-.tela.v .kv9-h em{color:var(--am)}
-.kv9-faixa{position:absolute;left:80px;top:732px;width:560px;height:68px;background:url(kv/pincel.webp) left center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;font-family:var(--kv);font-weight:800;font-size:27px;color:#fff}
-.kv9-fb{position:absolute;left:1200px;top:690px;width:250px}
 /* tela seguinte: camadas e aplicações */
 .kv8b .v-corpo{gap:24px}
 .kv8b-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
@@ -159,13 +152,6 @@
 .kv8b-ap figure{flex:0 1 auto}
 .kv8b-ap img{height:330px!important;flex:none!important;width:auto;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .kv8b-ap figcaption{font-size:18px!important;display:flex;align-items:center;gap:8px}
-.cel .kv9{min-height:560px}
-.cel .kv9-prato{width:330px;left:auto;right:-60px;top:150px}
-.cel .kv9-raios{width:160px;left:auto;right:120px;top:90px}
-.cel .kv9-selo{position:static;width:200px}
-.cel .tela.v .kv9-h{position:static;font-size:56px!important;margin:30px 0 20px}
-.cel .kv9-faixa{position:static;width:320px;height:48px;font-size:17px}
-.cel .kv9-fb{position:static;width:150px;margin-top:180px}
 .cel .kv8b-topo{flex-direction:column;align-items:flex-start}
 .cel .kv8b-r{flex-direction:column!important}
 .cel .kv8b-ap{flex-wrap:wrap}
